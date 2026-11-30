@@ -372,3 +372,8 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 
 - Long paths are kept whole. C copies each file name into a `cmsMAX_PATH` (256 byte) buffer and truncates it. That buffer is the `PhysicalFile` the write-mode close hook saves to, so C can write a different file for paths over 255 bytes. Tagged `DIVERGENCE(std-file-io)` in `io.rs` (`open_io_handler_from_file`) and `cgats.rs` (`load_file`).
 - A write-mode profile on a non-UTF-8 path is not saved when it is closed. `IoHandler::physical_file` returns `&str`, so there is no name to save to, and `close_profile` returns false. C saves to such a path. Tagged `DIVERGENCE(std-file-io)` in `io.rs` (`close_profile`). Unix paths of any bytes still open and read normally.
+
+## scheduler-cleanroom (lcms-core/src/xform/sched.rs, lcms-std/src/threaded.rs)
+
+- `Scheduler::run` takes its kernel as `&(dyn Fn(&WorkSlice, &[u8], &mut [u8]) + Sync)` (PLAN 3.9 had no `Sync` bound), so a parallel scheduler can share the closure between threads. `Transform` is `Sync`, so every existing caller compiles unchanged. Structural only, no output change.
+- The Rayon scheduler runs serially when output lines or planes overlap (a call that is a data race in C when threaded). Output stays identical to the serial path. Tagged `DIVERGENCE(scheduler-cleanroom)` in `threaded.rs`.

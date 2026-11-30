@@ -11,6 +11,7 @@ use alloc::boxed::Box;
 pub mod create;
 pub mod create_helpers;
 pub mod run;
+pub mod sched;
 pub mod state;
 
 /// Work slice handed by a [`Scheduler`] to its kernel closure (byte offsets into the buffers).
@@ -83,6 +84,6 @@ pub trait Scheduler: Send + Sync {
         ppl: u32,
         lines: u32,
         stride: &Stride,
-        kernel: &dyn Fn(&WorkSlice, &[u8], &mut [u8]),
+        kernel: &(dyn Fn(&WorkSlice, &[u8], &mut [u8]) + Sync),
     );
 }

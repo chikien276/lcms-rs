@@ -376,7 +376,7 @@ struct Split;
 impl lcms_core::xform::Scheduler for Split {
     fn run(
         &self, _x: &Transform, input: &[u8], out: &mut [u8], ppl: u32, lines: u32, stride: &Stride,
-        kernel: &dyn Fn(&lcms_core::xform::WorkSlice, &[u8], &mut [u8]),
+        kernel: &(dyn Fn(&lcms_core::xform::WorkSlice, &[u8], &mut [u8]) + Sync),
     ) {
         // One slice per line.
         for i in 0..lines as usize {

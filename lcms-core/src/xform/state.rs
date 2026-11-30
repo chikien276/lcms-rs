@@ -220,7 +220,7 @@ mod tests {
             _: u32,
             _: u32,
             _: &Stride,
-            _: &dyn Fn(&WorkSlice, &[u8], &mut [u8]),
+            _: &(dyn Fn(&WorkSlice, &[u8], &mut [u8]) + Sync),
         ) {
         }
     }

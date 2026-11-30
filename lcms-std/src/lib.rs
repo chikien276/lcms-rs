@@ -4,3 +4,5 @@ pub mod cli;
 pub mod clock;
 pub mod io;
 pub mod threaded;
+#[cfg(feature = "threads")]
+pub use threaded::{threaded_extensions, RayonScheduler};

@@ -21,3 +21,10 @@ Files: `lcms-core/src/xform/sched.rs` (new, `pub mod sched` in `xform/mod.rs`), 
 - Planar stripes create overlapping `&mut [u8]` over the whole buffer in different tasks while only disjoint bytes are written. This is the PLAN 4.4 design but is formally questionable under Stacked Borrows; verify with Miri (tree borrows) when nightly is available.
 - Cache note: kernels' per-call pixel cache starts fresh per stripe; outputs proved identical in tests.
 - STUB(threaded-scheduler): none existed in the tree except the module header in threaded.rs, now replaced.
+
+## Orchestrator follow-up (wave 12-13 verification)
+
+The planar path that gave each rayon task `&mut` access to the whole output buffer through `SendPtr` was removed:
+several live `&mut [u8]` over the same memory is undefined behaviour in Rust even with disjoint writes (Miri would
+flag it). Planar output now runs serially; only contiguous (chunky) output is split, via safe `split_at_mut`.
+`lcms-std` contains no `unsafe` code. A sound parallel planar path would need per-stripe scratch buffers.

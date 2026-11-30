@@ -266,7 +266,9 @@ fn run_case(seed: u64, kind: i32, api: i32) {
         1 => x.apply(&input, &mut rout, l.ppl),
         _ => x.apply_stride(&input, &mut rout, l.ppl, l.bpp_in),
     }
-    assert!(l.ppl == 0 || cout.iter().any(|&b| b != 0xAB), "nothing written");
+    // A single 1-pixel result can legitimately equal the 0xAB fill (e.g. a 16-bit 0xABAB output),
+    // so the "something was written" sanity check only applies to multi-pixel images.
+    assert!(l.ppl * l.lines <= 1 || cout.iter().any(|&b| b != 0xAB), "nothing written");
     assert_eq!(cout, rout, "seed={seed} kind={kind} api={api} fmt={:#x}->{:#x}", sc.infmt.0, sc.outfmt.0);
 }
 

@@ -7,10 +7,9 @@
 //! * Contiguous output (chunky formats): the output buffer is split with `split_at_mut` and each task gets its
 //!   own sub-slice, with the slice's output offset rebased to 0. No unsafe code.
 //! * Planar output: the planes of one stripe are interleaved with those of other stripes, so no sub-slice split
-//!   exists. Tasks receive the whole buffer through [`SendPtr`] and the kernel writes only its stripe's bytes.
+//!   exists. It runs serially (overlapping `&mut` views of one buffer would be undefined behaviour).
 //! * Overlapping or unrecognised layouts, tiny images and one-worker setups run the kernel once, serially.
 #![cfg(feature = "threads")]
-#![allow(unsafe_code)]
 
 use lcms_core::context::Plugin;
 use lcms_core::format::Stride;
@@ -21,36 +20,6 @@ use std::sync::Arc;
 
 /// Default minimum stripe size in pixels. Below this a stripe costs more to dispatch than to run.
 pub const DEFAULT_MIN_PIXELS: u32 = 4096;
-
-/// Raw pointer to the output buffer that may cross threads. See the SAFETY notes at the use sites.
-pub(crate) struct SendPtr {
-    ptr: *mut u8,
-    len: usize,
-}
-
-// SAFETY: `SendPtr` is only a base pointer and a length. It is handed to tasks of one `rayon::scope` that all
-// end before `run` returns, so the pointee outlives every use. Tasks only touch the bytes of their own stripe
-// (see `RayonScheduler::run`), so no byte is accessed by two threads and `u8` has no thread affinity.
-unsafe impl Send for SendPtr {}
-// SAFETY: sharing `&SendPtr` only lets tasks copy the pointer out; the pointee rules above apply.
-unsafe impl Sync for SendPtr {}
-
-impl SendPtr {
-    pub(crate) fn new(buf: &mut [u8]) -> Self {
-        SendPtr { ptr: buf.as_mut_ptr(), len: buf.len() }
-    }
-
-    /// Rebuilds the whole output buffer for one task.
-    ///
-    /// # Safety
-    /// The original buffer must still be alive and exclusively reserved for this scope. The caller must only
-    /// write the bytes of a stripe that no other live slice from this pointer writes or reads.
-    pub(crate) unsafe fn slice(&self) -> &mut [u8] {
-        // SAFETY: pointer and length come from a live `&mut [u8]` (see `new`); the caller upholds the
-        // disjoint-stripe requirement above.
-        unsafe { std::slice::from_raw_parts_mut(self.ptr, self.len) }
-    }
-}
 
 /// Splits transform calls across rayon threads.
 #[derive(Clone, Copy, Debug)]
@@ -87,7 +56,10 @@ impl Scheduler for RayonScheduler {
         let out_fmt = x.output_format();
         // DIVERGENCE(scheduler-cleanroom): overlapping output layouts run serially instead of racing.
         let layout = output_layout(out_fmt, ppl, lines, stride);
-        let stripes = if layout == OutLayout::Overlapping || workers <= 1 {
+        // Planar output also runs serially: each stripe's bytes are scattered across every plane, and handing
+        // tasks overlapping `&mut [u8]` views of the whole buffer is undefined behaviour even when their
+        // writes are disjoint. A sound parallel planar path would need per-stripe scratch buffers.
+        let stripes = if layout != OutLayout::Contiguous || workers <= 1 {
             Vec::new()
         } else {
             plan_stripes(in_fmt, out_fmt, ppl, lines, stride, workers, self.min_pixels)
@@ -115,24 +87,7 @@ impl Scheduler for RayonScheduler {
                     }
                 });
             }
-            _ => {
-                let base = SendPtr::new(out);
-                let base = &base;
-                rayon::scope(|s| {
-                    for ws in stripes {
-                        s.spawn(move |_| {
-                            // SAFETY: `base` wraps `out`, which `run` borrows mutably for the whole scope and
-                            // which is not touched by anything else meanwhile. `plan_stripes` makes the
-                            // stripes disjoint in pixels, and `output_layout` returned `Planar`, which
-                            // guarantees that distinct (line, plane, pixel) positions map to distinct output
-                            // bytes. The kernel writes only the positions of `ws`, so no byte is accessed by
-                            // two tasks.
-                            let whole = unsafe { base.slice() };
-                            kernel(&ws, input, whole);
-                        });
-                    }
-                });
-            }
+            _ => unreachable!("only contiguous output is split into stripes"),
         }
     }
 }

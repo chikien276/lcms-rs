@@ -4,7 +4,7 @@
 //!
 //! Disk files of the C testbed (`lcms2link.icc`, `new.icc`, `sRGBlcms2.icc`) become in-memory byte vectors.
 //! The two checks that need `cmsCreateTransform` (ForgedMPE, InducedCorruption) are split in two: the
-//! profile-level half runs now; the transform half is `#[ignore]` until `Transform::new` lands (STUB(xform-create)).
+//! profile-level half runs now; the transform half uses `Transform::new`.
 mod common;
 
 use common::*;
@@ -177,7 +177,6 @@ fn forged_mpe_profile_level() {
 }
 
 #[test]
-#[ignore = "blocked: STUB(xform-create), Transform::new"]
 fn check_forged_mpe() {
     use lcms_core::format::*;
     use lcms_core::xform::Transform;
@@ -217,7 +216,6 @@ fn induced_corruption_profile_level() {
 }
 
 #[test]
-#[ignore = "blocked: STUB(xform-create), Transform::new"]
 fn check_induced_corruption() {
     use lcms_core::format::PixelFormat;
     use lcms_core::xform::Transform;

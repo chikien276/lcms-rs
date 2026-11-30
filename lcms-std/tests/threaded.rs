@@ -170,7 +170,7 @@ fn overlapping_output_runs_serially() {
     assert_eq!(a, b);
 }
 
-/// Small planar image through the unsafe `SendPtr` path. Cheap enough for `cargo miri test miri_planar`.
+/// Small planar image: must match serial output (planar output runs serially in `RayonScheduler`).
 #[test]
 fn miri_planar_stripes() {
     for seed in 0..3 {

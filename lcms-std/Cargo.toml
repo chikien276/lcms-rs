@@ -1,0 +1,18 @@
+[package]
+name = "lcms-std"
+description = "std layer for lcms-core: file I/O, clock, optional rayon threading, CLI tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+threads = ["dep:rayon"]
+
+[dependencies]
+lcms-core = { workspace = true, features = ["std"] }
+rayon = { version = "1", optional = true }
+
+[lints]
+workspace = true

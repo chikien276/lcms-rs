@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 05fda75290b8701b1fc4f06c0f741de48fb8f176ee673802c5de9ea345183fdc # shrinks to ops = [DefineFmt(Some([97, 98, 99])), SetDbl([75], 0.0)]

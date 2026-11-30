@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 57bd8c77c857af6c3e17c8860a6583824ed53bc66f83ec27af18e098e5f8fe5a # shrinks to fmt = Some([37, 43, 46, 48, 102]), v = NaN, row = 0, col = 0
+cc a8c6a46c4ad96bd4b512914c84b32dd2e0e81a3ea5e12dc7d4a2e4cf463e0396 # shrinks to prefix = (None, None), ops = [SetPropMulti { key: [87, 69, 73, 71, 72, 84, 73, 78, 71, 95, 70, 85, 78, 67, 84, 73, 79, 78], sub: Some([98]), val: None }, SetPropMulti { key: [75], sub: Some([97]), val: None }, EnumMulti([87, 69, 73, 71, 72, 84, 73, 78, 71, 95, 70, 85, 78, 67, 84, 73, 79, 78])]

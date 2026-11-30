@@ -1,0 +1,25 @@
+[package]
+name = "lcms-diff"
+description = "Dev-only differential-test harness: builds the C reference (src/*.c only, never plugins/) and compares"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+build = "build.rs"
+
+[build-dependencies]
+cc = "1"
+[dependencies]
+lcms-core = { workspace = true, features = ["std"] }
+libm = { workspace = true }
+proptest = "1"
+
+[dev-dependencies]
+# std-file-io differential tests drive the file layer of lcms-std against the C reference.
+lcms-std = { path = "../lcms-std" }
+
+
+[lints]
+workspace = true

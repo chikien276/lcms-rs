@@ -1,0 +1,5458 @@
+[
+  {
+    "id": "infra-workspace",
+    "wave": 0,
+    "module": "workspace; lcms_core::{types, stage, pipeline, curve, profile, xform}::shells",
+    "source_files": [
+      "include/lcms2.h",
+      "include/lcms2_plugin.h",
+      "src/lcms2_internal.h"
+    ],
+    "functions": [
+      "cargo workspace (lcms-core, lcms-std, lcms-wasm, lcms-diff, fuzz)",
+      "module tree from PLAN.md section 2",
+      "trait declarations from PLAN.md section 3 (IoHandler, TagTypeHandler, StageImpl, OptimizedEval16, InterpolatorFactory, ParametricCurves, FormatterFactory, IntentLinker, Optimizer, TransformFactory, Scheduler, HeaderHandler, Clock, LogSink)",
+      "struct shells: ToneCurve, CurveSegment, InterpParams, Interpolator, Stage, StageData, ClutData, Pipeline, Mlu, NamedColorList, Profile, TagSlot, TagValue, Transform, TransformInfo",
+      "Error/ErrorCode/Result",
+      "lcms2_internal.h struct layouts (api-headers U6)",
+      "CI: no_std build for wasm32-unknown-unknown, clippy, fmt"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [],
+    "est_c_loc": 350,
+    "spec_refs": [
+      "port/analysis/api-headers.md",
+      "port/analysis/cmslut.md",
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": "Type and trait skeleton only (bodies todo!()). Every other unit builds against it. Copy the signatures in PLAN.md section 3 verbatim."
+  },
+  {
+    "id": "core-sig-consts",
+    "wave": 1,
+    "module": "lcms_core::sig",
+    "source_files": [
+      "include/lcms2.h",
+      "include/lcms2_plugin.h",
+      "src/lcms2_internal.h"
+    ],
+    "functions": [
+      "ICC signature newtypes + consts (tag, tag-type, colorspace, class, platform, technology, stage, curve-seg)",
+      "cmsSigStatus*/cmsSigDN*/image-state consts",
+      "INTENT_*",
+      "cmsFLAGS_*",
+      "cmsERROR_* numeric values",
+      "cmsILLUMINANT_TYPE_*",
+      "MAX_* limits",
+      "CMS_LERP_FLAGS_*",
+      "CMS_PACK_FLAGS_*",
+      "SAMPLER_INSPECT",
+      "LCMS_VERSION"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 450,
+    "spec_refs": [
+      "port/analysis/api-headers.md"
+    ],
+    "notes": "u32 newtypes with associated consts, never closed enums."
+  },
+  {
+    "id": "core-numeric",
+    "wave": 1,
+    "module": "lcms_core::{fixed, math}",
+    "source_files": [
+      "include/lcms2.h",
+      "include/lcms2_plugin.h",
+      "src/lcms2_internal.h",
+      "src/cmsplugin.c",
+      "src/cmslut.c",
+      "src/cmsintrp.c"
+    ],
+    "functions": [
+      "_cmsQuickFloor",
+      "_cmsQuickFloorWord",
+      "_cmsQuickSaturateWord",
+      "_cmsToFixedDomain",
+      "_cmsFromFixedDomain",
+      "FIXED_TO_INT",
+      "FIXED_REST_TO_INT",
+      "ROUND_FIXED_TO_INT",
+      "_cmsALIGNLONG",
+      "_cmsALIGNMEM",
+      "MAX_ENCODEABLE_*",
+      "MATRIX_DET_TOLERANCE",
+      "FROM_8_TO_16",
+      "FROM_16_TO_8",
+      "_cms8Fixed8toDouble",
+      "_cmsDoubleTo8Fixed8",
+      "_cms15Fixed16toDouble",
+      "_cmsDoubleTo15Fixed16",
+      "_cmsAdjustEndianess16",
+      "_cmsAdjustEndianess32",
+      "_cmsAdjustEndianess64",
+      "FromFloatTo16",
+      "From16ToFloat",
+      "_cmsQuantizeVal",
+      "LinearInterp (cmsintrp)",
+      "fclamp (cmsintrp)",
+      "math shim: pow/exp/log/log10/sqrt/cbrt/floor/ceil/fabs/sin/cos/atan/atan2 via libm crate"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/api-headers.md",
+      "port/analysis/cmsplugin.md",
+      "port/analysis/cmslut.md",
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": "The single home of every shared numeric helper. Copy the magic-number floor exactly. Use wrapping ops. Test exhaustively against the C build."
+  },
+  {
+    "id": "core-cfmt",
+    "wave": 1,
+    "module": "lcms_core::cfmt",
+    "source_files": [
+      "src/cmsplugin.c",
+      "src/cmscgats.c",
+      "src/cmsps2.c"
+    ],
+    "functions": [
+      "C-printf-exact single-value formatter (%g, %.Ng, %e, %f, %.Nf, %d, %u, %x, %X)",
+      "fmt_g helper",
+      "user DoubleFormatter validation"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 150,
+    "spec_refs": [
+      "port/analysis/cmsplugin.md",
+      "port/analysis/cmscgats-a.md",
+      "port/analysis/cmscgats-b.md",
+      "port/analysis/cmsps2.md"
+    ],
+    "notes": "New code that replaces vsnprintf. Round-trip shortest digits plus C %g trimming rules. Test against snprintf with millions of random f64 values through lcms-diff."
+  },
+  {
+    "id": "core-half",
+    "wave": 1,
+    "module": "lcms_core::half",
+    "source_files": [
+      "src/cmshalf.c"
+    ],
+    "functions": [
+      "_cmsHalf2Float",
+      "_cmsFloat2Half",
+      "Mantissa",
+      "Offset",
+      "Exponent",
+      "Base",
+      "Shift"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 535,
+    "spec_refs": [
+      "port/analysis/cmshalf.md"
+    ],
+    "notes": "Generate the tables by script from the C source. Test all 65536 halves and a large f32 sample. Never use the half crate (C truncates)."
+  },
+  {
+    "id": "core-md5",
+    "wave": 1,
+    "module": "lcms_core::md5",
+    "source_files": [
+      "src/cmsmd5.c"
+    ],
+    "functions": [
+      "byteReverse",
+      "F1-F4/STEP",
+      "cmsMD5_Transform",
+      "cmsMD5alloc",
+      "cmsMD5add",
+      "cmsMD5finish"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "diff-harness",
+    "wave": 1,
+    "module": "lcms-diff (dev-only std crate)",
+    "source_files": [
+      "src/*.c"
+    ],
+    "functions": [
+      "cc build of the C library (-O2 -ffp-contract=off -fno-fast-math, SSE2 math, CMS_DONT_USE_FAST_FLOOR undefined, CMS_NO_HALF_SUPPORT undefined)",
+      "ref_libm.h force-include that routes pow/exp/log/... to Rust libm exports (#[no_mangle] lcmsref_pow etc.)",
+      "shim TUs that #include src/cmspack.c etc. to expose static functions",
+      "bindgen-free hand-written extern decls",
+      "fixed-clock hook for profile dates",
+      "compare helpers (bit-exact, ulp, byte diff with first-mismatch report)",
+      "proptest strategies for formats/pixels"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 0,
+    "spec_refs": [
+      "port/analysis/api-headers.md",
+      "port/analysis/cmspack-b.md",
+      "port/analysis/cmsintrp.md",
+      "port/analysis/tests-misc.md"
+    ],
+    "notes": "New infrastructure, no C port. Every later unit adds its tests here. The C sources are compiled unmodified."
+  },
+  {
+    "id": "mlu-codec",
+    "wave": 1,
+    "module": "lcms_core::named::codec",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "strTo16",
+      "strFrom16",
+      "decodeUTF8",
+      "encodeUTF8",
+      "mywcslen"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "infra-workspace"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "core-pixel-format",
+    "wave": 2,
+    "module": "lcms_core::format",
+    "source_files": [
+      "include/lcms2.h"
+    ],
+    "functions": [
+      "PixelFormat(u32) newtype",
+      "*_SH const fn builders",
+      "T_* accessors",
+      "PT_* consts",
+      "178 TYPE_* consts"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-sig-consts"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/api-headers.md"
+    ],
+    "notes": "BYTES=0 means 8-byte double. Generate TYPE_* with a script from lcms2.h and assert equality with the C values in lcms-diff."
+  },
+  {
+    "id": "core-structs",
+    "wave": 2,
+    "module": "lcms_core::types",
+    "source_files": [
+      "include/lcms2.h"
+    ],
+    "functions": [
+      "CieXyz/CieXyY/CieLab/CieLch/CieJch/triples",
+      "IccHeader",
+      "TagEntry",
+      "DateTimeNumber",
+      "DateTime (struct tm replacement)",
+      "ProfileId([u8;16])",
+      "IccData",
+      "MeasurementConditions/ViewingConditions/VideoSignalType/Mhc2",
+      "Screening",
+      "UcrBg",
+      "PSeqDesc/Seq",
+      "DictEntry",
+      "Vec3/Mat3 types",
+      "Stride",
+      "cmsD50X/Y/Z + D50_XYZ/D50_xyY consts",
+      "perceptual black consts"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-sig-consts"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/api-headers.md",
+      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "core-error-log",
+    "wave": 2,
+    "module": "lcms_core::error",
+    "source_files": [
+      "src/cmserr.c"
+    ],
+    "functions": [
+      "cmsGetEncodedCMMversion",
+      "cmsstrcasecmp",
+      "_cmsTagSignature2String",
+      "allocation-cap helpers (MAX_MEMORY_FOR_ALLOC, try_reserve wrappers)",
+      "cmsSetLogErrorHandlerTHR",
+      "cmsSetLogErrorHandler",
+      "cmsSignalError",
+      "DefaultLogErrorHandlerFunction",
+      "_cmsAllocLogErrorChunk"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-sig-consts"
+    ],
+    "est_c_loc": 160,
+    "spec_refs": [
+      "port/analysis/cmserr.md"
+    ],
+    "notes": "cmsSignalError becomes Error construction plus an optional LogSink warning. The cap is 512 MiB (CMS_LARGE_FILE_SUPPORT is off in the reference build)."
+  },
+  {
+    "id": "intrp-16-1d-3d",
+    "wave": 2,
+    "module": "lcms_core::intrp::k16",
+    "source_files": [
+      "src/cmsintrp.c"
+    ],
+    "functions": [
+      "LinLerp1D",
+      "Eval1Input",
+      "BilinearInterp16",
+      "TrilinearInterp16",
+      "TetrahedralInterp16"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "infra-workspace"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "intrp-float-1d-3d",
+    "wave": 2,
+    "module": "lcms_core::intrp::kf32",
+    "source_files": [
+      "src/cmsintrp.c"
+    ],
+    "functions": [
+      "LinLerp1Dfloat",
+      "Eval1InputFloat",
+      "BilinearInterpFloat",
+      "TrilinearInterpFloat",
+      "TetrahedralInterpFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "infra-workspace"
+    ],
+    "est_c_loc": 290,
+    "spec_refs": [
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": "Clamp the one-past-the-end node (PLAN decision D6)."
+  },
+  {
+    "id": "lut-core-stages",
+    "wave": 2,
+    "module": "lcms_core::lut::stage",
+    "source_files": [
+      "src/cmslut.c"
+    ],
+    "functions": [
+      "_cmsStageAllocPlaceholder",
+      "EvaluateIdentity",
+      "cmsStageAllocIdentity",
+      "cmsStageInputChannels",
+      "cmsStageOutputChannels",
+      "cmsStageType",
+      "cmsStageData",
+      "cmsStageNext",
+      "cmsGetStageContextID",
+      "cmsStageFree",
+      "cmsStageDup",
+      "cmsPipelineCheckAndRetreiveStages",
+      "_cmsStageGetPtrToCurveSet",
+      "Clipper",
+      "_cmsStageClipNegatives",
+      "CurveSetDup",
+      "CurveSetElemTypeFree",
+      "cmsStageAllocToneCurves",
+      "_cmsStageAllocIdentityCurves",
+      "MatrixElemDup",
+      "MatrixElemTypeFree",
+      "cmsStageAllocMatrix",
+      "CubeSize"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-numeric",
+      "core-sig-consts"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmslut.md"
+    ],
+    "notes": "Constructors, getters, Clone/Drop only. The Evaluate* bodies are in lut-stage-eval-pcs."
+  },
+  {
+    "id": "mlu-store",
+    "wave": 2,
+    "module": "lcms_core::named::mlu",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "cmsMLUalloc",
+      "SearchMLUEntry",
+      "AddMLUBlock",
+      "cmsMLUsetASCII",
+      "cmsMLUsetUTF8",
+      "cmsMLUsetWide",
+      "cmsMLUdup",
+      "cmsMLUfree",
+      "cmsMLUtranslationsCount",
+      "cmsMLUtranslationsCodes"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "mlu-codec"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": "Pool is Vec<WChar=i32> with byte offsets, as in C. dup of an empty MLU returns None."
+  },
+  {
+    "id": "cgats-numeric",
+    "wave": 2,
+    "module": "lcms_core::cgats::numeric",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "xpow10",
+      "ReadReal",
+      "ParseFloatNumber"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric"
+    ],
+    "est_c_loc": 180,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-harness",
+    "wave": 2,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Die",
+      "Fail",
+      "SubTest",
+      "Check",
+      "IsGoodVal",
+      "IsGoodFixed15_16",
+      "IsGoodFixed8_8",
+      "IsGoodWord",
+      "IsGoodWordPrec",
+      "CheckBaseTypes",
+      "CheckEndianness",
+      "fixture loader (include_bytes)",
+      "error-sink capture"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "diff-harness",
+      "core-numeric"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": "Also hosts the shared glue that testcms2-c T1 duplicated. The memory plugin harness is dropped."
+  },
+  {
+    "id": "core-mtrx",
+    "wave": 3,
+    "module": "lcms_core::mtrx",
+    "source_files": [
+      "src/cmsmtrx.c"
+    ],
+    "functions": [
+      "_cmsVEC3init",
+      "_cmsVEC3minus",
+      "_cmsVEC3cross",
+      "_cmsVEC3dot",
+      "_cmsVEC3length",
+      "_cmsVEC3distance",
+      "_cmsMAT3identity",
+      "CloseEnough",
+      "_cmsMAT3isIdentity",
+      "_cmsMAT3per",
+      "_cmsMAT3inverse",
+      "_cmsMAT3solve",
+      "_cmsMAT3eval"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "core-structs"
+    ],
+    "est_c_loc": 176,
+    "spec_refs": [
+      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "core-context",
+    "wave": 3,
+    "module": "lcms_core::context",
+    "source_files": [
+      "src/cmsplugin.c",
+      "src/cmserr.c"
+    ],
+    "functions": [
+      "Context (Arc<ContextInner>) + ContextBuilder",
+      "cmsCreateContext",
+      "cmsDupContext",
+      "cmsDeleteContext (Drop)",
+      "cmsGetContextUserData",
+      "cmsUnregisterPlugins",
+      "cmsUnregisterPluginsTHR",
+      "Plugin enum",
+      "cmsPlugin",
+      "cmsPluginTHR",
+      "globalContext defaults (Context::default)",
+      "_cmsRegisterParallelizationPlugin",
+      "_cmsAllocParallelizationPluginChunk",
+      "_cmsRegisterHeaderPlugin",
+      "_cmsAllocHeaderPluginChunk",
+      "alarm-code / adaptation-state atomics storage"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-error-log",
+      "core-structs"
+    ],
+    "est_c_loc": 430,
+    "spec_refs": [
+      "port/analysis/cmsplugin.md",
+      "port/analysis/api-headers.md",
+      "port/analysis/cmserr.md"
+    ],
+    "notes": "Registries are Vec<Arc<dyn Trait>> (newest first). Single-slot: interpolator, scheduler, header. Built-in defaults stay in the owning module's static table and are searched after the plugins."
+  },
+  {
+    "id": "io-handlers",
+    "wave": 3,
+    "module": "lcms_core::io",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "IoHandler trait impls",
+      "NULLRead",
+      "NULLSeek",
+      "NULLTell",
+      "NULLWrite",
+      "NULLClose",
+      "cmsOpenIOhandlerFromNULL",
+      "MemoryRead",
+      "MemorySeek",
+      "MemoryTell",
+      "MemoryWrite",
+      "MemoryClose",
+      "cmsOpenIOhandlerFromMem",
+      "cmsCloseIOhandler"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-error-log"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": "Keep the u32 overflow checks and the truncating memory write."
+  },
+  {
+    "id": "pcs-colorspace-tables",
+    "wave": 3,
+    "module": "lcms_core::pcs::spaces",
+    "source_files": [
+      "src/cmspcs.c"
+    ],
+    "functions": [
+      "_cmsICCcolorSpace",
+      "_cmsLCMScolorSpace",
+      "cmsChannelsOfColorSpace",
+      "cmsChannelsOf",
+      "_cmsReasonableGridpointsByColorspace",
+      "_cmsEndPointsBySpace"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-pixel-format"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmspcs.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pcs-xyz-lab",
+    "wave": 3,
+    "module": "lcms_core::pcs::lab",
+    "source_files": [
+      "src/cmspcs.c"
+    ],
+    "functions": [
+      "cmsXYZ2xyY",
+      "cmsxyY2XYZ",
+      "f",
+      "f_1",
+      "cmsXYZ2Lab",
+      "cmsLab2XYZ",
+      "L2float2",
+      "ab2float2",
+      "L2Fix2",
+      "ab2Fix2",
+      "L2float4",
+      "ab2float4",
+      "L2Fix4",
+      "ab2Fix4",
+      "Clamp_L_doubleV2",
+      "Clamp_ab_doubleV2",
+      "Clamp_L_doubleV4",
+      "Clamp_ab_doubleV4",
+      "cmsLabEncoded2FloatV2",
+      "cmsLabEncoded2Float",
+      "cmsFloat2LabEncodedV2",
+      "cmsFloat2LabEncoded",
+      "XYZ2Fix",
+      "cmsFloat2XYZEncoded",
+      "XYZ2float",
+      "cmsXYZEncoded2Float"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "core-structs"
+    ],
+    "est_c_loc": 280,
+    "spec_refs": [
+      "port/analysis/cmspcs.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cam02-kernel",
+    "wave": 3,
+    "module": "lcms_core::cam02",
+    "source_files": [
+      "src/cmscam02.c"
+    ],
+    "functions": [
+      "compute_n",
+      "compute_z",
+      "computeNbb",
+      "computeFL",
+      "computeD",
+      "XYZtoCAT02",
+      "ChromaticAdaptation",
+      "CAT02toHPE",
+      "NonlinearCompression",
+      "ComputeCorrelates",
+      "InverseCorrelates",
+      "InverseNonlinearity",
+      "HPEtoCAT02",
+      "InverseChromaticAdaptation",
+      "CAT02toXYZ"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "core-structs"
+    ],
+    "est_c_loc": 370,
+    "spec_refs": [
+      "port/analysis/cmscam02.md"
+    ],
+    "notes": "Use the truncated pi 3.141592654."
+  },
+  {
+    "id": "intrp-nd",
+    "wave": 3,
+    "module": "lcms_core::intrp::nd",
+    "source_files": [
+      "src/cmsintrp.c"
+    ],
+    "functions": [
+      "Eval4Inputs",
+      "Eval4InputsFloat",
+      "Eval5Inputs..Eval15Inputs (EVAL_FNS 16-bit)",
+      "Eval5InputsFloat..Eval15InputsFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "intrp-16-1d-3d",
+      "intrp-float-1d-3d"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": "One generic recursive implementation over (table, domain, opta) slices."
+  },
+  {
+    "id": "mlu-get",
+    "wave": 3,
+    "module": "lcms_core::named::mlu_get",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "_cmsMLUgetWide",
+      "cmsMLUgetASCII",
+      "cmsMLUgetUTF8",
+      "cmsMLUgetWide",
+      "cmsMLUgetTranslation"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "mlu-store"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "namedcolor-list",
+    "wave": 3,
+    "module": "lcms_core::named::ncl",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "GrowNamedColorList",
+      "cmsAllocNamedColorList",
+      "cmsFreeNamedColorList",
+      "cmsDupNamedColorList",
+      "cmsAppendNamedColor",
+      "cmsNamedColorCount",
+      "cmsNamedColorInfo",
+      "cmsNamedColorIndex"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-structs"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pseq-dict",
+    "wave": 3,
+    "module": "lcms_core::named::{seq, dict}",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "cmsAllocProfileSequenceDescription",
+      "cmsFreeProfileSequenceDescription",
+      "cmsDupProfileSequenceDescription",
+      "cmsDictAlloc",
+      "cmsDictFree",
+      "DupWcs",
+      "cmsDictAddEntry",
+      "cmsDictDup",
+      "cmsDictGetEntryList",
+      "cmsDictNextEntry"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "mlu-store"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": "Keep prepend order and the order reversal on dup."
+  },
+  {
+    "id": "alpha-convert",
+    "wave": 3,
+    "module": "lcms_core::alpha::convert",
+    "source_files": [
+      "src/cmsalpha.c"
+    ],
+    "functions": [
+      "FormatterPos",
+      "_cmsGetFormatterAlpha",
+      "copy8",
+      "copy16",
+      "copy32",
+      "copy64",
+      "from8to16",
+      "from8to16SE",
+      "from8toFLT",
+      "from8toDBL",
+      "from8toHLF",
+      "from16to8",
+      "from16SEto8",
+      "from16to16",
+      "from16toFLT",
+      "from16SEtoFLT",
+      "from16toDBL",
+      "from16SEtoDBL",
+      "from16toHLF",
+      "from16SEtoHLF",
+      "fromFLTtoDBL",
+      "fromFLTtoHLF",
+      "fromHLFtoFLT",
+      "fromHLFtoDBL",
+      "fromDBLtoFLT",
+      "fromDBLtoHLF"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-numeric",
+      "core-half",
+      "core-pixel-format"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmsalpha.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack-helpers",
+    "wave": 3,
+    "module": "lcms_core::pack::helpers",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "CHANGE_ENDIAN",
+      "REVERSE_FLAVOR_8",
+      "REVERSE_FLAVOR_16",
+      "FomLabV2ToLabV4",
+      "FomLabV4ToLabV2",
+      "IsInkSpace",
+      "PixelSize (cmspack)",
+      "FormatInfo decoder",
+      "Formatter16/FormatterFloat fn types + cursor convention"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-pixel-format",
+      "core-numeric",
+      "infra-workspace"
+    ],
+    "est_c_loc": 120,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md",
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": "Shared quick floor/saturate come from core-numeric. Formatter convention: fn(&TransformInfo, &mut [u16;16], &[u8] or &mut [u8], offset: usize, stride: u32) -> usize (new offset)."
+  },
+  {
+    "id": "cgats-types-tables",
+    "wave": 3,
+    "module": "lcms_core::cgats::types",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "Symbol/WriteMode/KeyVal/Table/It8 type definitions",
+      "TabKeysIT8",
+      "TabKeysCUBE",
+      "PredefinedProperties",
+      "PredefinedSampleID",
+      "BinSrchKey"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-error-log"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md"
+    ],
+    "notes": "Copy the unsorted TabKeysCUBE order verbatim (bug-compatible binary search)."
+  },
+  {
+    "id": "test-fixedpoint",
+    "wave": 3,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "TestSingleFixed15_16",
+      "CheckFixedPoint15_16",
+      "TestSingleFixed8_8",
+      "CheckFixedPoint8_8",
+      "CheckD50Roundtrip",
+      "CheckQuickFloor",
+      "CheckQuickFloorWord"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-registry-fixtures",
+    "wave": 3,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "main (testcms2) -> cargo test layout + ignored exhaustive set",
+      "PrintSupportedIntents"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io-codec",
+    "wave": 4,
+    "module": "lcms_core::io::codec",
+    "source_files": [
+      "src/cmsplugin.c"
+    ],
+    "functions": [
+      "_cmsReadUInt8Number",
+      "_cmsReadUInt16Number",
+      "_cmsReadUInt16Array",
+      "_cmsReadUInt32Number",
+      "_cmsReadUInt64Number",
+      "_cmsReadFloat32Number",
+      "_cmsRead15Fixed16Number",
+      "_cmsReadXYZNumber",
+      "_cmsWriteUInt8Number",
+      "_cmsWriteUInt16Number",
+      "_cmsWriteUInt16Array",
+      "_cmsWriteUInt32Number",
+      "_cmsWriteUInt64Number",
+      "_cmsWriteFloat32Number",
+      "_cmsWrite15Fixed16Number",
+      "_cmsWriteXYZNumber",
+      "_cmsReadTypeBase",
+      "_cmsWriteTypeBase",
+      "_cmsReadAlignment",
+      "_cmsWriteAlignment",
+      "_cmsDecodeDateTimeNumber",
+      "_cmsEncodeDateTimeNumber",
+      "_cmsGetTime (Clock trait + pure unix_to_datetime)",
+      "_cmsIOPrintf"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io-handlers",
+      "core-numeric",
+      "core-cfmt"
+    ],
+    "est_c_loc": 400,
+    "spec_refs": [
+      "port/analysis/cmsplugin.md",
+      "port/analysis/api-headers.md"
+    ],
+    "notes": "_cmsReadFloat32Number: compare fabs as f64 against 1e20 and accept only zero/normal classes, storing the value before validating. Fixed-point math comes from core-numeric. _cmsIOPrintf keeps the 2047-byte limit and comma-to-period replacement."
+  },
+  {
+    "id": "pcs-lch-deltae",
+    "wave": 4,
+    "module": "lcms_core::pcs::delta",
+    "source_files": [
+      "src/cmspcs.c"
+    ],
+    "functions": [
+      "RADIANS",
+      "atan2deg",
+      "Sqr",
+      "cmsLab2LCh",
+      "cmsLCh2Lab",
+      "cmsDeltaE",
+      "cmsCIE94DeltaE",
+      "ComputeLBFD",
+      "cmsBFDdeltaE",
+      "cmsCMCdeltaE",
+      "cmsCIE2000DeltaE"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmspcs.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "wtpnt",
+    "wave": 4,
+    "module": "lcms_core::wtpnt",
+    "source_files": [
+      "src/cmswtpnt.c"
+    ],
+    "functions": [
+      "cmsD50_XYZ",
+      "cmsD50_xyY",
+      "cmsWhitePointFromTemp",
+      "isotempdata",
+      "cmsTempFromWhitePoint",
+      "ComputeChromaticAdaptation",
+      "_cmsAdaptationMatrix",
+      "_cmsAdaptMatrixToD50",
+      "_cmsBuildRGB2XYZtransferMatrix",
+      "cmsAdaptToIlluminant"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-mtrx",
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 353,
+    "spec_refs": [
+      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cam02-api",
+    "wave": 4,
+    "module": "lcms_core::cam02",
+    "source_files": [
+      "src/cmscam02.c"
+    ],
+    "functions": [
+      "cmsCIECAM02Init",
+      "cmsCIECAM02Done",
+      "cmsCIECAM02Forward",
+      "cmsCIECAM02Reverse"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "cam02-kernel"
+    ],
+    "est_c_loc": 120,
+    "spec_refs": [
+      "port/analysis/cmscam02.md"
+    ],
+    "notes": "Keep the D_CALCULATE == -1.0 sentinel. Done becomes Drop."
+  },
+  {
+    "id": "cmssm-gbd",
+    "wave": 4,
+    "module": "lcms_core::gbd",
+    "source_files": [
+      "src/cmssm.c"
+    ],
+    "functions": [
+      "_cmsAtan2",
+      "ToSpherical",
+      "ToCartesian",
+      "QuantizeToSector",
+      "LineOf2Points",
+      "GetPointOfLine",
+      "ClosestLineToLine",
+      "GetPoint",
+      "FindNearSectors",
+      "InterpolateMissingSector",
+      "cmsGBDAlloc",
+      "cmsGBDFree",
+      "cmsGDBAddPoint",
+      "cmsGDBCheckPoint",
+      "cmsGDBCompute"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-mtrx"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmssm.md"
+    ],
+    "notes": "The #if 0 VRML dump is not ported."
+  },
+  {
+    "id": "intrp-params-factory",
+    "wave": 4,
+    "module": "lcms_core::intrp",
+    "source_files": [
+      "src/cmsintrp.c"
+    ],
+    "functions": [
+      "DefaultInterpolatorsFactory",
+      "_cmsComputeInterpParamsEx",
+      "_cmsComputeInterpParams",
+      "_cmsSetInterpolationRoutine",
+      "_cmsRegisterInterpPlugin",
+      "_cmsAllocInterpPluginChunk",
+      "_cmsFreeInterpParams (Drop)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "intrp-nd",
+      "core-context"
+    ],
+    "est_c_loc": 290,
+    "spec_refs": [
+      "port/analysis/cmsintrp.md"
+    ],
+    "notes": "Keep the nIn>=4 && nOut>=128 rejection. Reject nSamples==0 with Err."
+  },
+  {
+    "id": "gamma-parametric",
+    "wave": 4,
+    "module": "lcms_core::gamma::parametric",
+    "source_files": [
+      "src/cmsgamma.c"
+    ],
+    "functions": [
+      "DefaultEvalParametricFn",
+      "sigmoid_base",
+      "inverted_sigmoid_base",
+      "sigmoid_factory",
+      "inverse_sigmoid_factory",
+      "IsInSet",
+      "GetParametricCurveByType",
+      "DefaultCurves",
+      "_cmsRegisterParametricCurvesPlugin",
+      "DupPluginCurvesList",
+      "_cmsAllocCurvesPluginChunk"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "core-numeric",
+      "core-context"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsgamma.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "namedcolor-stage",
+    "wave": 4,
+    "module": "lcms_core::named::stage",
+    "source_files": [
+      "src/cmsnamed.c"
+    ],
+    "functions": [
+      "EvalNamedColorPCS",
+      "EvalNamedColor",
+      "DupNamedColorList",
+      "FreeNamedColorList",
+      "_cmsStageAllocNamedColor",
+      "cmsGetNamedColorList"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "namedcolor-list",
+      "lut-core-stages"
+    ],
+    "est_c_loc": 110,
+    "spec_refs": [
+      "port/analysis/cmsnamed.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "alpha-quantize-extra",
+    "wave": 4,
+    "module": "lcms_core::alpha",
+    "source_files": [
+      "src/cmsalpha.c"
+    ],
+    "functions": [
+      "_cmsQuickSaturateByte",
+      "fromFLTto8",
+      "fromFLTto16",
+      "fromFLTto16SE",
+      "fromHLFto8",
+      "fromHLFto16",
+      "fromHLFto16SE",
+      "fromDBLto8",
+      "fromDBLto16",
+      "fromDBLto16SE",
+      "trueBytesSize",
+      "ComputeIncrementsForChunky",
+      "ComputeIncrementsForPlanar",
+      "ComputeComponentIncrements",
+      "_cmsHandleExtraChannels"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "alpha-convert"
+    ],
+    "est_c_loc": 340,
+    "spec_refs": [
+      "port/analysis/cmsalpha.md"
+    ],
+    "notes": "Merges alpha_quantize, alpha_layout and alpha_handle_extra."
+  },
+  {
+    "id": "unroll16-fixed",
+    "wave": 4,
+    "module": "lcms_core::pack::unroll16",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "Unroll4Bytes",
+      "Unroll4BytesReverse",
+      "Unroll4BytesSwapFirst",
+      "Unroll4BytesSwap",
+      "Unroll4BytesSwapSwapFirst",
+      "Unroll3Bytes",
+      "Unroll3BytesSkip1Swap",
+      "Unroll3BytesSkip1SwapSwapFirst",
+      "Unroll3BytesSkip1SwapFirst",
+      "Unroll3BytesSwap",
+      "UnrollLabV2_8",
+      "UnrollALabV2_8",
+      "UnrollLabV2_16",
+      "Unroll2Bytes",
+      "Unroll1Byte",
+      "Unroll1ByteSkip1",
+      "Unroll1ByteSkip2",
+      "Unroll1ByteReversed",
+      "Unroll4Words",
+      "Unroll4WordsReverse",
+      "Unroll4WordsSwapFirst",
+      "Unroll4WordsSwap",
+      "Unroll4WordsSwapSwapFirst",
+      "Unroll3Words",
+      "Unroll3WordsSwap",
+      "Unroll3WordsSkip1Swap",
+      "Unroll3WordsSkip1SwapFirst",
+      "Unroll1Word",
+      "Unroll1WordReversed",
+      "Unroll1WordSkip3",
+      "Unroll2Words"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "unroll16-generic",
+    "wave": 4,
+    "module": "lcms_core::pack::unroll16_generic",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "UnrollChunkyBytes",
+      "UnrollPlanarBytes",
+      "UnrollAnyWords",
+      "UnrollAnyWordsPremul",
+      "UnrollPlanarWords",
+      "UnrollPlanarWordsPremul"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md"
+    ],
+    "notes": "Premul with Extra==0: do not read out of bounds. Treat alpha as 0xFFFF and document."
+  },
+  {
+    "id": "unroll-float-to16",
+    "wave": 4,
+    "module": "lcms_core::pack::unroll_f2_16",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "UnrollLabDoubleTo16",
+      "UnrollLabFloatTo16",
+      "UnrollXYZDoubleTo16",
+      "UnrollXYZFloatTo16",
+      "UnrollDoubleTo16",
+      "UnrollFloatTo16",
+      "UnrollDouble1Chan"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers",
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "unroll-to-float",
+    "wave": 4,
+    "module": "lcms_core::pack::unroll_float",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "Unroll8ToFloat",
+      "Unroll16ToFloat",
+      "UnrollFloatsToFloat",
+      "UnrollDoublesToFloat",
+      "UnrollLabDoubleToFloat",
+      "UnrollLabFloatToFloat",
+      "UnrollXYZDoubleToFloat",
+      "UnrollXYZFloatToFloat",
+      "lab4toFloat",
+      "UnrollLabV2_8ToFloat",
+      "UnrollALabV2_8ToFloat",
+      "UnrollLabV2_16ToFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers",
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 430,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack16-generic",
+    "wave": 4,
+    "module": "lcms_core::pack::pack16_generic",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "PackChunkyBytes",
+      "PackChunkyWords",
+      "PackPlanarBytes",
+      "PackPlanarWords"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 310,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md"
+    ],
+    "notes": "Premul multiply with the alpha read back from the output buffer. SwapFirst rotate of the output."
+  },
+  {
+    "id": "pack16-4ch-6ch-lab",
+    "wave": 4,
+    "module": "lcms_core::pack::pack16_fixed",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "Pack6Bytes",
+      "Pack6BytesSwap",
+      "Pack6Words",
+      "Pack6WordsSwap",
+      "Pack4Bytes",
+      "Pack4BytesReverse",
+      "Pack4BytesSwapFirst",
+      "Pack4BytesSwap",
+      "Pack4BytesSwapSwapFirst",
+      "Pack4Words",
+      "Pack4WordsReverse",
+      "Pack4WordsSwap",
+      "Pack4WordsBigEndian",
+      "PackLabV2_8",
+      "PackALabV2_8",
+      "PackLabV2_16"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmspack-a.md",
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": "Pack4BytesReverse is claimed by both the cmspack-a and cmspack-b analyses. It is assigned here."
+  },
+  {
+    "id": "pack16-3ch-1ch",
+    "wave": 4,
+    "module": "lcms_core::pack::pack16_fixed",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "Pack3Bytes",
+      "Pack3BytesOptimized",
+      "Pack3BytesSwap",
+      "Pack3BytesSwapOptimized",
+      "Pack3Words",
+      "Pack3WordsSwap",
+      "Pack3WordsBigEndian",
+      "Pack1Byte",
+      "Pack1ByteReversed",
+      "Pack1ByteSkip1",
+      "Pack1ByteSkip1SwapFirst",
+      "Pack1Word",
+      "Pack1WordReversed",
+      "Pack1WordBigEndian",
+      "Pack1WordSkip1",
+      "Pack1WordSkip1SwapFirst"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack16-3ch-skip1",
+    "wave": 4,
+    "module": "lcms_core::pack::pack16_fixed",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "Pack3BytesAndSkip1",
+      "Pack3BytesAndSkip1Optimized",
+      "Pack3BytesAndSkip1SwapFirst",
+      "Pack3BytesAndSkip1SwapFirstOptimized",
+      "Pack3BytesAndSkip1Swap",
+      "Pack3BytesAndSkip1SwapOptimized",
+      "Pack3BytesAndSkip1SwapSwapFirst",
+      "Pack3BytesAndSkip1SwapSwapFirstOptimized",
+      "Pack3WordsAndSkip1",
+      "Pack3WordsAndSkip1Swap",
+      "Pack3WordsAndSkip1SwapFirst",
+      "Pack3WordsAndSkip1SwapSwapFirst"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack-from16-float-dest",
+    "wave": 4,
+    "module": "lcms_core::pack::from16_float",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "PackLabDoubleFrom16",
+      "PackLabFloatFrom16",
+      "PackXYZDoubleFrom16",
+      "PackXYZFloatFrom16",
+      "PackDoubleFrom16",
+      "PackFloatFrom16"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers",
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 235,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": "Keep the Reverse = maximum - v/maximum quirk and the swap1 memmove rotate."
+  },
+  {
+    "id": "pack-from-float-generic",
+    "wave": 4,
+    "module": "lcms_core::pack::from_float",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "PackBytesFromFloat",
+      "PackWordsFromFloat",
+      "PackFloatsFromFloat",
+      "PackDoublesFromFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack-lab-xyz-from-float",
+    "wave": 4,
+    "module": "lcms_core::pack::from_float_pcs",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "PackLabFloatFromFloat",
+      "PackLabDoubleFromFloat",
+      "PackEncodedBytesLabV2FromFloat",
+      "PackEncodedWordsLabV2FromFloat",
+      "PackXYZFloatFromFloat",
+      "PackXYZDoubleFromFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers",
+      "pcs-xyz-lab"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack-half",
+    "wave": 4,
+    "module": "lcms_core::pack::half",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "UnrollHalfTo16",
+      "UnrollHalfToFloat",
+      "PackHalfFrom16",
+      "PackHalfFromFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "pack-helpers",
+      "core-half"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cgats-charclass-strings",
+    "wave": 4,
+    "module": "lcms_core::cgats::strings",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "isseparator",
+      "ismiddle",
+      "isidchar",
+      "isfirstidchar",
+      "StringAlloc",
+      "StringClear",
+      "StringAppend",
+      "StringPtr",
+      "StringCat",
+      "isabsolutepath",
+      "BuildAbsolutePath",
+      "NoMeta",
+      "satoi",
+      "atoi emulation"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "cgats-types-tables"
+    ],
+    "est_c_loc": 160,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md",
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": "satoi is claimed by both cmscgats analyses. It is assigned here. Emulate glibc atoi on the 64-bit host (long, then truncate to int)."
+  },
+  {
+    "id": "io0-profile-struct",
+    "wave": 4,
+    "module": "lcms_core::profile",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "Profile/TagSlot (OnceCell cache)",
+      "cmsCreateProfilePlaceholder",
+      "cmsGetProfileContextID",
+      "cmsGetProfileIOhandler",
+      "cmsGetTagCount",
+      "cmsGetTagSignature",
+      "cmsGetTagOffsetAndSize",
+      "header getters/setters (CMM, RenderingIntent, Flags, Manufacturer, Creator, Model, Attributes, ProfileID, CreationDateTime, PCS, ColorSpace, DeviceClass, EncodedICCversion)",
+      "_cmsSetProfileUserData",
+      "_cmsGetProfileUserData"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io-handlers",
+      "core-context",
+      "core-structs"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": "Fix the off-by-one in getters (n == TagCount returns None) and record it as a documented divergence."
+  },
+  {
+    "id": "intents-registry",
+    "wave": 4,
+    "module": "lcms_core::intents::registry",
+    "source_files": [
+      "src/cmscnvrt.c"
+    ],
+    "functions": [
+      "SearchIntent",
+      "_cmsRegisterRenderingIntentPlugin",
+      "DupPluginIntentsList",
+      "_cmsAllocIntentsPluginChunk",
+      "cmsGetSupportedIntentsTHR",
+      "cmsGetSupportedIntents",
+      "TranslateNonICCIntents",
+      "ColorSpaceIsCompatible",
+      "is_cmyk_devicelink"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-context"
+    ],
+    "est_c_loc": 130,
+    "spec_refs": [
+      "port/analysis/cmscnvrt.md"
+    ],
+    "notes": "The DefaultIntents table lives in black-preserve-k-plane (it references all built-in linkers). Use STUB until then."
+  },
+  {
+    "id": "gamma-curve",
+    "wave": 5,
+    "module": "lcms_core::gamma",
+    "source_files": [
+      "src/cmsgamma.c"
+    ],
+    "functions": [
+      "AllocateToneCurveStruct",
+      "EntriesByGamma",
+      "EvalSegmentedFn",
+      "cmsBuildTabulatedToneCurve16",
+      "cmsBuildSegmentedToneCurve",
+      "cmsBuildTabulatedToneCurveFloat",
+      "cmsBuildParametricToneCurve",
+      "cmsBuildGamma",
+      "cmsFreeToneCurve",
+      "cmsFreeToneCurveTriple",
+      "cmsDupToneCurve",
+      "cmsEvalToneCurveFloat",
+      "cmsEvalToneCurve16",
+      "cmsGetToneCurveEstimatedTableEntries",
+      "cmsGetToneCurveEstimatedTable",
+      "cmsGetToneCurveSegment",
+      "cmsGetToneCurveParametricType",
+      "cmsIsToneCurveMultisegment"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "gamma-parametric",
+      "intrp-params-factory"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsgamma.md"
+    ],
+    "notes": "Reject an unknown parametric type with Err at build time (documented divergence)."
+  },
+  {
+    "id": "lut-stage-clut",
+    "wave": 5,
+    "module": "lcms_core::lut::clut",
+    "source_files": [
+      "src/cmslut.c"
+    ],
+    "functions": [
+      "EvaluateCLUTfloat",
+      "EvaluateCLUTfloatIn16",
+      "CLUTElemDup",
+      "CLutElemTypeFree",
+      "cmsStageAllocCLut16bitGranular",
+      "cmsStageAllocCLut16bit",
+      "cmsStageAllocCLutFloat",
+      "cmsStageAllocCLutFloatGranular",
+      "IdentitySampler",
+      "_cmsStageAllocIdentityCLut",
+      "cmsStageSampleCLut16bit",
+      "cmsStageSampleCLutFloat",
+      "cmsSliceSpace16",
+      "cmsSliceSpaceFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "lut-core-stages",
+      "intrp-params-factory"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmslut.md"
+    ],
+    "notes": "Table stored as Arc<[u16]>/Arc<[f32]> (decision D5)."
+  },
+  {
+    "id": "pack-tables",
+    "wave": 5,
+    "module": "lcms_core::pack::tables",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "InputFormatters16",
+      "InputFormattersFloat",
+      "OutputFormatters16",
+      "OutputFormattersFloat",
+      "_cmsGetStockInputFormatter",
+      "_cmsGetStockOutputFormatter"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "unroll16-fixed",
+      "unroll16-generic",
+      "unroll-float-to16",
+      "unroll-to-float",
+      "pack16-generic",
+      "pack16-4ch-6ch-lab",
+      "pack16-3ch-1ch",
+      "pack16-3ch-skip1",
+      "pack-from16-float-dest",
+      "pack-from-float-generic",
+      "pack-lab-xyz-from-float",
+      "pack-half"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": "Table order matters. Keep the OPTIMIZED rows even though they are unreachable."
+  },
+  {
+    "id": "cgats-keylist",
+    "wave": 5,
+    "module": "lcms_core::cgats::keylist",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "IsAvailableOnList",
+      "AddToList",
+      "AddAvailableProperty",
+      "AddAvailableSampleID"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "cgats-charclass-strings"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "cgats-lexer",
+    "wave": 5,
+    "module": "lcms_core::cgats::lexer",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "NextCh",
+      "InStringSymbol",
+      "InSymbol",
+      "SynError",
+      "Check (cgats lexer)",
+      "CheckEOLN",
+      "Skip",
+      "SkipEOLN",
+      "GetVal",
+      "GetTable",
+      "IncludeResolver trait"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "cgats-charclass-strings",
+      "cgats-numeric",
+      "core-cfmt"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-core",
+    "wave": 5,
+    "module": "lcms_core::tagtypes::common",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "TagTypeHandler helpers / HandlerCx",
+      "TagValue enum finalisation",
+      "_cmsReadWCharArray",
+      "_cmsWriteWCharArray",
+      "is_surrogate",
+      "is_high_surrogate",
+      "is_low_surrogate",
+      "surrogate_to_utf32",
+      "convert_utf16_to_utf32",
+      "ReadPositionTable",
+      "WritePositionTable"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io-codec",
+      "mlu-store"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io0-version",
+    "wave": 5,
+    "module": "lcms_core::profile::version",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "BaseToBase",
+      "cmsSetProfileVersion",
+      "cmsGetProfileVersion",
+      "_validatedVersion",
+      "validDeviceClass",
+      "SupportedICCVersion",
+      "ReadHeaderPlugin",
+      "WriteHeaderPlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io0-profile-struct",
+      "core-numeric"
+    ],
+    "est_c_loc": 140,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ps2-writer-static",
+    "wave": 5,
+    "module": "lcms_core::ps2::emit",
+    "source_files": [
+      "src/cmsps2.c"
+    ],
+    "functions": [
+      "Word2Byte",
+      "WriteByte",
+      "RemoveCR",
+      "EmitPSEscaped",
+      "EmitHeader",
+      "EmitIntent",
+      "BuildColorantList",
+      "PsWriter sink",
+      "EmitWhiteBlackD50",
+      "EmitRangeCheck",
+      "EmitLab2XYZ",
+      "EmitPQRStage",
+      "EmitXYZ2Lab",
+      "EmitCIEBasedA",
+      "EmitCIEBasedABC"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io-codec",
+      "core-cfmt",
+      "core-structs"
+    ],
+    "est_c_loc": 370,
+    "spec_refs": [
+      "port/analysis/cmsps2.md"
+    ],
+    "notes": "Merges ps2_writer_fmt and ps2_static_emit. The column counter is writer state. The clock is injected."
+  },
+  {
+    "id": "test-interp1d",
+    "wave": 5,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "BuildTable",
+      "Check1D",
+      "Check1DLERP2",
+      "Check1DLERP3",
+      "Check1DLERP4",
+      "Check1DLERP6",
+      "Check1DLERP18",
+      "Check1DLERP2Down",
+      "Check1DLERP3Down",
+      "Check1DLERP6Down",
+      "Check1DLERP18Down",
+      "ExhaustiveCheck1DLERP",
+      "ExhaustiveCheck1DLERPDown"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "intrp-params-factory"
+    ],
+    "est_c_loc": 160,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-interp3d",
+    "wave": 5,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Check3DinterpolationFloatTetrahedral",
+      "Check3DinterpolationFloatTrilinear",
+      "Check3DinterpolationTetrahedral16",
+      "Check3DinterpolationTrilinear16",
+      "ExaustiveCheck3DinterpolationFloatTetrahedral",
+      "ExaustiveCheck3DinterpolationFloatTrilinear",
+      "ExhaustiveCheck3DinterpolationTetrahedral16",
+      "ExhaustiveCheck3DinterpolationTrilinear16"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "intrp-params-factory"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-colorimetry",
+    "wave": 5,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckLab2LCh",
+      "CheckLab2XYZ",
+      "CheckLab2xyY",
+      "CheckLabV2encoding",
+      "CheckLabV4encoding",
+      "CheckTemp2CHRM"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "pcs-lch-deltae",
+      "wtpnt"
+    ],
+    "est_c_loc": 180,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-alpha-fixed",
+    "wave": 5,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/alpha_test.c"
+    ],
+    "functions": [
+      "to_premul8_float",
+      "from_premul8_float",
+      "to_premul16_float",
+      "from_premul16_float",
+      "to_premul16",
+      "from_premul16",
+      "to_premul8",
+      "from_premul8",
+      "dif16to",
+      "dif16from",
+      "dif8to",
+      "dif8from",
+      "toFixedDomain",
+      "fromFixedDomain",
+      "main (alpha_test)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "alpha-quantize-extra"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/tests-misc.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "gamma-reverse-analysis",
+    "wave": 6,
+    "module": "lcms_core::gamma::reverse",
+    "source_files": [
+      "src/cmsgamma.c"
+    ],
+    "functions": [
+      "cmsIsToneCurveLinear",
+      "cmsIsToneCurveMonotonic",
+      "cmsIsToneCurveDescending",
+      "cmsEstimateGamma",
+      "GetInterval",
+      "cmsReverseToneCurveEx",
+      "cmsReverseToneCurve",
+      "cmsJoinToneCurve"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "gamma-curve"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmsgamma.md"
+    ],
+    "notes": "Merges G3 and G4. Keep the loop-carried stale a/b. cmsEstimateGamma accumulation order matters."
+  },
+  {
+    "id": "lut-stage-eval-pcs",
+    "wave": 6,
+    "module": "lcms_core::lut::eval",
+    "source_files": [
+      "src/cmslut.c"
+    ],
+    "functions": [
+      "EvaluateCurves",
+      "EvaluateMatrix",
+      "EvaluateLab2XYZ",
+      "_cmsStageAllocLab2XYZ",
+      "_cmsStageAllocLabV2ToV4curves",
+      "_cmsStageAllocLabV2ToV4",
+      "_cmsStageAllocLabV4ToV2",
+      "_cmsStageNormalizeFromLabFloat",
+      "_cmsStageNormalizeFromXyzFloat",
+      "_cmsStageNormalizeToLabFloat",
+      "_cmsStageNormalizeToXyzFloat",
+      "EvaluateXYZ2Lab",
+      "_cmsStageAllocXYZ2Lab",
+      "_cmsStageAllocLabPrelin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "lut-core-stages",
+      "pcs-xyz-lab",
+      "gamma-curve"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmslut.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "pack-registry",
+    "wave": 6,
+    "module": "lcms_core::pack::registry",
+    "source_files": [
+      "src/cmspack.c"
+    ],
+    "functions": [
+      "cmsFormattersFactoryList",
+      "DupFormatterFactoryList",
+      "_cmsAllocFormattersPluginChunk",
+      "_cmsRegisterFormattersPlugin",
+      "_cmsGetFormatter",
+      "_cmsFormatterIsFloat",
+      "_cmsFormatterIs8bit",
+      "cmsFormatterForColorspaceOfProfile",
+      "cmsFormatterForPCSOfProfile"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "pack-tables",
+      "core-context",
+      "pcs-colorspace-tables"
+    ],
+    "est_c_loc": 150,
+    "spec_refs": [
+      "port/analysis/cmspack-b.md"
+    ],
+    "notes": "cmsFormatterFor*OfProfile need Profile header getters (io0-profile-struct). Stub them if needed."
+  },
+  {
+    "id": "cgats-container-api",
+    "wave": 6,
+    "module": "lcms_core::cgats::api",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "cmsIT8Alloc",
+      "cmsIT8Free",
+      "AllocTable",
+      "cmsIT8SetTable",
+      "cmsIT8GetSheetType",
+      "cmsIT8SetSheetType",
+      "cmsIT8SetComment",
+      "cmsIT8SetPropertyStr",
+      "cmsIT8SetPropertyDbl",
+      "cmsIT8SetPropertyHex",
+      "cmsIT8SetPropertyUncooked",
+      "cmsIT8SetPropertyMulti",
+      "cmsIT8GetProperty",
+      "cmsIT8GetPropertyDbl",
+      "cmsIT8GetPropertyMulti",
+      "AllocateDataFormat",
+      "GetDataFormat"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "cgats-keylist",
+      "cgats-numeric",
+      "core-cfmt"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmscgats-a.md",
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": "AllocateDataFormat, GetDataFormat and cmsIT8GetPropertyMulti are claimed by both cmscgats analyses. They are assigned here. AllocChunk, AllocBigBlock and AllocString are dropped."
+  },
+  {
+    "id": "types-scalars-1",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::scalars",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_XYZ_Read/Write/Dup/Free",
+      "DecideXYZtype",
+      "Type_Chromaticity_Read/Write/Dup/Free",
+      "SaveOneChromaticity",
+      "Type_ColorantOrderType_Read/Write/Dup/Free",
+      "Type_UInt8_Read/Write/Dup/Free",
+      "Type_UInt32_Read/Write/Dup/Free",
+      "Type_UInt64_Read/Write/Dup/Free"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-scalars-2",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::scalars",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_S15Fixed16_Read/Write/Dup/Free",
+      "Type_U16Fixed16_Read/Write/Dup/Free",
+      "Type_Signature_Read/Write/Dup/Free",
+      "Type_Data_Read/Write/Dup/Free",
+      "Type_DateTime_Read/Write/Dup/Free",
+      "Type_Measurement_Read/Write/Dup/Free"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": "U16Fixed16 write uses the floor(v*65536+0.5) cast. Out-of-range values saturate (D9)."
+  },
+  {
+    "id": "types-text-desc",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::text",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_Text_Read/Write/Dup/Free",
+      "DecideTextType",
+      "Type_Text_Description_Read/Write/Dup/Free",
+      "DecideTextDescType"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-core",
+      "mlu-get"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-mlu",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::mluc",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_MLU_Read/Write/Dup/Free"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-core",
+      "mlu-get"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md",
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Must support the phantom Tell-8 base when the dictionary calls it."
+  },
+  {
+    "id": "types-curves",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::curves",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_Curve_Read/Write/Dup/Free",
+      "DecideCurveType",
+      "Type_ParametricCurve_Read/Write/Dup/Free",
+      "ParamsByType"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "gamma-curve"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-named-color",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::named",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_ColorantTable_Read/Write/Dup/Free",
+      "Type_NamedColor_Read/Write/Dup/Free"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "namedcolor-list"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-ps-misc",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::misc",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_UcrBg_Read/Write/Dup/Free",
+      "ReadCountAndString",
+      "WriteCountAndString",
+      "Type_CrdInfo_Read/Write/Dup/Free",
+      "Type_Screening_Read/Write/Dup/Free",
+      "Type_ViewingConditions_Read/Write/Dup/Free"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "gamma-curve",
+      "mlu-store"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md",
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Type_ViewingConditions_Dup/Free are claimed by both cmstypes-b and cmstypes-c. They are assigned here. Emulate size_t arithmetic as u64."
+  },
+  {
+    "id": "types-mpe-curves",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::mpe_curves",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "GenericMPEdup",
+      "GenericMPEfree",
+      "ReadSegmentedCurve",
+      "ReadMPECurve",
+      "Type_MPEcurve_Read",
+      "WriteSegmentedCurve",
+      "WriteMPECurve",
+      "Type_MPEcurve_Write"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-core",
+      "gamma-curve",
+      "lut-core-stages"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-mpe-matrix-clut",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::mpe_mc",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_MPEmatrix_Read",
+      "Type_MPEmatrix_Write",
+      "Type_MPEclut_Read",
+      "Type_MPEclut_Write"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "lut-stage-clut"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-cicp-mhc2",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::video",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_VideoSignal_Read/Write/Dup/Free",
+      "SetIdentity",
+      "CloseEnough (cmstypes)",
+      "IsIdentity",
+      "Type_MHC2_Free",
+      "Type_MHC2_Dup",
+      "WriteDoubles",
+      "Type_MHC2_Write",
+      "ReadDoublesAt",
+      "Type_MHC2_Read"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Type_MHC2_Write leaves the io position after the offsets. Replicate it."
+  },
+  {
+    "id": "types-tag-registry",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::tags",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "SupportedTags (66 descriptors)",
+      "DupTagList",
+      "_cmsAllocTagPluginChunk",
+      "_cmsRegisterTagPlugin",
+      "_cmsGetTagDescriptor",
+      "_cmsAvoidTypeCheckOnTags"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "core-context"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Descriptors reference DecideType fns by path. Use STUB if the owner is not done yet."
+  },
+  {
+    "id": "types-type-registry",
+    "wave": 6,
+    "module": "lcms_core::tagtypes::registry",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "SupportedTagTypes (36 handlers)",
+      "DupTagTypeList",
+      "_cmsAllocTagTypePluginChunk",
+      "_cmsRegisterTagTypePlugin",
+      "_cmsGetTagTypeHandler"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-core",
+      "core-context"
+    ],
+    "est_c_loc": 150,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Mechanism plus an empty SUPPORTED_TAG_TYPES table in registry.rs. Each handler unit appends its own rows in C table order (row positions are pre-numbered in comments by this unit)."
+  },
+  {
+    "id": "io0-header-rw",
+    "wave": 6,
+    "module": "lcms_core::profile::header",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "_cmsReadHeader",
+      "_cmsWriteHeader",
+      "CompatibleTypes",
+      "cmsOpenProfileFromMem(THR)",
+      "cmsOpenProfileFromIOhandler(THR)",
+      "cmsOpenProfileFromIOhandler2THR"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io0-version",
+      "io-codec"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-parametric-oracles",
+    "wave": 6,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Gamma",
+      "CIE122",
+      "IEC61966_3",
+      "IEC61966_21",
+      "param_5",
+      "param_6",
+      "param_7",
+      "param_8",
+      "sigmoidal",
+      "CheckSingleParametric",
+      "CheckParametricToneCurves"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "gamma-curve"
+    ],
+    "est_c_loc": 280,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "gamma-smooth",
+    "wave": 7,
+    "module": "lcms_core::gamma::smooth",
+    "source_files": [
+      "src/cmsgamma.c"
+    ],
+    "functions": [
+      "smooth2",
+      "cmsSmoothToneCurve"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 160,
+    "spec_refs": [
+      "port/analysis/cmsgamma.md"
+    ],
+    "notes": "Strict f32 operation order, 1-based arrays."
+  },
+  {
+    "id": "lut-pipeline",
+    "wave": 7,
+    "module": "lcms_core::lut::pipeline",
+    "source_files": [
+      "src/cmslut.c"
+    ],
+    "functions": [
+      "BlessLUT",
+      "_LUTeval16",
+      "_LUTevalFloat",
+      "cmsPipelineAlloc",
+      "cmsGetPipelineContextID",
+      "cmsPipelineInputChannels",
+      "cmsPipelineOutputChannels",
+      "cmsPipelineFree",
+      "cmsPipelineEval16",
+      "cmsPipelineEvalFloat",
+      "cmsPipelineDup",
+      "cmsPipelineInsertStage",
+      "cmsPipelineUnlinkStage",
+      "cmsPipelineCat",
+      "cmsPipelineSetSaveAs8bitsFlag",
+      "cmsPipelineGetPtrToFirstStage",
+      "cmsPipelineGetPtrToLastStage",
+      "cmsPipelineStageCount",
+      "_cmsPipelineSetOptimizationParameters"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "lut-stage-eval-pcs",
+      "lut-stage-clut"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmslut.md"
+    ],
+    "notes": "InsertStage must accept the gamut-check channel-count mismatch, as C does (see cmsgmt). Dup drops an optimized eval that is not duplicable."
+  },
+  {
+    "id": "cgats-dataset",
+    "wave": 7,
+    "module": "lcms_core::cgats::data",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "satob",
+      "SetDataFormat",
+      "cmsIT8SetDataFormat",
+      "AllocateDataSet",
+      "GetData",
+      "SetData",
+      "LocatePatch",
+      "LocateEmptyPatch",
+      "LocateSample",
+      "cmsIT8FindDataFormat",
+      "cmsIT8GetDataRowCol",
+      "cmsIT8SetDataRowCol",
+      "cmsIT8GetData",
+      "cmsIT8SetData",
+      "cmsIT8GetPatchName",
+      "cmsIT8GetPatchByName",
+      "cmsIT8TableCount",
+      "cmsIT8SetTableByLabel",
+      "cmsIT8SetIndexColumn",
+      "cmsIT8EnumDataFormat",
+      "cmsIT8EnumProperties",
+      "cmsIT8EnumPropertyMulti",
+      "cmsIT8DefineDblFormat",
+      "cmsIT8SetDataRowColDbl",
+      "cmsIT8SetDataDbl",
+      "cmsIT8GetDataRowColDbl",
+      "cmsIT8GetDataDbl"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "cgats-container-api"
+    ],
+    "est_c_loc": 390,
+    "spec_refs": [
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": "Number formatting goes through core-cfmt. Keep the EnumPropertyMulti repeat-first-subkey bug (D14)."
+  },
+  {
+    "id": "types-profile-sequence",
+    "wave": 7,
+    "module": "lcms_core::tagtypes::pseq",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "ReadEmbeddedText",
+      "SaveDescription",
+      "Type_ProfileSequenceDesc_Read/Write/Dup/Free",
+      "ReadSeqID",
+      "Type_ProfileSequenceId_Read",
+      "WriteSeqID",
+      "Type_ProfileSequenceId_Write/Dup/Free"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "types-text-desc",
+      "types-mlu",
+      "pseq-dict"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-vcgt",
+    "wave": 7,
+    "module": "lcms_core::tagtypes::vcgt",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_vcgt_Read",
+      "Type_vcgt_Write",
+      "Type_vcgt_Dup",
+      "Type_vcgt_Free"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-core",
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-dict-elems",
+    "wave": 7,
+    "module": "lcms_core::tagtypes::dict_elems",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "AllocElem",
+      "FreeElem",
+      "FreeArray",
+      "AllocArray",
+      "ReadOneElem",
+      "ReadOffsetArray",
+      "WriteOneElem",
+      "WriteOffsetArray",
+      "ReadOneWChar",
+      "mywcslen (cmstypes)",
+      "WriteOneWChar",
+      "ReadOneMLUC",
+      "WriteOneMLUC"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-mlu",
+      "pseq-dict"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io0-tag-dir",
+    "wave": 7,
+    "module": "lcms_core::profile::tagdir",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "SearchOneTag",
+      "_cmsSearchTag",
+      "_cmsDeleteTagByPos",
+      "_cmsNewTag",
+      "cmsIsTag",
+      "freeOneTag",
+      "IsTypeSupported",
+      "cmsLinkTag",
+      "cmsTagLinkedTo",
+      "cmsWriteRawTag",
+      "_cmsGetTagTrueType"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io0-profile-struct",
+      "types-tag-registry"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": "Add a cycle guard (depth 100) when following linked tags."
+  },
+  {
+    "id": "ps2-gamma-clut",
+    "wave": 7,
+    "module": "lcms_core::ps2::clut",
+    "source_files": [
+      "src/cmsps2.c"
+    ],
+    "functions": [
+      "Emit1Gamma",
+      "GammaTableEquals",
+      "EmitNGamma",
+      "OutputValueSampler",
+      "WriteCLUT (ps2)",
+      "EmitCIEBasedDEF"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "ps2-writer-static",
+      "gamma-reverse-analysis",
+      "lut-stage-clut"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmsps2.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-gamma-basic",
+    "wave": 7,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckGammaEstimation",
+      "CheckGammaCreation16",
+      "CheckGammaCreationFlt",
+      "CheckGammaFloat",
+      "CheckGamma18",
+      "CheckGamma22",
+      "CheckGamma30",
+      "CheckGammaFloatTable",
+      "CheckGamma18Table",
+      "CheckGamma22Table",
+      "CheckGamma30Table",
+      "CheckGammaWordTable",
+      "CheckGamma18TableWord",
+      "CheckGamma22TableWord",
+      "CheckGamma30TableWord"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-gamma-join",
+    "wave": 7,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckJointCurves",
+      "CheckJointCurvesDescending",
+      "CheckFToneCurvePoint",
+      "CheckReverseDegenerated",
+      "Build_sRGBGamma (test)",
+      "CombineGammaFloat",
+      "CombineGamma16",
+      "CheckJointFloatCurves_sRGB",
+      "CheckJoint16Curves_sRGB",
+      "CheckJointCurvesSShaped"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-formatters16",
+    "wave": 7,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckSingleFormatter16",
+      "CheckFormatters16"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "pack-registry"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "lut-reverse-eval",
+    "wave": 8,
+    "module": "lcms_core::lut::reverse",
+    "source_files": [
+      "src/cmslut.c"
+    ],
+    "functions": [
+      "IncDelta",
+      "EuclideanDistance",
+      "cmsPipelineEvalReverseFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "lut-pipeline",
+      "core-mtrx"
+    ],
+    "est_c_loc": 140,
+    "spec_refs": [
+      "port/analysis/cmslut.md"
+    ],
+    "notes": "Copy the hint before writing the result. The caller passes the same buffer for both."
+  },
+  {
+    "id": "cgats-writer",
+    "wave": 8,
+    "module": "lcms_core::cgats::write",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "WriteStr",
+      "Writef",
+      "WriteHeader",
+      "WriteDataFormat",
+      "WriteData",
+      "cmsIT8SaveToMem",
+      "save_to_vec"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "cgats-dataset"
+    ],
+    "est_c_loc": 240,
+    "spec_refs": [
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": "Keep the 4094-byte Writef truncation. cmsIT8SaveToFile is in std-file-io."
+  },
+  {
+    "id": "cgats-parser",
+    "wave": 8,
+    "module": "lcms_core::cgats::parse",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "DataFormatSection",
+      "DataSection",
+      "HeaderSection",
+      "ReadType",
+      "ParseIT8",
+      "CookPointers",
+      "IsMyBlock",
+      "IsMyFile (bytes)",
+      "cmsIT8LoadFromMem"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "cgats-lexer",
+      "cgats-dataset"
+    ],
+    "est_c_loc": 410,
+    "spec_refs": [
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-lut-common",
+    "wave": 8,
+    "module": "lcms_core::tagtypes::lut_common",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "uipow",
+      "Read8bitTables",
+      "Write8bitTables",
+      "Read16bitTables",
+      "Write16bitTables",
+      "ReadMatrix",
+      "WriteMatrix",
+      "DecideLUTtypeA2B",
+      "DecideLUTtypeB2A"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-core",
+      "lut-pipeline"
+    ],
+    "est_c_loc": 310,
+    "spec_refs": [
+      "port/analysis/cmstypes-a.md",
+      "port/analysis/cmstypes-b.md"
+    ],
+    "notes": "Merges cmstypes_a_lut8 helpers with cmstypes-b lut_common. uipow is claimed by both and is assigned here."
+  },
+  {
+    "id": "types-mpe-dispatch",
+    "wave": 8,
+    "module": "lcms_core::tagtypes::mpe",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "SupportedMPEtypes",
+      "ReadMPEElem",
+      "Type_MPE_Read",
+      "Type_MPE_Write",
+      "Type_MPE_Dup",
+      "Type_MPE_Free",
+      "_cmsAllocMPETypePluginChunk",
+      "_cmsRegisterMultiProcessElementPlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-mpe-curves",
+      "types-mpe-matrix-clut",
+      "lut-pipeline",
+      "types-type-registry"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "The MPE registry was moved here from U7_type_registry so the dependency graph has no cycle."
+  },
+  {
+    "id": "types-dictionary",
+    "wave": 8,
+    "module": "lcms_core::tagtypes::dict",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_Dictionary_Read",
+      "Type_Dictionary_Write",
+      "Type_Dictionary_Dup",
+      "Type_Dictionary_Free"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-dict-elems"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmstypes-c.md"
+    ],
+    "notes": "Keep the bug-compatible Length computation when the DisplayValue column is absent."
+  },
+  {
+    "id": "io0-tag-rw",
+    "wave": 8,
+    "module": "lcms_core::profile::tagrw",
+    "source_files": [
+      "src/cmsio0.c"
+    ],
+    "functions": [
+      "cmsReadTag",
+      "cmsWriteTag",
+      "cmsReadRawTag"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io0-header-rw",
+      "io0-tag-dir",
+      "types-type-registry"
+    ],
+    "est_c_loc": 380,
+    "spec_refs": [
+      "port/analysis/cmsio0.md"
+    ],
+    "notes": "read_tag(&self) -> Result<Option<Arc<TagValue>>> using a per-slot OnceCell. write_tag(&mut self)."
+  },
+  {
+    "id": "opt-simple",
+    "wave": 8,
+    "module": "lcms_core::opt::pre",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "_RemoveElement",
+      "_Remove1Op",
+      "_Remove2Op",
+      "CloseEnoughFloat",
+      "isFloatMatrixIdentity",
+      "_MultiplyMatrix",
+      "PreOptimize"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "lut-pipeline",
+      "core-mtrx"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-evaluators-basic",
+    "wave": 8,
+    "module": "lcms_core::opt::eval",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "Eval16nop1D",
+      "PrelinEval16",
+      "PrelinOpt16alloc",
+      "PrelinOpt16free",
+      "Prelin16dup",
+      "CLUTEval16",
+      "CurvesAlloc",
+      "CurvesFree",
+      "CurvesDup",
+      "FastEvaluateCurves8",
+      "FastEvaluateCurves16",
+      "FastIdentity16",
+      "IsDegenerated",
+      "AllCurvesAreLinear",
+      "OptEval enum"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "lut-pipeline"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "xform-ctx-state",
+    "wave": 8,
+    "module": "lcms_core::xform::state",
+    "source_files": [
+      "src/cmsxform.c"
+    ],
+    "functions": [
+      "_cmsAllocAdaptationStateChunk",
+      "cmsSetAdaptationStateTHR",
+      "cmsSetAdaptationState",
+      "cmsSetAlarmCodesTHR",
+      "cmsGetAlarmCodesTHR",
+      "cmsSetAlarmCodes",
+      "cmsGetAlarmCodes",
+      "_cmsAllocAlarmCodesChunk",
+      "DupPluginTransformList",
+      "_cmsAllocTransformPluginChunk",
+      "_cmsRegisterTransformPlugin",
+      "_cmsSetTransformUserData",
+      "_cmsGetTransformUserData",
+      "_cmsGetTransformFormatters16",
+      "_cmsGetTransformFormattersFloat",
+      "_cmsGetTransformFlags",
+      "_cmsGetTransformWorker",
+      "_cmsGetTransformMaxWorkers",
+      "_cmsGetTransformWorkerFlags",
+      "cmsGetTransformContextID",
+      "cmsGetTransformInputFormat",
+      "cmsGetTransformOutputFormat",
+      "cmsGetTransformPipeline",
+      "cmsGetTransformGamutCheckPipeline",
+      "cmsGetTransformInputColorants",
+      "cmsGetTransformOutputColorants",
+      "PixelSize (cmsxform)",
+      "cmsDeleteTransform"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "core-context",
+      "lut-pipeline",
+      "pack-helpers"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmsxform.md"
+    ],
+    "notes": "Alarm codes and adaptation state are atomics in the Context, read at run time as in C (D3)."
+  },
+  {
+    "id": "pcs-conversion",
+    "wave": 8,
+    "module": "lcms_core::intents::pcs",
+    "source_files": [
+      "src/cmscnvrt.c"
+    ],
+    "functions": [
+      "ComputeBlackPointCompensation",
+      "CHAD2Temp",
+      "Temp2CHAD",
+      "ComputeAbsoluteIntent",
+      "IsEmptyLayer",
+      "ComputeConversion",
+      "AddConversion"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "wtpnt",
+      "lut-pipeline"
+    ],
+    "est_c_loc": 280,
+    "spec_refs": [
+      "port/analysis/cmscnvrt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-lut-blocks",
+    "wave": 8,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckLUTcreation",
+      "AddIdentityMatrix",
+      "AddIdentityCLUTfloat",
+      "AddIdentityCLUT16",
+      "Add3GammaCurves",
+      "CheckFloatLUT",
+      "Check16LUT",
+      "CheckStagesLUT",
+      "CheckFullLUT",
+      "Check1StageLUT",
+      "Check2StageLUT",
+      "Check2Stage16LUT",
+      "Check3StageLUT",
+      "Check3Stage16LUT"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "lut-pipeline"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": "Check4StageLUT moved to test-pipeline-chains (it was listed twice)."
+  },
+  {
+    "id": "cgats-cube",
+    "wave": 9,
+    "module": "lcms_core::cgats::cube",
+    "source_files": [
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "ReadNumbers",
+      "ParseCube",
+      "cmsCreateDeviceLinkFromCubeFileTHR (bytes form)"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "cgats-parser",
+      "lut-pipeline",
+      "io0-tag-rw",
+      "mlu-store"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-lut8-lut16",
+    "wave": 9,
+    "module": "lcms_core::tagtypes::lut16",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_LUT8_Read",
+      "Type_LUT8_Write",
+      "Type_LUT8_Dup",
+      "Type_LUT8_Free",
+      "Type_LUT16_Read",
+      "Type_LUT16_Write",
+      "Type_LUT16_Dup",
+      "Type_LUT16_Free"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-lut-common"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md",
+      "port/analysis/cmstypes-a.md"
+    ],
+    "notes": "Type_LUT8_Read is claimed by both cmstypes-a and cmstypes-b. It is assigned here. Writing a float CLUT returns Err(NotSuitable)."
+  },
+  {
+    "id": "types-lut-v4-parts",
+    "wave": 9,
+    "module": "lcms_core::tagtypes::lutv4",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "ReadCLUT",
+      "ReadEmbeddedCurve",
+      "ReadSetOfCurves",
+      "WriteSetOfCurves",
+      "WriteCLUT"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-lut-common",
+      "types-curves"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io0-save",
+    "wave": 9,
+    "module": "lcms_core::profile::save",
+    "source_files": [
+      "src/cmsio0.c",
+      "src/cmsmd5.c"
+    ],
+    "functions": [
+      "SaveTags",
+      "SetLinks",
+      "cmsSaveProfileToIOhandler",
+      "cmsSaveProfileToMem",
+      "cmsCloseProfile",
+      "cmsMD5computeID"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io0-tag-rw",
+      "core-md5"
+    ],
+    "est_c_loc": 415,
+    "spec_refs": [
+      "port/analysis/cmsio0.md",
+      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+    ],
+    "notes": "Save serializes through &self plus scratch state, so neither save nor MD5 needs the Keep snapshot. md5_profile_id was folded in here."
+  },
+  {
+    "id": "io1-info-whitepoint",
+    "wave": 9,
+    "module": "lcms_core::iccio::info",
+    "source_files": [
+      "src/cmsio1.c"
+    ],
+    "functions": [
+      "Device2PCS16/Device2PCSFloat/PCS2Device16/PCS2DeviceFloat tables",
+      "InpAdj/OutpAdj constants and gray matrices",
+      "_cmsReadMediaWhitePoint",
+      "_cmsReadCHAD",
+      "ReadICCMatrixRGB2XYZ",
+      "cmsIsMatrixShaper",
+      "cmsIsCLUT",
+      "cmsIsIntentSupported",
+      "GetInfo",
+      "cmsGetProfileInfo",
+      "cmsGetProfileInfoASCII",
+      "cmsGetProfileInfoUTF8"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io0-tag-rw",
+      "wtpnt",
+      "mlu-get"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmsio1.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io1-profile-sequence",
+    "wave": 9,
+    "module": "lcms_core::iccio::seq",
+    "source_files": [
+      "src/cmsio1.c"
+    ],
+    "functions": [
+      "_cmsReadProfileSequence",
+      "_cmsWriteProfileSequence",
+      "GetMLUFromProfile",
+      "_cmsCompileProfileSequence"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io0-tag-rw",
+      "pseq-dict"
+    ],
+    "est_c_loc": 110,
+    "spec_refs": [
+      "port/analysis/cmsio1.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-prelin8",
+    "wave": 9,
+    "module": "lcms_core::opt::prelin8",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "PrelinOpt8alloc",
+      "Prelin8free",
+      "Prelin8dup",
+      "PrelinEval8"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-evaluators-basic"
+    ],
+    "est_c_loc": 140,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-resample-support",
+    "wave": 9,
+    "module": "lcms_core::opt::resample",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "XFormSampler16",
+      "PatchLUT",
+      "WhitesAreEqual",
+      "FixWhiteMisalignment",
+      "SlopeLimiting"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-evaluators-basic",
+      "gamma-reverse-analysis",
+      "pcs-colorspace-tables"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": "PatchLUT runs on the owned table before it is wrapped in Arc (D5)."
+  },
+  {
+    "id": "opt-join-curves",
+    "wave": 9,
+    "module": "lcms_core::opt::curves",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "OptimizeByJoiningCurves"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-evaluators-basic"
+    ],
+    "est_c_loc": 125,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-registry",
+    "wave": 9,
+    "module": "lcms_core::opt",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "DupPluginOptimizationList",
+      "_cmsAllocOptimizationPluginChunk",
+      "_cmsRegisterOptimizationPlugin",
+      "_cmsOptimizePipeline",
+      "DefaultOptimization list"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "opt-simple",
+      "core-context"
+    ],
+    "est_c_loc": 130,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": "The order of the built-in optimizer list is load-bearing. It references the four built-in optimizers through STUB() until their units land."
+  },
+  {
+    "id": "xform-runners",
+    "wave": 9,
+    "module": "lcms_core::xform::run",
+    "source_files": [
+      "src/cmsxform.c"
+    ],
+    "functions": [
+      "FloatXFORM",
+      "NullFloatXFORM",
+      "NullXFORM",
+      "PrecalculatedXFORM",
+      "TransformOnePixelWithGamutCheck",
+      "PrecalculatedXFORMGamutCheck",
+      "CachedXFORM",
+      "CachedXFORMGamutCheck",
+      "cmsDoTransform",
+      "cmsDoTransformStride",
+      "cmsDoTransformLineStride",
+      "UnrollNothing",
+      "PackNothing",
+      "ParalellizeIfSuitable",
+      "apply_in_place"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-ctx-state",
+      "alpha-quantize-extra"
+    ],
+    "est_c_loc": 420,
+    "spec_refs": [
+      "port/analysis/cmsxform.md"
+    ],
+    "notes": "The cache is a per-call local seeded from the transform's cached value at creation. _cmsTransform2toTransformAdaptor is dropped. [Dependency on excluded GPL units ['threaded-split'] removed; do not port plugin code.]"
+  },
+  {
+    "id": "virt-rgb-srgb",
+    "wave": 9,
+    "module": "lcms_core::virt::rgb",
+    "source_files": [
+      "src/cmsvirt.c"
+    ],
+    "functions": [
+      "cmsCreateRGBProfile(THR)",
+      "Build_sRGBGamma",
+      "cmsCreate_sRGBProfile(THR)"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io0-tag-rw",
+      "gamma-curve",
+      "wtpnt",
+      "lut-pipeline"
+    ],
+    "est_c_loc": 175,
+    "spec_refs": [
+      "port/analysis/cmsvirt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-reverse-interp",
+    "wave": 9,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckReverseInterpolation3x3",
+      "CheckReverseInterpolation4x3"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "lut-reverse-eval"
+    ],
+    "est_c_loc": 165,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-pipeline-chains",
+    "wave": 9,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Check4StageLUT",
+      "Check4Stage16LUT",
+      "Check5StageLUT",
+      "Check5Stage16LUT",
+      "Check6StageLUT",
+      "Check6Stage16LUT",
+      "CheckLab2LabLUT",
+      "CheckXYZ2XYZLUT",
+      "CheckLab2LabMatLUT",
+      "CheckNamedColorLUT"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-lut-blocks",
+      "namedcolor-stage"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-mlu-namedcolor",
+    "wave": 9,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckMLU",
+      "CheckMLU_UTF8",
+      "CheckNamedColorList",
+      "CreateNamedColorProfile"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "io0-tag-rw",
+      "mlu-get"
+    ],
+    "est_c_loc": 350,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-tags-simple",
+    "wave": 9,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckXYZ",
+      "CheckGamma",
+      "CheckTextSingle",
+      "CheckText",
+      "CheckData",
+      "CheckSignature",
+      "CheckDateTime",
+      "CheckNamedColor",
+      "CheckCHAD",
+      "CheckChromaticity",
+      "CheckColorantOrder",
+      "CheckMeasurement",
+      "CheckScreening",
+      "Check_cicp",
+      "Check_MHC2",
+      "SetMHC2Matrix",
+      "CloseEnough (test)",
+      "IsOriginalMHC2Matrix",
+      "CheckRAWtags"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "io0-tag-rw"
+    ],
+    "est_c_loc": 450,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-profile-io",
+    "wave": 9,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckReadRAW",
+      "CheckMeta",
+      "CheckLinking",
+      "CheckMD5",
+      "CheckEmptyMLUC",
+      "CheckForgedMPE",
+      "CheckInducedCorruption"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "io0-tag-rw",
+      "types-type-registry"
+    ],
+    "est_c_loc": 380,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "types-lut-atob-btoa",
+    "wave": 10,
+    "module": "lcms_core::tagtypes::lutv4",
+    "source_files": [
+      "src/cmstypes.c"
+    ],
+    "functions": [
+      "Type_LUTA2B_Read/Write/Dup/Free",
+      "Type_LUTB2A_Read/Write/Dup/Free"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "types-lut-v4-parts"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmstypes-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io1-matrix-shaper",
+    "wave": 10,
+    "module": "lcms_core::iccio::matsh",
+    "source_files": [
+      "src/cmsio1.c"
+    ],
+    "functions": [
+      "BuildGrayInputMatrixPipeline",
+      "BuildRGBInputMatrixShaper",
+      "BuildGrayOutputPipeline",
+      "BuildRGBOutputMatrixShaper"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io1-info-whitepoint",
+      "lut-pipeline",
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmsio1.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-resample",
+    "wave": 10,
+    "module": "lcms_core::opt::resample",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "OptimizeByResampling"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-resample-support"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-linearize",
+    "wave": 10,
+    "module": "lcms_core::opt::linearize",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "OptimizeByComputingLinearization"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-prelin8",
+      "opt-resample-support"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "opt-matshaper",
+    "wave": 10,
+    "module": "lcms_core::opt::matshaper",
+    "source_files": [
+      "src/cmsopt.c"
+    ],
+    "functions": [
+      "FreeMatShaper",
+      "DupMatShaper",
+      "MatShaperEval16",
+      "FillFirstShaper",
+      "FillSecondShaper",
+      "SetMatShaper",
+      "OptimizeMatrixShaper"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "opt-join-curves",
+      "core-mtrx"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmsopt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "xform-create-helpers",
+    "wave": 10,
+    "module": "lcms_core::xform::create",
+    "source_files": [
+      "src/cmsxform.c"
+    ],
+    "functions": [
+      "AllocEmptyTransform",
+      "GetXFormColorSpaces",
+      "IsProperColorSpace",
+      "NormalizeXYZ",
+      "SetWhitePoint",
+      "cmsChangeBuffersFormat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-runners",
+      "opt-registry",
+      "pack-registry"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsxform.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "virt-common-simple",
+    "wave": 10,
+    "module": "lcms_core::virt",
+    "source_files": [
+      "src/cmsvirt.c"
+    ],
+    "functions": [
+      "SetTextTags",
+      "SetSeqDescTag",
+      "IsPCS",
+      "cmsCreateGrayProfile(THR)",
+      "cmsCreateLinearizationDeviceLink(THR)",
+      "cmsCreateLab2Profile(THR)",
+      "cmsCreateLab4Profile(THR)",
+      "cmsCreateXYZProfile(THR)",
+      "cmsCreateNULLProfile(THR)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "virt-rgb-srgb",
+      "mlu-store",
+      "pseq-dict"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsvirt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "virt-oklab",
+    "wave": 10,
+    "module": "lcms_core::virt::oklab",
+    "source_files": [
+      "src/cmsvirt.c"
+    ],
+    "functions": [
+      "cmsCreate_OkLabProfile"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "virt-rgb-srgb"
+    ],
+    "est_c_loc": 120,
+    "spec_refs": [
+      "port/analysis/cmsvirt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "std-file-io",
+    "wave": 10,
+    "module": "lcms_std::{io, cgats, clock}",
+    "source_files": [
+      "src/cmsio0.c",
+      "src/cmserr.c",
+      "src/cmscgats.c"
+    ],
+    "functions": [
+      "FileRead",
+      "FileSeek",
+      "FileTell",
+      "FileWrite",
+      "FileClose",
+      "cmsOpenIOhandlerFromFile",
+      "cmsOpenIOhandlerFromStream",
+      "cmsOpenProfileFromFile(THR)",
+      "cmsOpenProfileFromStream(THR)",
+      "cmsSaveProfileToFile",
+      "cmsSaveProfileToStream",
+      "write-mode close hook",
+      "cmsfilelength (both variants)",
+      "cmsIT8LoadFromFile",
+      "cmsIT8SaveToFile",
+      "cmsCreateDeviceLinkFromCubeFile",
+      "FsIncludeResolver",
+      "SystemClock"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "io0-tag-rw",
+      "cgats-writer",
+      "cgats-cube"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsio0.md",
+      "port/analysis/cmserr.md",
+      "port/analysis/cmscgats-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-tags-complex",
+    "wave": 10,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckLUT",
+      "CheckMPE",
+      "CreateSegmentedCurve",
+      "CheckUcrBg",
+      "CheckCRDinfo",
+      "CheckProfileSequenceTag",
+      "CheckProfileSequenceIDTag",
+      "CheckOneStr",
+      "SetOneStr",
+      "CheckICCViewingConditions",
+      "CheckVCGT",
+      "CheckDictionary24",
+      "CheckDictionary16"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-tags-simple"
+    ],
+    "est_c_loc": 420,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "io1-lut-readers",
+    "wave": 11,
+    "module": "lcms_core::iccio::luts",
+    "source_files": [
+      "src/cmsio1.c"
+    ],
+    "functions": [
+      "_cmsReadFloatInputTag",
+      "_cmsReadFloatOutputTag",
+      "_cmsReadFloatDevicelinkTag",
+      "ChangeInterpolationToTrilinear",
+      "_cmsReadInputLUT",
+      "_cmsReadOutputLUT",
+      "_cmsReadDevicelinkLUT"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "io1-matrix-shaper",
+      "namedcolor-stage"
+    ],
+    "est_c_loc": 400,
+    "spec_refs": [
+      "port/analysis/cmsio1.md"
+    ],
+    "notes": "Keep the C inconsistencies (devicelink float fallback, Intent > 3)."
+  },
+  {
+    "id": "test-interp-nd",
+    "wave": 11,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Fn8D1",
+      "Fn8D2",
+      "Fn8D3",
+      "Sampler3D",
+      "Sampler4D",
+      "Sampler5D",
+      "Sampler6D",
+      "Sampler7D",
+      "Sampler8D",
+      "CheckOne3D",
+      "CheckOne4D",
+      "CheckOne5D",
+      "CheckOne6D",
+      "CheckOne7D",
+      "CheckOne8D",
+      "Check3Dinterp",
+      "Check3DinterpGranular",
+      "Check4Dinterp",
+      "Check4DinterpGranular",
+      "Check5DinterpGranular",
+      "Check6DinterpGranular",
+      "Check7DinterpGranular",
+      "Check8DinterpGranular",
+      "Check4DinterpResampled"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "lut-pipeline",
+      "opt-registry",
+      "opt-resample"
+    ],
+    "est_c_loc": 580,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": "Merges T5 and T6. Large, but repetitive."
+  },
+  {
+    "id": "test-profile-creation",
+    "wave": 11,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckProfileCreation",
+      "CheckVersionHeaderWriting",
+      "CheckMultilocalizedProfile"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-tags-complex"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "icc-link",
+    "wave": 12,
+    "module": "lcms_core::intents::link",
+    "source_files": [
+      "src/cmscnvrt.c"
+    ],
+    "functions": [
+      "DefaultICCintents",
+      "_cmsDefaultICCintents",
+      "_cmsLinkProfiles"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "intents-registry",
+      "pcs-conversion",
+      "io1-lut-readers"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmscnvrt.md"
+    ],
+    "notes": "BPC calls samp::detect_*_black_point through STUB(bp-detect) until bp-detect is done."
+  },
+  {
+    "id": "xform-create",
+    "wave": 13,
+    "module": "lcms_core::xform::create",
+    "source_files": [
+      "src/cmsxform.c"
+    ],
+    "functions": [
+      "cmsCreateExtendedTransform",
+      "cmsCreateMultiprofileTransformTHR",
+      "cmsCreateMultiprofileTransform",
+      "cmsCreateTransformTHR",
+      "cmsCreateTransform",
+      "cmsCreateProofingTransformTHR",
+      "cmsCreateProofingTransform"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-create-helpers",
+      "icc-link",
+      "io1-profile-sequence"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/cmsxform.md"
+    ],
+    "notes": "The gamut check pipeline goes through STUB(gmt-gamut-check) until that unit is done."
+  },
+  {
+    "id": "gmt-chain-ktone",
+    "wave": 14,
+    "module": "lcms_core::gmt::ktone",
+    "source_files": [
+      "src/cmsgmt.c"
+    ],
+    "functions": [
+      "_cmsChain2Lab",
+      "ComputeKToLstar",
+      "_cmsBuildKToneCurve"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-create",
+      "virt-common-simple",
+      "gamma-reverse-analysis"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/cmsgmt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "gmt-math-detect",
+    "wave": 14,
+    "module": "lcms_core::gmt::detect",
+    "source_files": [
+      "src/cmsgmt.c"
+    ],
+    "functions": [
+      "cmsDesaturateLab",
+      "cmsDetectRGBProfileGamma",
+      "cmsDetectTAC",
+      "EstimateTAC",
+      "cmsTACestimator"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-create",
+      "virt-common-simple",
+      "pcs-lch-deltae"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsgmt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "bp-helpers",
+    "wave": 14,
+    "module": "lcms_core::samp::helpers",
+    "source_files": [
+      "src/cmssamp.c"
+    ],
+    "functions": [
+      "isInkColorspace",
+      "CreateRoundtripXForm",
+      "BlackPointAsDarkerColorant",
+      "BlackPointUsingPerceptualBlack",
+      "RootOfLeastSquaresFitQuadraticCurve",
+      "cmsmin/cmsmax helpers"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "xform-create",
+      "virt-common-simple"
+    ],
+    "est_c_loc": 260,
+    "spec_refs": [
+      "port/analysis/cmssamp.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "virt-sampled-clut",
+    "wave": 14,
+    "module": "lcms_core::virt::sampled",
+    "source_files": [
+      "src/cmsvirt.c"
+    ],
+    "functions": [
+      "InkLimitingSampler",
+      "cmsCreateInkLimitingDeviceLink(THR)",
+      "bchswSampler",
+      "BCHSWADJUSTS",
+      "cmsCreateBCHSWabstractProfile(THR)"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "virt-common-simple",
+      "pcs-lch-deltae",
+      "xform-create"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsvirt.md"
+    ],
+    "notes": "Clamp the ink limit and continue as C does. If WhitePointFromTemp fails, return Err."
+  },
+  {
+    "id": "virt-transform2devicelink",
+    "wave": 14,
+    "module": "lcms_core::virt::devicelink",
+    "source_files": [
+      "src/cmsvirt.c"
+    ],
+    "functions": [
+      "FixColorSpaces",
+      "CreateNamedColorDevicelink",
+      "cmsAllowedLUT table",
+      "CheckOne",
+      "FindCombination",
+      "cmsTransform2DeviceLink"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "virt-common-simple",
+      "xform-create",
+      "types-type-registry"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/cmsvirt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "utils-common-core",
+    "wave": 14,
+    "module": "lcms_std::cli::common",
+    "source_files": [
+      "utils/common/vprf.c"
+    ],
+    "functions": [
+      "PixelTypeFromChanCount",
+      "ChanCountFromPixelType",
+      "OpenStockProfile (stock names)",
+      "ComponentNames",
+      "SetRange",
+      "PrintBuiltins",
+      "PrintRenderingIntents",
+      "PrintInfo",
+      "PrintColorantTable",
+      "PrintProfileInformation"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "xform-create",
+      "virt-common-simple",
+      "virt-oklab",
+      "io1-info-whitepoint"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-profile-builders",
+    "wave": 14,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Create_AboveRGB",
+      "Create_Gray22",
+      "Create_Gray30",
+      "Create_GrayLab",
+      "Create_CMYK_DeviceLink",
+      "Clip",
+      "ForwardSampler",
+      "ReverseSampler",
+      "CreateFakeCMYK",
+      "OneVirtual",
+      "CreateTestProfiles",
+      "RemoveTestProfiles",
+      "DumpToneCurve"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "xform-create",
+      "virt-common-simple"
+    ],
+    "est_c_loc": 360,
+    "spec_refs": [
+      "port/analysis/testcms2-a.md"
+    ],
+    "notes": "Uses in-memory profiles. The file variants go in lcms-std tests."
+  },
+  {
+    "id": "test-formatters-float-half",
+    "wave": 14,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckSingleFormatterFloat",
+      "CheckFormattersFloat",
+      "CheckFormattersHalf",
+      "CheckOneRGB",
+      "CheckOneRGB_double",
+      "CheckChangeBufferFormat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-formatters16",
+      "xform-create"
+    ],
+    "est_c_loc": 240,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-error-paths",
+    "wave": 14,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "ErrorReportingFunction",
+      "CheckBadProfiles",
+      "CheckErrReportingOnBadProfiles",
+      "CheckBadTransforms",
+      "CheckErrReportingOnBadTransforms"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "xform-create"
+    ],
+    "est_c_loc": 170,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": "Assert on Err results, not on error counts."
+  },
+  {
+    "id": "test-xform-helpers",
+    "wave": 14,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "Check8linearXFORM",
+      "Compare8bitXFORM",
+      "Check16linearXFORM",
+      "Compare16bitXFORM",
+      "CheckFloatlinearXFORM",
+      "CompareFloatXFORM"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "xform-create"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "bench-speed",
+    "wave": 14,
+    "module": "lcms-std/benches",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "SpeedTest",
+      "SpeedTest32bits",
+      "SpeedTest16bits",
+      "SpeedTest8bits",
+      "SpeedTest32bitsCMYK",
+      "SpeedTest16bitsCMYK",
+      "SpeedTest8bitsCMYK",
+      "SpeedTest32bitsGray",
+      "SpeedTest16bitsGray",
+      "SpeedTest8bitsGray",
+      "CreateCurves",
+      "TitlePerformance",
+      "PrintPerformance"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-registry-fixtures",
+      "xform-create"
+    ],
+    "est_c_loc": 650,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": "criterion benches in lcms-std/benches. Low priority."
+  },
+  {
+    "id": "test-plugin-context",
+    "wave": 14,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "DupContext",
+      "CheckSimpleContext",
+      "CheckAlarmColorsContext",
+      "CheckAdaptationStateContext",
+      "context drop smoke test (replaces CheckAllocContext)",
+      "FreeProfileUserData",
+      "CheckProfileUserData",
+      "Send+Sync threaded transform test (replaces CheckMutexPlugin)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-harness",
+      "xform-create"
+    ],
+    "est_c_loc": 320,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "gmt-gamut-check",
+    "wave": 15,
+    "module": "lcms_core::gmt::gamut",
+    "source_files": [
+      "src/cmsgmt.c"
+    ],
+    "functions": [
+      "GAMUTCHAIN",
+      "GamutSampler",
+      "_cmsCreateGamutCheckPipeline"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "gmt-chain-ktone",
+      "pcs-lch-deltae"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/cmsgmt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "bp-detect",
+    "wave": 15,
+    "module": "lcms_core::samp",
+    "source_files": [
+      "src/cmssamp.c"
+    ],
+    "functions": [
+      "cmsDetectBlackPoint",
+      "cmsDetectDestinationBlackPoint"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "bp-helpers"
+    ],
+    "est_c_loc": 340,
+    "spec_refs": [
+      "port/analysis/cmssamp.md"
+    ],
+    "notes": "The CMS_USE_PROFILE_BLACK_POINT_TAG feature is off by default."
+  },
+  {
+    "id": "black-preserve-k-only",
+    "wave": 15,
+    "module": "lcms_core::intents::kpreserve",
+    "source_files": [
+      "src/cmscnvrt.c"
+    ],
+    "functions": [
+      "GrayOnlyParams",
+      "BlackPreservingGrayOnlySampler",
+      "BlackPreservingKOnlyIntents"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "icc-link",
+      "xform-create",
+      "gmt-chain-ktone"
+    ],
+    "est_c_loc": 190,
+    "spec_refs": [
+      "port/analysis/cmscnvrt.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "utils-std-support",
+    "wave": 15,
+    "module": "lcms_std::cli::support",
+    "source_files": [
+      "utils/common/vprf.c",
+      "utils/common/xgetopt.c"
+    ],
+    "functions": [
+      "FatalError",
+      "InitUtils",
+      "MyErrorLogHandler",
+      "SaveMemoryBlock",
+      "OpenStockProfile (file fallback)",
+      "xgetopt",
+      "c_atof/c_atoi helpers"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "utils-common-core",
+      "std-file-io"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "transicc-core-print",
+    "wave": 15,
+    "module": "lcms_std::cli::transicc",
+    "source_files": [
+      "utils/transicc/transicc.c"
+    ],
+    "functions": [
+      "HandleSwitches (transicc)",
+      "OpenTransforms",
+      "PrintFloatResults",
+      "PrintEncodedResults",
+      "PrintPCSFloat",
+      "PrintPCSEncoded"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "utils-common-core"
+    ],
+    "est_c_loc": 350,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": "Copy the rounding and printf snippets exactly. Golden-compare stdout with C transicc."
+  },
+  {
+    "id": "test-curves-lab",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckCurvesOnlyTransforms",
+      "CheckOneLab",
+      "CheckSeveralLab",
+      "OneTrivialLab",
+      "CheckFloatLabTransforms",
+      "CheckEncodedLabTransforms",
+      "CheckStoredIdentities"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-xform-helpers",
+      "test-profile-builders",
+      "virt-transform2devicelink"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-matshaper-srgb",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckMatrixShaperXFORMFloat",
+      "CheckMatrixShaperXFORM16",
+      "CheckMatrixShaperXFORM8",
+      "CheckOneRGB_f",
+      "Chack_sRGB_Float",
+      "GetProfileRGBPrimaries",
+      "CheckRGBPrimaries"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-xform-helpers",
+      "test-profile-builders"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-exact-golden-xforms",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckMatrixSimplify",
+      "CheckSE",
+      "CheckTransformLineStride",
+      "CheckPlanarHalf2int8",
+      "CheckPlanarLabDoubleFrom16",
+      "CheckIntToFloatTransform",
+      "CheckSaveLinearizationDevicelink",
+      "CheckCenteringOfLab",
+      "Check_sRGB_Rountrips",
+      "distance"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-xform-helpers",
+      "virt-common-simple"
+    ],
+    "est_c_loc": 520,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-float-xform-curves",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "IdentityMatrixProfile",
+      "CheckFloatXYZ",
+      "ChecksRGB2LabFLT",
+      "Rec709",
+      "CheckParametricRec709",
+      "StraightLine",
+      "TestCurve",
+      "CheckFloatSamples",
+      "CheckFloatSegments",
+      "Check_OkLab",
+      "Check_OkLab2",
+      "createRgbGamma",
+      "CheckGammaSpaceDetection"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-xform-helpers",
+      "virt-oklab",
+      "gmt-math-detect"
+    ],
+    "est_c_loc": 450,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-plugin-interp-curves",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "Fake1Dfloat",
+      "Fake3D16",
+      "my_Interpolators_Factory",
+      "CheckInterp1DPlugin",
+      "CheckInterp3DPlugin",
+      "my_fns",
+      "my_fns2",
+      "Rec709Math",
+      "CurvePluginSample",
+      "CurvePluginSample2",
+      "Rec709Plugin",
+      "CheckParametricCurvePlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-plugin-context",
+      "gamma-curve"
+    ],
+    "est_c_loc": 380,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-plugin-formatters-pack",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "my_Unroll565",
+      "my_Pack565",
+      "my_FormatterFactory",
+      "my_FormatterFactory2",
+      "CheckFormattersPlugin",
+      "CheckMethodPackDoublesFromFloat"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-plugin-context"
+    ],
+    "est_c_loc": 220,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-plugin-tags-mpe",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "Type_int_Read",
+      "Type_int_Write",
+      "Type_int_Dup",
+      "Type_int_Free",
+      "CheckTagTypePlugin",
+      "EvaluateNegate",
+      "StageAllocNegate",
+      "Type_negate_Read",
+      "Type_negate_Write",
+      "CheckMPEPlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-plugin-context",
+      "types-type-registry"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-plugin-header",
+    "wave": 15,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "ReadHeaderPluginSample",
+      "WriteHeaderPluginSample",
+      "CheckHeaderPlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-plugin-context"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": "Write counts 1/3/5 must match. The Rust save path makes the same passes."
+  },
+  {
+    "id": "black-preserve-k-plane",
+    "wave": 16,
+    "module": "lcms_core::intents::kplane",
+    "source_files": [
+      "src/cmscnvrt.c"
+    ],
+    "functions": [
+      "PreserveKPlaneParams",
+      "BlackPreservingSampler",
+      "BlackPreservingKPlaneIntents",
+      "DefaultIntents table"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "black-preserve-k-only",
+      "lut-reverse-eval",
+      "gmt-math-detect"
+    ],
+    "est_c_loc": 290,
+    "spec_refs": [
+      "port/analysis/cmscnvrt.md"
+    ],
+    "notes": "Keep the debug-only ColorimetricLab/BlackPreservingLab transforms for failure parity (D15). Also owns the DefaultIntents static table."
+  },
+  {
+    "id": "ps2-csa",
+    "wave": 16,
+    "module": "lcms_core::ps2::csa",
+    "source_files": [
+      "src/cmsps2.c"
+    ],
+    "functions": [
+      "ExtractGray2Y",
+      "WriteInputLUT",
+      "GetPtrToMatrix",
+      "WriteInputMatrixShaper",
+      "WriteNamedColorCSA",
+      "GenerateCSA"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "ps2-gamma-clut",
+      "xform-create",
+      "bp-detect",
+      "virt-common-simple"
+    ],
+    "est_c_loc": 270,
+    "spec_refs": [
+      "port/analysis/cmsps2.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "linkicc-bin",
+    "wave": 16,
+    "module": "lcms_std bin linkicc",
+    "source_files": [
+      "utils/linkicc/linkicc.c"
+    ],
+    "functions": [
+      "Help (linkicc)",
+      "HandleSwitches (linkicc)",
+      "SetTextTags (linkicc)",
+      "main (linkicc)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "utils-std-support"
+    ],
+    "est_c_loc": 350,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "transicc-core-cgats",
+    "wave": 16,
+    "module": "lcms_std::cli::transicc",
+    "source_files": [
+      "utils/transicc/transicc.c"
+    ],
+    "functions": [
+      "GetIT8Val",
+      "TakeCGATSValues",
+      "SetCGATSfld",
+      "PutCGATSValues",
+      "SetOutputDataFormat"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "transicc-core-print"
+    ],
+    "est_c_loc": 350,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "samples-tools",
+    "wave": 16,
+    "module": "lcms_std examples",
+    "source_files": [
+      "utils/samples/roundtrip.c",
+      "utils/samples/vericc.c",
+      "utils/samples/wtpt.c",
+      "utils/samples/mktiff8.c"
+    ],
+    "functions": [
+      "VecDist",
+      "roundtrip main",
+      "vericc PrintUsage/main",
+      "wtpt HandleSwitches/Help/ShowWhitePoint/main",
+      "DecodeAbTIFF",
+      "CreateStep",
+      "CreateLinear",
+      "SetTextTags (mktiff8)",
+      "mktiff8 main"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "utils-std-support"
+    ],
+    "est_c_loc": 380,
+    "spec_refs": [
+      "port/analysis/utils-samples.md"
+    ],
+    "notes": "Only the v2-API samples. lcms1 samples are dropped."
+  },
+  {
+    "id": "test-gray-simple-xforms",
+    "wave": 16,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckGray",
+      "CheckInputGray",
+      "CheckLabInputGray",
+      "CheckOutGray",
+      "CheckOutputGray",
+      "CheckLabOutputGray",
+      "CheckV4gamma",
+      "CheckFloatNULLxform",
+      "CheckRemoveTag",
+      "CheckPlanar8opt",
+      "CheckPlanarFloat2int",
+      "CheckProofingIntersection",
+      "CheckProofingXFORMFloat",
+      "CheckProofingXFORM16",
+      "CheckGamutCheck",
+      "CheckGamutCheckFloats"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-xform-helpers",
+      "test-profile-builders",
+      "gmt-gamut-check"
+    ],
+    "est_c_loc": 420,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-cmyk-gamut",
+    "wave": 16,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckBlackPoint",
+      "CheckOneTAC",
+      "CheckTAC",
+      "CheckGBD"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-profile-builders",
+      "bp-detect",
+      "gmt-math-detect",
+      "cmssm-gbd"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "ps2-crd-api",
+    "wave": 17,
+    "module": "lcms_core::ps2",
+    "source_files": [
+      "src/cmsps2.c"
+    ],
+    "functions": [
+      "WriteOutputLUT",
+      "WriteNamedColorCRD",
+      "GenerateCRD",
+      "cmsGetPostScriptColorResource",
+      "cmsGetPostScriptCRD",
+      "cmsGetPostScriptCSA"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "ps2-csa"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/cmsps2.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "transicc-bin",
+    "wave": 17,
+    "module": "lcms_std bin transicc",
+    "source_files": [
+      "utils/transicc/transicc.c"
+    ],
+    "functions": [
+      "Help (transicc)",
+      "GetLine",
+      "GetIndex",
+      "TakeFloatValues",
+      "OpenCGATSFiles",
+      "main (transicc)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "transicc-core-cgats",
+      "utils-std-support"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-cmyk-black-preserving",
+    "wave": 17,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckCMYK",
+      "CheckCMYKRoundtrip",
+      "CheckCMYKPerceptual",
+      "CheckKOnlyBlackPreserving",
+      "CheckKPlaneBlackPreserving"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-xform-helpers",
+      "black-preserve-k-plane"
+    ],
+    "est_c_loc": 330,
+    "spec_refs": [
+      "port/analysis/testcms2-b.md"
+    ],
+    "notes": "CheckKPlaneBlackPreserving is in both testcms2-b and testcms2-c. It is assigned here."
+  },
+  {
+    "id": "test-plugin-opt-intent-xform",
+    "wave": 17,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testplugin.c"
+    ],
+    "functions": [
+      "FastEvaluateCurves (test)",
+      "MyOptimize",
+      "CheckOptimizationPlugin",
+      "MyNewIntent",
+      "CheckIntentPlugin",
+      "TrancendentalTransform",
+      "TransformFactory",
+      "CheckTransformPlugin"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-plugin-context",
+      "black-preserve-k-plane"
+    ],
+    "est_c_loc": 300,
+    "spec_refs": [
+      "port/analysis/testplugin.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "wasm-api",
+    "wave": 18,
+    "module": "lcms-wasm",
+    "source_files": [],
+    "functions": [
+      "Profile JS class (fromBytes, toBytes, info, tags)",
+      "Transform JS class (create, apply on Uint8Array/Uint16Array/Float32Array, inPlace)",
+      "IT8 JS class",
+      "builtin profiles (sRGB, Lab, OkLab, ...)",
+      "error mapping to JsError",
+      "JsDateClock",
+      "LogSink -> console.warn",
+      "JS aliases for C typos"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "xform-create",
+      "virt-transform2devicelink",
+      "virt-sampled-clut",
+      "virt-oklab",
+      "cgats-parser",
+      "cgats-writer",
+      "ps2-crd-api",
+      "bp-detect",
+      "gmt-math-detect",
+      "cam02-api"
+    ],
+    "est_c_loc": 0,
+    "spec_refs": [
+      "port/analysis/api-headers.md"
+    ],
+    "notes": "New glue code. Keep the API surface small and stable, as defined in PLAN.md section 2.3."
+  },
+  {
+    "id": "psicc-bin",
+    "wave": 18,
+    "module": "lcms_std bin psicc",
+    "source_files": [
+      "utils/psicc/psicc.c"
+    ],
+    "functions": [
+      "Help (psicc)",
+      "HandleSwitches (psicc)",
+      "GenerateCSA (psicc)",
+      "GenerateCRD (psicc)",
+      "main (psicc)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "utils-std-support",
+      "ps2-crd-api"
+    ],
+    "est_c_loc": 230,
+    "spec_refs": [
+      "port/analysis/utils-cli.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-it8-postscript",
+    "wave": 18,
+    "module": "lcms-core/tests",
+    "source_files": [
+      "testbed/testcms2.c"
+    ],
+    "functions": [
+      "CheckCGATS",
+      "CheckCGATS2",
+      "CheckCGATS_Overflow",
+      "CheckBadCGATS",
+      "GenerateCSA (test)",
+      "GenerateCRD (test)",
+      "CheckPostScript"
+    ],
+    "complexity": "complex",
+    "coder": "sonnet",
+    "depends_on": [
+      "test-harness",
+      "cgats-parser",
+      "cgats-writer",
+      "ps2-crd-api"
+    ],
+    "est_c_loc": 310,
+    "spec_refs": [
+      "port/analysis/testcms2-c.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-profile-walk-fuzz",
+    "wave": 18,
+    "module": "fuzz/ (cargo-fuzz) + lcms-core/tests/walk.rs",
+    "source_files": [
+      "testbed/fuzzers.c"
+    ],
+    "functions": [
+      "ReadAllTags",
+      "ReadAllRAWTags",
+      "FetchInfo",
+      "FetchAllInfos",
+      "ReadAllLUTS",
+      "GenerateCSA (fuzz)",
+      "GenerateCRD (fuzz)",
+      "drive_profile",
+      "LLVMFuzzerTestOneInput",
+      "fuzz targets: profile_all, profile_roundtrip, transform_build, pipeline_eval, tag_types, cgats_parse, postscript, cube_parse, it8_roundtrip"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "ps2-crd-api",
+      "bp-detect",
+      "gmt-math-detect",
+      "cgats-cube",
+      "xform-create"
+    ],
+    "est_c_loc": 200,
+    "spec_refs": [
+      "port/analysis/tests-misc.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "test-zoo",
+    "wave": 19,
+    "module": "lcms-std/tests/zoo.rs",
+    "source_files": [
+      "testbed/zoo_icc.c"
+    ],
+    "functions": [
+      "CheckSingleSpecimen",
+      "CheckRAWSpecimen",
+      "count_stats",
+      "CheckProfileZOO",
+      "PrintInfo (zoo)",
+      "PrintAllInfos (zoo)"
+    ],
+    "complexity": "simple",
+    "coder": "haiku",
+    "depends_on": [
+      "test-profile-walk-fuzz",
+      "std-file-io"
+    ],
+    "est_c_loc": 250,
+    "spec_refs": [
+      "port/analysis/tests-misc.md"
+    ],
+    "notes": "Reads the directory in LCMS_ZOO_DIR. Skipped when the variable is unset."
+  }
+]

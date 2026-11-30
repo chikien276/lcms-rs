@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 1a9191a9af1f9db1c6957e214f4a8166376686d2967a45e550f13a1a0496ee88 # shrinks to version = 34603008, descs = [DescSpec { mfg: 0, model: 0, attr: 0, tech: 0, id: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], manu: None, model_m: None, desc: Some([Tr { lang: [106, 97], country: [68, 69], text: [] }, Tr { lang: [106, 97], country: [68, 69], text: [] }]) }]
+cc 7f4e2e8e076982c360827248cfaefe0000849c225c329f25e33019b53f83e1b9 # shrinks to specs = [ProfSpec { version: 34603008, attr: 0, mfg: 0, model: 0, id: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], tech: None, manu: Some([Tr { lang: [106, 97], country: [74, 80], text: [] }, Tr { lang: [106, 97], country: [74, 80], text: [] }]), model_m: None, desc: None, pseq: Absent, psid: Absent }]
+cc 8da4a6e0744c9d356a6e88312f6bba5c3d15698401d72e9d3bb355f1a9a8c7fd # shrinks to spec = ProfSpec { version: 34603008, attr: 72623859790382856, mfg: 1095782476, model: 1, id: [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90], tech: None, manu: None, model_m: None, desc: None, pseq: Absent, psid: Cooked([DescSpec { mfg: 0, model: 0, attr: 0, tech: 0, id: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], manu: None, model_m: None, desc: Some([Tr { lang: [100, 101], country: [85, 83], text: [] }, Tr { lang: [100, 101], country: [85, 83], text: [] }]) }]) }

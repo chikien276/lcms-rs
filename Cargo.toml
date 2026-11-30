@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = ["lcms-core", "lcms-std", "lcms-wasm", "lcms-diff"]
+# cargo-fuzz crate: native only, built with `cargo fuzz`, not part of the normal workspace build.
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+license = "MIT"
+repository = "https://github.com/mm2/Little-CMS"
+
+[workspace.dependencies]
+libm = "0.2"
+lcms-core = { path = "lcms-core", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+# Numeric ports keep C expression shapes on purpose.
+too_many_arguments = "allow"
+large_enum_variant = "allow"
+type_complexity = "allow"
+excessive_precision = "allow"
+manual_range_contains = "allow"
+needless_range_loop = "allow"
+many_single_char_names = "allow"
+
+[profile.dev]
+overflow-checks = true
+[profile.test]
+overflow-checks = true
+debug-assertions = true
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+[profile.release.package.lcms-wasm]
+opt-level = "s"

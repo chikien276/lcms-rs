@@ -1,0 +1,28 @@
+[package]
+name = "lcms-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+lcms-core = { path = "../lcms-core" }
+
+[workspace]
+
+[profile.release]
+debug = true
+overflow-checks = true
+debug-assertions = true
+
+# Targets (bodies filled by test-profile-walk-fuzz and friends): profile_all, profile_roundtrip,
+# transform_build, pipeline_eval, tag_types, cgats_parse, cube_parse, it8_roundtrip, postscript.
+[[bin]]
+name = "profile_all"
+path = "fuzz_targets/profile_all.rs"
+test = false
+doc = false
+bench = false

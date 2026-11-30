@@ -1,0 +1,8 @@
+Premul FROM8 diff
+Error max=1 on pre:128 pre1:127 (a:2 g:1)
+Premul TO8 diff
+Error max=0 on pre:0 pre1:0
+Premul FROM diff
+Error max=2 on pre:33538 pre1:33536 (a:32895 g:16834)
+Premul TO diff
+Error max=1 on pre:129 pre1:128

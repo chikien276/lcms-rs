@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 648288db506110dfba5ec92cf95c36e8b16ee80b2b1e3be86c75d12c3a406927 # shrinks to state = 0.25, wi = CieXyz { X: 0.9642, Y: 1.0, Z: 0.8249 }, wo = CieXyz { X: 0.9642, Y: 1.0, Z: 0.8249 }, ci = Mat3([Vec3([1.1480368808683814, -0.06667873236589979, 0.04031964561789442]), Vec3([-0.09813876830918625, 1.3428915266792876, 0.017670663846330245]), Vec3([0.0019174913702158305, 0.0006089832625898045, 1.3712561390984772])]), co = Mat3([Vec3([1.0327631384374176, -0.1843870548605525, 0.06279853818618958]), Vec3([-0.27694275798834983, 1.5844176652978372, 0.034124611614602535]), Vec3([-0.006206848436711022, 0.022152812431170982, 1.3560543552370798])]), same_chad = false, same_wp = false

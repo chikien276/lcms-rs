@@ -407,3 +407,27 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 - `print_pcs_encoded`: C only calls it in 16-bit mode, but with float transforms it writes three doubles into a three-word array, which is undefined. Rust prints the first six 16-bit words of the double output. The differential tests compare this text only for 16-bit sessions. Tagged `DIVERGENCE(transicc-core-print)`.
 - `read_colorant_names`: a colorant tag that does not decode to a named-color list is treated as C's NULL colorant (the `Channel #n` names with range 1). C casts the value. This is the same decision as `utils-common-core`. Tagged `DIVERGENCE(transicc-core-print)`.
 - Fidelity note: `format_f4` spells NaN and infinity as glibc does (`-nan`, `-inf`). Darwin's printf prints `nan` for a negative NaN. The differential test normalises the Rust text on macOS only.
+
+## samples-tools (lcms-rs/lcms-std/src/samples.rs, lcms-rs/lcms-std/examples/wtpt.rs)
+
+- `wtpt` (C `main` and `ShowWhitePoint`, utils/samples/wtpt.c): when the profile has no MediaWhitePointTag, C passes the NULL result of `cmsReadTag` to `ShowWhitePoint`, which dereferences it (undefined behaviour). Rust reports the error through the log handler and exits with status 1. Tagged `DIVERGENCE(samples-tools)` in `samples.rs` (`read_white_point`).
+
+## transicc-core-cgats (lcms-rs/lcms-std/src/cli/transicc/cgats.rs)
+
+- `take_cgats_values`: for an unknown input color space `cmsChannelsOfColorSpace` returns -1. C's `TakeCGATSValues` stores that in an unsigned loop count and writes past `Float[16]`, which is undefined. Rust reads no channels and leaves the caller's array as it is. Tagged `DIVERGENCE(transicc-core-cgats)`. The put path and `SetOutputDataFormat` keep C's signed loops exactly, so an unknown output space gives `NUMBER_OF_FIELDS 0` as in C.
+- Fidelity note (replicated, not a divergence): in named-color mode `TakeCGATSValues` stores the index as a double. The transform reads a `u16` from its first two bytes, which are zero for every index below 2^37 on little-endian, so the transform reads index 0 for every patch. This follows from the `TYPE_NAMED_COLOR_INDEX` unroll; the transform was not run end to end in this unit. The port keeps the double, and `transicc-bin` must pass it to the transform as doubles, not as a `u16` index. Whether to fix this is an open question for the orchestrator.
+
+## linkicc-bin (lcms-rs/lcms-std/src/cli/linkicc.rs)
+
+- Output ordering: C writes stdout and stderr as it goes, so their interleaving is the order of the calls. Rust collects stdout and the stderr lines (tool and library log lines alike, kept in order) and writes them to the caller's writers when `run` returns. Each stream is byte-identical to C. Only the order between the two streams can differ on a terminal. Tagged `DIVERGENCE(linkicc-bin)`.
+
+## transicc-bin (lcms-rs/lcms-std/src/cli/transicc/run.rs)
+
+- `get_index`: a negative named-color index is not checked by C. `cmsNamedColorInfo` then fails, and the prefix, name and suffix printed by `GetIndex` are read from uninitialised stack memory. Rust reports the same fatal text as an index above the range (`Named color -1 out of range!`). Tagged `DIVERGENCE(transicc-bin)`.
+- `channels`: for an unknown input color space C converts the -1 of `cmsChannelsOfColorSpace` to an unsigned loop count in `TakeFloatValues` and writes past `InputFloat[16]`. Rust reads no channels. This matches the output-side decision in `transicc-core-print`. Tagged `DIVERGENCE(transicc-bin)`.
+- `execute` (CGATS output with `-e`): C passes `OutputFloat` to `PutCGATSValues` even when the transform wrote 16-bit `Output`, so the written values are uninitialised. Rust writes the zeros the float array starts with. Tagged `DIVERGENCE(transicc-bin)`.
+- Fidelity note: `take_float_values` writes the prompts and the `Done.` line only when stdin is a terminal (`xisatty(stdin)`). The differential runs use a non-terminal stdin on both sides.
+
+## ps2-crd-api (lcms-core/src/ps2/mod.rs)
+
+- `Created:` header line of a CRD: C reads `time()` and prints `ctime()` in local time. Rust takes an injected `Clock` (D13) and prints its UTC time, so output is deterministic and no_std-friendly. Tagged `DIVERGENCE(ps2-crd-api)`.

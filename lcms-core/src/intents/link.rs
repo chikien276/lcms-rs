@@ -201,7 +201,9 @@ pub fn link_profiles(
             BuiltinLink::KOnly => {
                 super::kpreserve::black_preserving_k_only_intents(ctx, intents, profiles, &bpc, adapt, flags)
             }
-            BuiltinLink::KPlane => todo!("STUB(black-preserve-k-plane): BlackPreservingKPlaneIntents"),
+            BuiltinLink::KPlane => {
+                super::kplane::black_preserving_k_plane_intents(ctx, intents, profiles, &bpc, adapt, flags)
+            }
         },
     }
 }

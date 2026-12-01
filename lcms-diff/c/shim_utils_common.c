@@ -275,3 +275,20 @@ void ref_SetRange(double range, int is_input, double* in_out, double* out_out)
     *in_out = InputRange;
     *out_out = OutputRange;
 }
+
+/* Accessors for shim_linkicc.c (unit linkicc-bin): the longjmp buffer and armed flag of the exit() redirect above, and
+   the capture-buffer reset, so that another TU can run a tool's main() under the same redirect. */
+jmp_buf* ref_jb_handle(void)
+{
+    return &ref_jb;
+}
+
+void ref_set_armed(int armed)
+{
+    ref_jb_armed = armed;
+}
+
+void ref_capture_reset(void)
+{
+    ref_reset();
+}

@@ -160,3 +160,144 @@ int ref_EmitCIEBasedDEF(void* io, void* lut, uint32_t intent, double x, double y
     bp.X = x; bp.Y = y; bp.Z = z;
     return EmitCIEBasedDEF((cmsIOHANDLER*) io, (cmsPipeline*) lut, intent, &bp);
 }
+
+/* ---- ps2-csa ---- */
+
+uint32_t ref_GenerateCSA(void* io, void* hProfile, uint32_t intent, uint32_t flags)
+{
+    return GenerateCSA(NULL, (cmsHPROFILE) hProfile, intent, flags, (cmsIOHANDLER*) io);
+}
+
+/* ExtractGray2Y: copies the 256-entry table into out. Returns 0 when the curve could not be built. */
+int ref_ExtractGray2Y(void* hProfile, uint32_t intent, uint16_t* out)
+{
+    cmsToneCurve* c = ExtractGray2Y(NULL, (cmsHPROFILE) hProfile, intent);
+    if (c == NULL) return 0;
+    memcpy(out, cmsGetToneCurveEstimatedTable(c), 256 * sizeof(uint16_t));
+    cmsFreeToneCurve(c);
+    return 1;
+}
+
+/* Builds a test profile and serialises it. kind:
+ *  0 sRGB, 1 gray gamma p0, 2 gray tabulated (table, n), 3 RGB matrix-shaper gammas p0 p1 p2,
+ *  4 Lab4, 5 XYZ, 6 sRGB->Lab device link, 7 CMYK (4 in, 2^4 grid) A2B0 from table, 8 RGB A2B0 from table
+ *  (grid 2), 9 named colors (names in `names`, NUL-separated, count p0), 10 BCHS abstract,
+ *  11 gray with 2 channels (space 'GR'), 12 RGB matrix-shaper, PCS Lab (invalid-ish)
+ * Returns the byte size; writes to out when cap is large enough. 0 on failure. */
+uint32_t ref_make_profile(int kind, double p0, double p1, double p2, const uint16_t* table, uint32_t n,
+                          const char* names, uint8_t* out, uint32_t cap)
+{
+    cmsHPROFILE h = NULL;
+    uint32_t needed = 0;
+    cmsToneCurve* c[3] = { NULL, NULL, NULL };
+    cmsCIExyY D65 = { 0.3127, 0.3290, 1.0 };
+    cmsCIExyYTRIPLE Rec709 = { {0.64, 0.33, 1.0}, {0.30, 0.60, 1.0}, {0.15, 0.06, 1.0} };
+
+    switch (kind) {
+    case 0: h = cmsCreate_sRGBProfile(); break;
+    case 1:
+        c[0] = cmsBuildGamma(NULL, p0);
+        h = cmsCreateGrayProfile(cmsD50_xyY(), c[0]);
+        break;
+    case 2:
+        c[0] = cmsBuildTabulatedToneCurve16(NULL, n, table);
+        h = cmsCreateGrayProfile(cmsD50_xyY(), c[0]);
+        break;
+    case 3:
+    case 12:
+        c[0] = cmsBuildGamma(NULL, p0);
+        c[1] = cmsBuildGamma(NULL, p1);
+        c[2] = cmsBuildGamma(NULL, p2);
+        h = cmsCreateRGBProfile(&D65, &Rec709, c);
+        if (kind == 12 && h) cmsSetPCS(h, cmsSigLabData);
+        break;
+    case 4: h = cmsCreateLab4Profile(NULL); break;
+    case 5: h = cmsCreateXYZProfile(); break;
+    case 6: {
+        cmsHPROFILE s = cmsCreate_sRGBProfile(), l = cmsCreateLab4Profile(NULL);
+        cmsHTRANSFORM x = cmsCreateTransform(s, TYPE_RGB_16, l, TYPE_Lab_16, INTENT_PERCEPTUAL, 0);
+        if (x) { h = cmsTransform2DeviceLink(x, 4.3, 0); cmsDeleteTransform(x); }
+        cmsCloseProfile(s); cmsCloseProfile(l);
+        break; }
+    case 7:
+    case 8: {
+        uint32_t nin = (kind == 7) ? 4 : 3;
+        cmsPipeline* p = cmsPipelineAlloc(NULL, nin, 3);
+        cmsStage* st = cmsStageAllocCLut16bit(NULL, 2, nin, 3, table);
+        h = cmsCreateProfilePlaceholder(NULL);
+        cmsSetProfileVersion(h, 2.1);
+        cmsSetDeviceClass(h, cmsSigOutputClass);
+        cmsSetColorSpace(h, kind == 7 ? cmsSigCmykData : cmsSigRgbData);
+        cmsSetPCS(h, cmsSigLabData);
+        cmsPipelineInsertStage(p, cmsAT_END, cmsStageAllocToneCurves(NULL, nin, NULL));
+        cmsPipelineInsertStage(p, cmsAT_END, st);
+        cmsWriteTag(h, cmsSigAToB0Tag, p);
+        cmsWriteTag(h, cmsSigAToB1Tag, p);
+        cmsWriteTag(h, cmsSigAToB2Tag, p);
+        cmsPipelineFree(p);
+        break; }
+    case 13:
+    case 14: {
+        /* ps2-crd-api: Lab -> device B2A (grid 2, 3 in, 3 or 4 out) */
+        uint32_t nout = (kind == 13) ? 3 : 4;
+        cmsPipeline* p = cmsPipelineAlloc(NULL, 3, nout);
+        cmsStage* st = cmsStageAllocCLut16bit(NULL, 2, 3, nout, table);
+        h = cmsCreateProfilePlaceholder(NULL);
+        cmsSetProfileVersion(h, 2.1);
+        cmsSetDeviceClass(h, cmsSigOutputClass);
+        cmsSetColorSpace(h, kind == 13 ? cmsSigRgbData : cmsSigCmykData);
+        cmsSetPCS(h, cmsSigLabData);
+        cmsPipelineInsertStage(p, cmsAT_END, cmsStageAllocToneCurves(NULL, 3, NULL));
+        cmsPipelineInsertStage(p, cmsAT_END, st);
+        cmsWriteTag(h, cmsSigBToA0Tag, p);
+        cmsWriteTag(h, cmsSigBToA1Tag, p);
+        cmsWriteTag(h, cmsSigBToA2Tag, p);
+        cmsPipelineFree(p);
+        break; }
+    case 9: {
+        cmsNAMEDCOLORLIST* nc = cmsAllocNamedColorList(NULL, 0, 3, "", "");
+        int i; const char* s = names;
+        for (i = 0; i < (int) p0; i++) {
+            cmsUInt16Number pcs[3], col[3] = { 100, 200, 300 };
+            pcs[0] = (cmsUInt16Number)(10000 + 5000 * i); pcs[1] = (cmsUInt16Number)(32768 + 700 * i); pcs[2] = (cmsUInt16Number)(30000 - 900 * i);
+            cmsAppendNamedColor(nc, s, pcs, col);
+            s += strlen(s) + 1;
+        }
+        h = cmsCreateProfilePlaceholder(NULL);
+        cmsSetProfileVersion(h, 4.3);
+        cmsSetDeviceClass(h, cmsSigNamedColorClass);
+        cmsSetColorSpace(h, cmsSigRgbData);
+        cmsSetPCS(h, cmsSigLabData);
+        cmsWriteTag(h, cmsSigNamedColor2Tag, nc);
+        cmsFreeNamedColorList(nc);
+        break; }
+    case 10: h = cmsCreateBCHSWabstractProfile(17, p0, p1, 0, 0, 5000, 6000); break;
+    case 11:
+        c[0] = cmsBuildGamma(NULL, 2.2);
+        h = cmsCreateGrayProfile(cmsD50_xyY(), c[0]);
+        if (h) cmsSetColorSpace(h, cmsSig2colorData);
+        break;
+    }
+    if (c[0]) cmsFreeToneCurve(c[0]);
+    if (c[1]) cmsFreeToneCurve(c[1]);
+    if (c[2]) cmsFreeToneCurve(c[2]);
+    if (h == NULL) { fprintf(stderr, "null profile kind %d\n", kind); return 0; }
+    if (!cmsSaveProfileToMem(h, NULL, &needed)) { fprintf(stderr, "save failed kind %d\n", kind); cmsCloseProfile(h); return 0; }
+    if (out != NULL && cap >= needed) cmsSaveProfileToMem(h, out, &needed);
+    cmsCloseProfile(h);
+    return needed;
+}
+
+/* ---- ps2-crd-api: public entry points (NULL context) ---- */
+uint32_t ref_GetPostScriptCRD(void* hProfile, uint32_t intent, uint32_t flags, void* buf, uint32_t len)
+{
+    return cmsGetPostScriptCRD(NULL, (cmsHPROFILE) hProfile, intent, flags, buf, len);
+}
+uint32_t ref_GetPostScriptCSA(void* hProfile, uint32_t intent, uint32_t flags, void* buf, uint32_t len)
+{
+    return cmsGetPostScriptCSA(NULL, (cmsHPROFILE) hProfile, intent, flags, buf, len);
+}
+uint32_t ref_GetPostScriptResource(int type, void* hProfile, uint32_t intent, uint32_t flags, void* io)
+{
+    return cmsGetPostScriptColorResource(NULL, (cmsPSResourceType) type, (cmsHPROFILE) hProfile, intent, flags, (cmsIOHANDLER*) io);
+}

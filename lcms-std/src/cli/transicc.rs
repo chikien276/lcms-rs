@@ -32,6 +32,9 @@ use lcms_core::virt::simple::{create_lab4_profile, create_xyz_profile};
 use lcms_core::xform::Transform;
 use std::io::{self, Write};
 
+pub mod cgats;
+pub mod run;
+
 /// C: the option string of `xgetopt` in `HandleSwitches`.
 const SWITCH_SPEC: &str = "bBC:c:d:D:eEgGI:i:L:l:m:M:nNO:o:p:P:QqSsT:t:V:v:WwxX!:-:";
 

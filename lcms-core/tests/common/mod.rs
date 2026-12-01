@@ -10,10 +10,14 @@
 //! Test files pull this in with `mod common;`.
 #![allow(dead_code)]
 
+pub mod cmyk_black_preserving;
+pub mod cmyk_gamut;
 pub mod curves_lab;
 pub mod float_xform;
+pub mod gray_simple_xforms;
 pub mod golden_xforms;
 pub mod plugin_formatters;
+pub mod plugin_opt_intent_xform;
 pub mod plugin_tags_mpe;
 pub mod matshaper_srgb;
 pub mod profiles;

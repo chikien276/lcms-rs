@@ -32,6 +32,8 @@ fn main() {
     build
         .include(&src)
         .include(root.join("include"))
+        // utils/transicc/transicc.c (shim_utils_common.c) includes "utils.h", which lives in utils/common.
+        .include(root.join("utils").join("common"))
         .opt_level(2)
         .warnings(false)
         .std("c99")

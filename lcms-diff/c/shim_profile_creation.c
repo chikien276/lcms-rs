@@ -35,3 +35,27 @@ int shim_pc_check_profile_creation(void) { return CheckProfileCreation(); }
 int shim_pc_check_version_header(void) { return CheckVersionHeaderWriting(); }
 int shim_pc_check_multilocalized(void) { return CheckMultilocalizedProfile(); }
 const unsigned char* shim_pc_saved_bytes(unsigned int* n) { *n = shim_pc_saved_len; return shim_pc_saved; }
+
+/* ---- unit test-profile-builders: the static builders of testcms2.c 361-730 ---- */
+/* which: 0 AboveRGB, 1 Gray22, 2 Gray30, 3 GrayLab, 4 CMYK devicelink, 5 FakeCMYK(300, sRGB),
+ * 6 FakeCMYK(300, AboveRGB), 7 FakeCMYK(150, sRGB). Returns a new profile handle (caller closes). */
+cmsHPROFILE shim_pb_create(int which)
+{
+    switch (which) {
+    case 0: return Create_AboveRGB();
+    case 1: return Create_Gray22();
+    case 2: return Create_Gray30();
+    case 3: return Create_GrayLab();
+    case 4: return Create_CMYK_DeviceLink();
+    case 5: return CreateFakeCMYK(300, FALSE);
+    case 6: return CreateFakeCMYK(300, TRUE);
+    case 7: return CreateFakeCMYK(150, FALSE);
+    }
+    return NULL;
+}
+
+double shim_pb_clip(double v) { return Clip(v); }
+
+/* Runs the real CreateTestProfiles / RemoveTestProfiles in the current directory. */
+int shim_pb_create_test_profiles(void) { return CreateTestProfiles(); }
+void shim_pb_remove_test_profiles(void) { RemoveTestProfiles(); }

@@ -275,7 +275,6 @@ fn error_paths() {
 }
 
 #[test]
-#[ignore = "STUB(bp-detect): BPC needs cmsDetectBlackPoint"]
 fn bpc_chains() {
     for &(a, b) in &[(0usize, 0usize), (0, 6), (6, 0), (1, 1), (4, 1)] {
         for intent in [0u32, 1, 2] {

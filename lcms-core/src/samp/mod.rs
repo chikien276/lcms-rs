@@ -1,2 +1,3 @@
-//! STUB(bp-detect): module root, see port/units.json. Submodules are owned by their own units.
+//! Black point detection (C: src/cmssamp.c).
+pub mod detect;
 pub mod helpers;

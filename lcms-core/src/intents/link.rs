@@ -198,7 +198,9 @@ pub fn link_profiles(
         IntentRef::Plugin(e) => e.link.link(ctx, intents, profiles, &bpc, adapt, flags),
         IntentRef::Default(d) => match d.link {
             BuiltinLink::Icc => default_icc_intents(ctx, intents, profiles, &bpc, adapt, flags),
-            BuiltinLink::KOnly => todo!("STUB(black-preserve-k-only): BlackPreservingKOnlyIntents"),
+            BuiltinLink::KOnly => {
+                super::kpreserve::black_preserving_k_only_intents(ctx, intents, profiles, &bpc, adapt, flags)
+            }
             BuiltinLink::KPlane => todo!("STUB(black-preserve-k-plane): BlackPreservingKPlaneIntents"),
         },
     }

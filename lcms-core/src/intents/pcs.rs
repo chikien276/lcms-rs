@@ -38,11 +38,11 @@ impl ConversionProfile for Profile {
     fn chad(&self) -> Option<Mat3> {
         crate::iccio::info::read_chad(self)
     }
-    fn detect_black_point(&self, _intent: u32, _flags: u32) -> CieXyz {
-        todo!("STUB(bp-detect): cmsDetectBlackPoint")
+    fn detect_black_point(&self, intent: u32, flags: u32) -> CieXyz {
+        crate::samp::detect::detect_black_point(self, intent, flags).1
     }
-    fn detect_destination_black_point(&self, _intent: u32, _flags: u32) -> CieXyz {
-        todo!("STUB(bp-detect): cmsDetectDestinationBlackPoint")
+    fn detect_destination_black_point(&self, intent: u32, flags: u32) -> CieXyz {
+        crate::samp::detect::detect_destination_black_point(self, intent, flags).1
     }
 }
 

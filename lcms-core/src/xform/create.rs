@@ -25,24 +25,9 @@ use crate::tagtypes::TagValue;
 use crate::types::{CieXyz, MAX_CHANNELS};
 use alloc::format;
 
-/// STUB(gmt-math-detect): `cmsDetectRGBProfileGamma` is not ported yet. -1 is its "could not estimate" result,
-/// so the linear-RGB NOOPTIMIZE rule never fires until that unit lands.
-fn detect_rgb_profile_gamma(_p: &Profile, _threshold: f64) -> f64 {
-    -1.0
-}
+use crate::gmt::detect::detect_rgb_profile_gamma;
 
-/// STUB(gmt-gamut-check): `_cmsCreateGamutCheckPipeline` is not ported yet.
-fn create_gamut_check_pipeline(
-    _ctx: &Context,
-    _ps: &[&Profile],
-    _bpc: &[bool],
-    _intents: &[u32],
-    _adapt: &[f64],
-    _gamut_pcs_pos: u32,
-    _gamut: &Profile,
-) -> Option<Pipeline> {
-    todo!("STUB(gmt-gamut-check)")
-}
+use crate::gmt::gamut::create_gamut_check_pipeline;
 
 fn read_xyz(p: &Profile, sig: TagSig) -> Option<CieXyz> {
     match p.read_tag(sig).ok().flatten().as_deref() {

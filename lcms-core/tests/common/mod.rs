@@ -10,7 +10,15 @@
 //! Test files pull this in with `mod common;`.
 #![allow(dead_code)]
 
+pub mod curves_lab;
+pub mod float_xform;
+pub mod golden_xforms;
+pub mod plugin_formatters;
+pub mod plugin_tags_mpe;
+pub mod matshaper_srgb;
+pub mod profiles;
 pub mod registry;
+pub mod xform_helpers;
 
 use lcms_core::{Context, ErrorCode, LogSink};
 use std::sync::{Arc, Mutex};

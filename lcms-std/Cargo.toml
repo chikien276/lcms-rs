@@ -14,5 +14,14 @@ threads = ["dep:rayon"]
 lcms-core = { workspace = true, features = ["std"] }
 rayon = { version = "1", optional = true }
 
+[dev-dependencies]
+# Speed benchmarks (bench-speed). Plots and rayon are off to keep the tree small.
+libm = { workspace = true }
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name = "speed"
+harness = false
+
 [lints]
 workspace = true

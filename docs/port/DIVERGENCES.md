@@ -377,3 +377,33 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 
 - `Scheduler::run` takes its kernel as `&(dyn Fn(&WorkSlice, &[u8], &mut [u8]) + Sync)` (PLAN 3.9 had no `Sync` bound), so a parallel scheduler can share the closure between threads. `Transform` is `Sync`, so every existing caller compiles unchanged. Structural only, no output change.
 - The Rayon scheduler runs serially when output lines or planes overlap (a call that is a data race in C when threaded). Output stays identical to the serial path. Tagged `DIVERGENCE(scheduler-cleanroom)` in `threaded.rs`.
+
+## virt-sampled-clut
+
+- `create_bchsw_abstract_profile`: C ignores the result of `cmsWhitePointFromTemp` and reads an uninitialized white point when a temperature is outside 4000..=25000 (and TempSrc != TempDest). Rust returns `Err(Range)`. Tagged `DIVERGENCE(virt-sampled-clut)`.
+
+## gmt-chain-ktone
+
+- `build_k_tone_curve` (`_cmsBuildKToneCurve`): C reads `hProfiles[nProfiles-1]` (index -1, UB) when `nProfiles == 0`; Rust returns `None`. Tagged `DIVERGENCE(gmt-chain-ktone)` in `gmt/ktone.rs`.
+
+## gmt-math-detect
+
+- `estimate_tac`: C stores `In[i]` for `i < nOutputChans` although only 3 Lab inputs exist (reads uninitialised stack for CMYK); `MaxInput` is never read. Rust stores 0 for out-of-range entries. Tagged `DIVERGENCE(gmt-math-detect)`.
+
+## utils-common-core (lcms-rs/lcms-std/src/cli/common.rs)
+
+- `print_colorant_table` (C static `PrintColorantTable`, utils/common/vprf.c): C casts whatever `cmsReadTag` returns to `cmsNAMEDCOLORLIST*`, which is undefined when the colorant tag decodes to another type. Rust prints `(Unavailable)` for any value that is not a named color list. Tagged `DIVERGENCE(utils-common-core)` in `common.rs`.
+
+## bp-detect (lcms-rs/lcms-core/src/samp/detect.rs)
+
+- `detect_black_point`: the `CMS_USE_PROFILE_BLACK_POINT_TAG` branch (media black point tag), compiled out by default in C, is not ported. Tagged `DIVERGENCE(bp-detect)`.
+- Failure paths return `(false, (0,0,0))`; C leaves the out-parameter untouched when the initial `cmsDetectBlackPoint` fails inside the destination variant. The boolean matches C, and the diff test compares the point only on success for the destination variant.
+
+## transicc-core-print (lcms-rs/lcms-std/src/cli/transicc.rs)
+
+- `print_float_results` and `print_encoded_results`: C reads `Value[i]` and `Encoded[i]` for every output channel, so a caller that passes fewer entries than channels reads past its array. Rust reads the missing entries as 0.0 or 0. The transicc main loop passes full 16-entry arrays, so this only matters for other callers. Tagged `DIVERGENCE(transicc-core-print)`.
+- `channel_name`: a colorant table with fewer entries than channels leaves C's `ChannelName` unset, which is read from uninitialised memory. Rust uses an empty name. Tagged `DIVERGENCE(transicc-core-print)`.
+- `Session::channels`: for an unknown color space `cmsChannelsOfColorSpace` returns -1, which C converts to a huge unsigned loop count. Rust prints no channels. Tagged `DIVERGENCE(transicc-core-print)`.
+- `print_pcs_encoded`: C only calls it in 16-bit mode, but with float transforms it writes three doubles into a three-word array, which is undefined. Rust prints the first six 16-bit words of the double output. The differential tests compare this text only for 16-bit sessions. Tagged `DIVERGENCE(transicc-core-print)`.
+- `read_colorant_names`: a colorant tag that does not decode to a named-color list is treated as C's NULL colorant (the `Channel #n` names with range 1). C casts the value. This is the same decision as `utils-common-core`. Tagged `DIVERGENCE(transicc-core-print)`.
+- Fidelity note: `format_f4` spells NaN and infinity as glibc does (`-nan`, `-inf`). Darwin's printf prints `nan` for a negative NaN. The differential test normalises the Rust text on macOS only.

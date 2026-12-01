@@ -27,3 +27,21 @@ int ref_IsPCS(cmsColorSpaceSignature cs)
 {
     return IsPCS(cs);
 }
+
+/* virt-sampled-clut: static samplers. */
+int ref_InkLimitingSampler(const cmsUInt16Number In[], cmsUInt16Number Out[], double limit)
+{
+    return InkLimitingSampler(In, Out, (void*) &limit);
+}
+
+int ref_bchswSampler(const cmsUInt16Number In[], cmsUInt16Number Out[],
+                     double bright, double contrast, double hue, double sat,
+                     int adjustWP, const double* wpsrc, const double* wpdst)
+{
+    BCHSWADJUSTS b;
+    b.Brightness = bright; b.Contrast = contrast; b.Hue = hue; b.Saturation = sat;
+    b.lAdjustWP = adjustWP;
+    b.WPsrc.X = wpsrc[0]; b.WPsrc.Y = wpsrc[1]; b.WPsrc.Z = wpsrc[2];
+    b.WPdest.X = wpdst[0]; b.WPdest.Y = wpdst[1]; b.WPdest.Z = wpdst[2];
+    return bchswSampler(In, Out, (void*) &b);
+}

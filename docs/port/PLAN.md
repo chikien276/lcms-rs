@@ -460,7 +460,10 @@ pub trait Scheduler: Send + Sync {
    - Make C's implicit `u32`/`i32` mixing explicit with `as` casts in the same order as C.
    - Build with `overflow-checks = true` in test and fuzz profiles. A panic there marks a missing `wrapping_`.
 4. **Float to int.** For in-range values, replicate the C cast exactly (`as` truncates toward zero). Out-of-range values are UB in C. Rust saturates, and the differential corpus excludes those inputs (D9).
-5. **Transcendentals.** All of them go through `lcms_core::math` (`pow`, `exp`, `log`, `log10`, `sqrt`, `cbrt`, `sin`, `cos`, `atan`, `atan2`, `floor`, `ceil`, `fabs`, `floorf`, `ceilf`, `powf`), which wraps the `libm` crate on every target. The C reference used for differential tests is linked against the same libm through a shim (D1), so results must match with 0 ulp.
+5. **Transcendentals.** All of them go through `lcms_core::math` (`pow`, `exp`, `log`, `log10`, `sqrt`, `cbrt`, `sin`, `cos`, `atan`, `atan2`, `floor`, `ceil`, `fabs`, `floorf`, `ceilf`, `powf`, plus `fabsf`, `sqrtf`, `sinf`, `fmod`). There are two modes, both 0 ulp:
+   - **Default (`libm` crate, every target incl. wasm32).** Results are identical on all targets. The shimmed C reference of `lcms-diff` is routed to the same functions (D1, `ref_libm.h` -> `lcmsref_*` -> `lcms_core::math`).
+   - **Feature `system-libm` (native only, `compile_error!` on wasm32; on by default in `lcms-std`).** Each function calls the platform C math library through `extern "C"`, so results are bit-identical to an unmodified C Little-CMS built on the same host (user decision 2026-12-01). The FFI lives in one audited module, `math::sys` (PLAN 4.4 exception).
+   - Turn it off in `lcms-std` with `default-features = false` / `--no-default-features`.
 6. **Constants.** Copy them verbatim from C, such as the truncated pi `3.141592654` in cam02 and the Robertson table. Never substitute `core::f64::consts`.
 7. **Bit-exact by default.** Any tolerance needs a comment `// FIDELITY: <reason>` and an entry in the unit report.
 
@@ -484,6 +487,8 @@ pub trait Scheduler: Send + Sync {
 
 ### 4.4 Unsafe policy
 
+- `lcms-core` uses `#![forbid(unsafe_code)]` (`deny` when feature `system-libm` is on, see the next bullet). The exception is:
+  - `math::sys` (feature `system-libm`, native only): the `extern "C"` declarations of the platform libm and their one-line safe wrappers. Plain by-value float calls, one module-level `// SAFETY:` argument; nothing else in the crate may be `unsafe`.
 - `lcms-std` has no unsafe code.
 - No `transmute`, no `static mut`, no raw pointers anywhere else.
 
@@ -545,6 +550,11 @@ Tests that hit a stub are `#[ignore = "STUB(owner)"]` until then. The orchestrat
   - `cargo test -p lcms-diff` for the fast set.
   - `cargo test -p lcms-diff -- --include-ignored` for the exhaustive set.
   - `cargo test -p lcms-core --target wasm32-unknown-unknown` with `wasm-bindgen-test` runs the pure-Rust tests on wasm. Its golden vectors are captured from `lcms-diff` into `lcms-core/tests/golden/*.bin` by `cargo run -p lcms-diff --bin capture`.
+- **Two reference builds (numeric-fidelity modes).**
+  - *Shimmed* (everything above): `lcms2ref`, libm calls routed to `lcms_core::math` via `ref_libm.h`/`libm_export.rs`. It holds in both libm modes and keeps the existing `lcms-diff/tests/*.rs` valid whichever libm lcms-core uses. `lcms-diff` has a default feature `system-libm` that builds lcms-core with the platform libm.
+  - *Stock* (`lcms2stock`, `build_stock` in `lcms-diff/build.rs`): `src/*.c` with the same flags but NO `ref_libm.h`, no shims and the real `time()`, so C resolves `pow` etc. to the platform libm. Its external symbols collide with `lcms2ref`, so they are renamed `lcmsstock_<name>` with `-D` macros; the list comes from `nm -g` of a first compile pass (needs `nm` on PATH). It also passes `-fmath-errno`: Apple clang defaults to `-fno-math-errno` and then rewrites `pow(x,0.5)` to `sqrt(x)`, which differs from libm `pow` by up to 1 ulp and no other implementation can follow; GCC on Linux and ISO C default to errno on.
+  - `lcms-diff/tests/stock_c_fidelity.rs` (requires feature `system-libm`; empty otherwise) compares bit-for-bit: sRGB<->Lab 16-bit and float transforms, every parametric curve type (+/-1..8, 108, 109; f32 ramp and all 65536 u16), CIECAM02 forward/reverse, gamma detection, black point detection, and transforms through the v4/v2 LUT testbed fixtures (`include_bytes!`). It extends, never replaces, the shimmed tests.
+  - Rust-vs-stock is expected to be exact only with `system-libm` on the same host; with the `libm` crate, 1-ulp differences against stock C are possible and are not a defect.
 - **Platform scope.** The reference host is x86-64 Linux in CI. Everything also runs on arm64 macOS.
 
 **Testbed ports.** These are the `test-*` units:
@@ -728,6 +738,12 @@ Fuzzing runs with `overflow-checks` and `debug-assertions` on. Any panic counts 
 9. **Spec errors.** Analysts flagged some numeric constants as "from memory", notably the testcms2-b constants. Coders verify against C source lines, not against the spec text, whenever they disagree.
 
 ## 8. Open questions needing a human decision
+
+> **DECISIONS 2026-12-01 (user), answering section 8:**
+> - **Q4 API naming:** idiomatic JS in `lcms-wasm` (`createTransform`, `Profile.fromBytes`, camelCase methods). No C-name aliases and no `lcms-compat` crate.
+> - **Q5 MSRV:** 1.81.
+> - **Q7 assets:** embed `testbed/*.icc` fixtures with `include_bytes!`. **ZOO test skipped** (`test-zoo` marked excluded).
+> - **Q2 libm / fidelity:** **bit-exact against an unmodified C build**, not just against the shimmed one, and no 1-ulp tolerance. On native targets, `lcms_core::math` must call the platform's system libm (feature `system-libm`, on by default in `lcms-std`), so results match stock C built on the same host. wasm32 keeps the `libm` crate. `lcms-diff` gains a second "stock" C build without `ref_libm.h` for this comparison.
 
 1. **Reference platform.** Confirm x86-64 Linux CI as the bit-exact reference.
 2. **libm policy.** The proposal is the `libm` crate everywhere, with C linked to it through the shim (D1). Is a 1-ulp tolerance acceptable for comparisons against stock, system-libm C tools? The alternative is pinning the Rust build to the host libm on native.

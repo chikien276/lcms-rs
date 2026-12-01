@@ -12,6 +12,10 @@ default = ["std"]
 std = []
 # CMS_STRICT_CGATS of the C library (decision D14).
 strict-cgats = []
+# Call the platform C math library (pow, exp, ...) instead of the `libm` crate, so results are bit-identical
+# to an unmodified C Little-CMS on the same host. Native targets only (compile_error! on wasm32). This
+# enables the one audited `unsafe` module of the crate (`math::sys`).
+system-libm = []
 
 [dependencies]
 libm = { workspace = true }

@@ -23,10 +23,14 @@ extern "C" {
 
 /// Bit pattern, with every NaN canonicalised (NaN sign/payload is operand-order dependent hardware noise).
 fn b1(x: f64) -> u64 {
-    if x.is_nan() {
+    // Integer test, not `x.is_nan()`: LLVM treats NaN payloads as unspecified and may fold
+    // `if x.is_nan() { NAN } else { x }` to `x`, which silently drops the canonicalization once `sqrt` is a
+    // visible libm call (feature `system-libm`).
+    let u = x.to_bits();
+    if (u & 0x7ff0_0000_0000_0000) == 0x7ff0_0000_0000_0000 && (u & 0x000f_ffff_ffff_ffff) != 0 {
         f64::NAN.to_bits()
     } else {
-        x.to_bits()
+        u
     }
 }
 fn bits(v: &[f64]) -> Vec<u64> {

@@ -3,7 +3,9 @@
 //! This is the module tree from `port/PLAN.md` section 2. Type and trait skeletons (section 3) live in
 //! the module named by the owning unit; bodies marked `todo!("STUB(unit-id)")` are filled in later waves.
 #![no_std]
-#![forbid(unsafe_code)]
+// The only unsafe code is the audited libm FFI in `math::sys` (feature `system-libm`, PLAN 4.4).
+#![cfg_attr(not(feature = "system-libm"), forbid(unsafe_code))]
+#![cfg_attr(feature = "system-libm", deny(unsafe_code))]
 #![allow(dead_code, unused_variables, unused_imports, clippy::new_without_default)]
 
 extern crate alloc;
@@ -46,6 +48,8 @@ pub mod sig;
 pub mod tagtypes;
 pub mod types;
 pub mod virt;
+#[doc(hidden)]
+pub mod walk;
 pub mod wtpnt;
 pub mod xform;
 

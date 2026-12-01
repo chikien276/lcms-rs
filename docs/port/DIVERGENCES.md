@@ -431,3 +431,10 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 ## ps2-crd-api (lcms-core/src/ps2/mod.rs)
 
 - `Created:` header line of a CRD: C reads `time()` and prints `ctime()` in local time. Rust takes an injected `Clock` (D13) and prints its UTC time, so output is deterministic and no_std-friendly. Tagged `DIVERGENCE(ps2-crd-api)`.
+
+## psicc-bin
+
+- `lcms_std::cli::psicc::run`: stdout is written and stderr flushed when the run ends, so only the interleaving
+  between the two streams can differ from C. Each stream's bytes match.
+- When the output file named on the command line cannot be created, C crashes in `fprintf(NULL, ...)` on the first
+  output. Rust drops the output and exits 0 (the file is created before any profile is opened, as in C).

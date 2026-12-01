@@ -401,6 +401,7 @@ dependencies = [
  "cc",
  "lcms-core",
  "lcms-std",
+ "lcms-wasm",
  "libm",
  "proptest",
 ]

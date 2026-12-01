@@ -7,7 +7,10 @@ rust-version.workspace = true
 license.workspace = true
 
 [features]
-default = []
+default = ["system-libm"]
+# Bit-exact against stock C: lcms-core calls the platform libm. Turn off with `default-features = false`
+# (or `--no-default-features`) to use the pure-Rust `libm` crate instead.
+system-libm = ["lcms-core/system-libm"]
 threads = ["dep:rayon"]
 
 [dependencies]

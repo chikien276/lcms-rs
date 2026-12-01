@@ -1,4 +1,6 @@
 //! `#[no_mangle]` exports called by the C reference build via `c/ref_libm.h`, plus the fixed clock.
+//! They forward to `lcms_core::math`, so the shimmed C reference sees exactly the libm lcms-core uses (the `libm`
+//! crate by default, the platform libm with `system-libm`).
 use core::sync::atomic::{AtomicI64, AtomicU64, Ordering::Relaxed};
 
 macro_rules! counters {
@@ -20,82 +22,82 @@ counters!(
 #[no_mangle]
 pub extern "C" fn lcmsref_pow(x: f64, y: f64) -> f64 {
     ctr::pow.fetch_add(1, Relaxed);
-    libm::pow(x, y)
+    lcms_core::math::pow(x, y)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_exp(x: f64) -> f64 {
     ctr::exp.fetch_add(1, Relaxed);
-    libm::exp(x)
+    lcms_core::math::exp(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_log(x: f64) -> f64 {
     ctr::log.fetch_add(1, Relaxed);
-    libm::log(x)
+    lcms_core::math::log(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_log10(x: f64) -> f64 {
     ctr::log10.fetch_add(1, Relaxed);
-    libm::log10(x)
+    lcms_core::math::log10(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_sqrt(x: f64) -> f64 {
     ctr::sqrt.fetch_add(1, Relaxed);
-    libm::sqrt(x)
+    lcms_core::math::sqrt(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_cbrt(x: f64) -> f64 {
     ctr::cbrt.fetch_add(1, Relaxed);
-    libm::cbrt(x)
+    lcms_core::math::cbrt(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_sin(x: f64) -> f64 {
     ctr::sin.fetch_add(1, Relaxed);
-    libm::sin(x)
+    lcms_core::math::sin(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_cos(x: f64) -> f64 {
     ctr::cos.fetch_add(1, Relaxed);
-    libm::cos(x)
+    lcms_core::math::cos(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_atan(x: f64) -> f64 {
     ctr::atan.fetch_add(1, Relaxed);
-    libm::atan(x)
+    lcms_core::math::atan(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_atan2(y: f64, x: f64) -> f64 {
     ctr::atan2.fetch_add(1, Relaxed);
-    libm::atan2(y, x)
+    lcms_core::math::atan2(y, x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_floor(x: f64) -> f64 {
     ctr::floor.fetch_add(1, Relaxed);
-    libm::floor(x)
+    lcms_core::math::floor(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_ceil(x: f64) -> f64 {
     ctr::ceil.fetch_add(1, Relaxed);
-    libm::ceil(x)
+    lcms_core::math::ceil(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_fabs(x: f64) -> f64 {
     ctr::fabs.fetch_add(1, Relaxed);
-    libm::fabs(x)
+    lcms_core::math::fabs(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_powf(x: f32, y: f32) -> f32 {
     ctr::powf.fetch_add(1, Relaxed);
-    libm::powf(x, y)
+    lcms_core::math::powf(x, y)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_floorf(x: f32) -> f32 {
     ctr::floorf.fetch_add(1, Relaxed);
-    libm::floorf(x)
+    lcms_core::math::floorf(x)
 }
 #[no_mangle]
 pub extern "C" fn lcmsref_ceilf(x: f32) -> f32 {
     ctr::ceilf.fetch_add(1, Relaxed);
-    libm::ceilf(x)
+    lcms_core::math::ceilf(x)
 }
 
 /// 2023-11-14 22:13:20 UTC.

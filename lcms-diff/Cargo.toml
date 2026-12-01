@@ -9,16 +9,25 @@ publish = false
 
 build = "build.rs"
 
+[features]
+# Build lcms-core against the platform libm. The shimmed C reference routes its libm calls through
+# lcms_core::math (libm_export.rs), so shimmed comparisons hold in both modes; tests/stock_c_fidelity.rs
+# needs this feature and is empty without it.
+default = ["system-libm"]
+system-libm = ["lcms-core/system-libm"]
+
 [build-dependencies]
 cc = "1"
 [dependencies]
 lcms-core = { workspace = true, features = ["std"] }
+
 libm = { workspace = true }
 proptest = "1"
 
 [dev-dependencies]
+lcms-wasm = { path = "../lcms-wasm" }
 # std-file-io differential tests drive the file layer of lcms-std against the C reference.
-lcms-std = { path = "../lcms-std" }
+lcms-std = { path = "../lcms-std", default-features = false }
 
 
 [lints]

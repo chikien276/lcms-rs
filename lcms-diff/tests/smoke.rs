@@ -23,7 +23,7 @@ fn c_build_routes_libm_to_rust() {
         let c = cmsBuildParametricToneCurve(core::ptr::null_mut(), 1, g.as_ptr());
         assert!(!c.is_null());
         let y = cmsEvalToneCurveFloat(c, 0.5);
-        let expect = libm::pow(0.5f64, 2.2) as f32;
+        let expect = lcms_core::math::pow(0.5f64, 2.2) as f32;
         assert_eq!(y.to_bits(), expect.to_bits());
         cmsFreeToneCurve(c);
     }

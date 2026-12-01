@@ -5336,7 +5336,7 @@
     "spec_refs": [
       "port/analysis/api-headers.md"
     ],
-    "notes": "New glue code. Keep the API surface small and stable, as defined in PLAN.md section 2.3."
+    "notes": "New glue code. Keep the API surface small and stable, as defined in PLAN.md section 2.3. DECISION 2026-12-01: idiomatic JS naming (camelCase, classes like Profile/Transform with fromBytes/new), no C-name aliases."
   },
   {
     "id": "psicc-bin",
@@ -5453,6 +5453,7 @@
     "spec_refs": [
       "port/analysis/tests-misc.md"
     ],
-    "notes": "Reads the directory in LCMS_ZOO_DIR. Skipped when the variable is unset."
+    "notes": "Reads the directory in LCMS_ZOO_DIR. Skipped when the variable is unset.",
+    "excluded": "Skipped by user decision 2026-12-01 (no ZOO corpus)"
   }
 ]

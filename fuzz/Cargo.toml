@@ -18,11 +18,67 @@ debug = true
 overflow-checks = true
 debug-assertions = true
 
-# Targets (bodies filled by test-profile-walk-fuzz and friends): profile_all, profile_roundtrip,
-# transform_build, pipeline_eval, tag_types, cgats_parse, cube_parse, it8_roundtrip, postscript.
+# Targets: bodies call lcms_core::walk. Seed with ../../fuzzers/corpus/alltags.icc.
+
 [[bin]]
 name = "profile_all"
 path = "fuzz_targets/profile_all.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "profile_roundtrip"
+path = "fuzz_targets/profile_roundtrip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "transform_build"
+path = "fuzz_targets/transform_build.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pipeline_eval"
+path = "fuzz_targets/pipeline_eval.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tag_types"
+path = "fuzz_targets/tag_types.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cgats_parse"
+path = "fuzz_targets/cgats_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "postscript"
+path = "fuzz_targets/postscript.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cube_parse"
+path = "fuzz_targets/cube_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "it8_roundtrip"
+path = "fuzz_targets/it8_roundtrip.rs"
 test = false
 doc = false
 bench = false

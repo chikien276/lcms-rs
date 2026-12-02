@@ -392,7 +392,7 @@ fn case_all(args: &[&str]) -> bool {
 /// profile and a device link.
 fn open_cases() -> Vec<Vec<&'static str>> {
     let crayons: &'static str =
-        Box::leak(format!("{}/../../testbed/crayons.icc", env!("CARGO_MANIFEST_DIR")).into_boxed_str());
+        Box::leak(format!("{}/../littlecms/testbed/crayons.icc", env!("CARGO_MANIFEST_DIR")).into_boxed_str());
     let named: &'static str = Box::leak(named_color_profile_path().into_boxed_str());
     vec![
         vec!["transicc", "-i*sRGB", "-o*Lab"],

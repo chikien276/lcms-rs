@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmscam02.c in the build. Exposes the static CIECAM02 helpers. */
-#include "../../../src/cmscam02.c"
+#include "../../littlecms/src/cmscam02.c"
 
 /* Flat layout matching the Rust Cam02Color: xyz rgb rgbc rgbp rgbpa (15), then
  * a b h e H A J Q s t C M (12). */

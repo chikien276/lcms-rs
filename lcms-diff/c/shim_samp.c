@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmssamp.c in the build. Exposes the static black point helpers (bp-helpers). */
-#include "../../../src/cmssamp.c"
+#include "../../littlecms/src/cmssamp.c"
 
 int ref_is_ink_colorspace(cmsUInt32Number sig)
 {

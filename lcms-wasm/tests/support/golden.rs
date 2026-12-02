@@ -6,8 +6,8 @@
 // wasm32). `lcms-diff` checks them against the shimmed C reference with `--no-default-features`; regenerate with
 // `cargo test --release -p lcms-diff --no-default-features --test wasm_golden -- --nocapture` (it prints them).
 
-const GOLDEN_TEST1: &[u8] = include_bytes!("../../../../testbed/test1.icc");
-const GOLDEN_TEST5: &[u8] = include_bytes!("../../../../testbed/test5.icc");
+const GOLDEN_TEST1: &[u8] = include_bytes!("../../../littlecms/testbed/test1.icc");
+const GOLDEN_TEST5: &[u8] = include_bytes!("../../../littlecms/testbed/test5.icc");
 
 /// One transform case: profiles, formats and intent, plus how to build its input.
 pub struct GoldenCase {

@@ -5,9 +5,9 @@ use lcms_core::format::{TYPE_Lab_16, TYPE_RGB_16, TYPE_RGB_8, TYPE_RGB_FLT, TYPE
 use lcms_core::sig::INTENT_PERCEPTUAL;
 
 // Embedded fixtures (Q7): the testbed ICC files.
-const TEST1: &[u8] = include_bytes!("../../../testbed/test1.icc");
-const TEST5: &[u8] = include_bytes!("../../../testbed/test5.icc");
-const BAD: &[u8] = include_bytes!("../../../testbed/bad.icc");
+const TEST1: &[u8] = include_bytes!("../../littlecms/testbed/test1.icc");
+const TEST5: &[u8] = include_bytes!("../../littlecms/testbed/test5.icc");
+const BAD: &[u8] = include_bytes!("../../littlecms/testbed/bad.icc");
 
 #[test]
 fn builtin_profiles() {

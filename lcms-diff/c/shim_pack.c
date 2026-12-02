@@ -1,7 +1,7 @@
 /* Shim TU: REPLACES src/cmspack.c in the build (build.rs skips any src file
  * #included by a shim). Exposes static functions with a ref_ prefix. */
 #include <stdint.h>
-#include "../../../src/cmspack.c"
+#include "../../littlecms/src/cmspack.c"
 
 cmsUInt8Number* ref_UnrollChunkyBytes(_cmsTRANSFORM* info, cmsUInt16Number wIn[],
                                       cmsUInt8Number* accum, cmsUInt32Number Stride)

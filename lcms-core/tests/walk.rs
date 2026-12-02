@@ -6,7 +6,7 @@ use lcms_core::{profile::Profile, Context};
 
 mod common;
 
-const ALLTAGS: &[u8] = include_bytes!("../../../fuzzers/corpus/alltags.icc");
+const ALLTAGS: &[u8] = include_bytes!("../../littlecms/fuzzers/corpus/alltags.icc");
 
 fn all_inputs() -> Vec<(&'static str, &'static [u8])> {
     let mut v: Vec<(&'static str, &'static [u8])> = common::FIXTURES.iter().map(|(n, _)| (*n, common::fixture(n))).collect();

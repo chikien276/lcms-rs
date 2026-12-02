@@ -6,7 +6,7 @@
 #include <string.h>
 #include <setjmp.h>
 #include "lcms2.h"
-#include "../../../utils/common/utils.h"
+#include "../../littlecms/utils/common/utils.h"
 
 extern int ref_printf(const char* fmt, ...);
 extern int ref_fprintf(FILE* f, const char* fmt, ...);
@@ -73,7 +73,7 @@ size_t ref_psicc_stdout(char* dst, size_t cap)
 #define fprintf ps_fprintf
 #define exit ps_exit
 #define main ref_psicc_main
-#include "../../../utils/psicc/psicc.c"
+#include "../../littlecms/utils/psicc/psicc.c"
 #undef main
 #undef exit
 #undef fprintf

@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmscnvrt.c in the build. Exposes the static intent helpers (intents-registry). */
-#include "../../../src/cmscnvrt.c"
+#include "../../littlecms/src/cmscnvrt.c"
 
 /* SearchIntent wrapper. Returns -2 when nothing matches, -1 for a plug-in entry, k >= 0 for DefaultIntents[k].
    The description is copied (NUL-terminated, at most cap bytes) when desc is not NULL. */

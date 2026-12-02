@@ -9,11 +9,11 @@
 #include "lcms2.h"
 
 #define main ref_roundtrip_sample_main
-#include "../../../utils/samples/roundtrip.c"
+#include "../../littlecms/utils/samples/roundtrip.c"
 #undef main
 
 #define main ref_mktiff8_sample_main
-#include "../../../utils/samples/mktiff8.c"
+#include "../../littlecms/utils/samples/mktiff8.c"
 #undef main
 
 double ref_vecdist(const cmsUInt8Number* a, const cmsUInt8Number* b)

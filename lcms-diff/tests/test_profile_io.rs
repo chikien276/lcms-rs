@@ -51,7 +51,7 @@ fn clk() -> FixedClock {
 }
 
 fn testbed() -> Vec<(String, Vec<u8>)> {
-    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testbed");
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../littlecms/testbed");
     let mut v = Vec::new();
     for e in std::fs::read_dir(dir).unwrap() {
         let p = e.unwrap().path();

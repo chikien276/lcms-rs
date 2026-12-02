@@ -16,7 +16,7 @@
 #include <wchar.h>
 #include <unistd.h>
 #include "lcms2.h"
-#include "../../../utils/common/utils.h"
+#include "../../littlecms/utils/common/utils.h"
 
 /* ---- capture buffers ---------------------------------------------------------------------------------------------- */
 
@@ -121,9 +121,9 @@ void ref_exit(int code)
 #define vfprintf ref_vfprintf
 #define exit ref_exit
 #define main ref_transicc_main_unused
-#include "../../../utils/common/vprf.c"
-#include "../../../utils/common/xgetopt.c"
-#include "../../../utils/transicc/transicc.c"
+#include "../../littlecms/utils/common/vprf.c"
+#include "../../littlecms/utils/common/xgetopt.c"
+#include "../../littlecms/utils/transicc/transicc.c"
 #undef main
 #undef exit
 #undef vfprintf

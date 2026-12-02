@@ -27,7 +27,7 @@ use lcms_core::wtpnt::{d50_xyy, white_point_from_temp};
 use lcms_core::xform::Transform;
 
 /// Testbed directory. Both crates that include this file sit two levels below the repository root.
-pub const TESTBED: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../testbed");
+pub const TESTBED: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../littlecms/testbed");
 
 /// `false` until `bp-detect` lands. `cmsDetectBlackPoint` is still `todo!` in `lcms-core`
 /// (`intents/pcs.rs`), and perceptual or saturation intents on v4 profiles force BPC (`cmscnvrt.c:1153`).

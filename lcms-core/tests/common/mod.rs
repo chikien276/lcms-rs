@@ -191,16 +191,16 @@ pub fn check(title: &str, body: impl FnOnce(&mut Harness) -> TestResult) {
 /// Panics on an unknown name (C: `Die`).
 pub fn fixture(name: &str) -> &'static [u8] {
     match name {
-        "test1.icc" => include_bytes!("../../../../testbed/test1.icc"),
-        "test2.icc" => include_bytes!("../../../../testbed/test2.icc"),
-        "test3.icc" => include_bytes!("../../../../testbed/test3.icc"),
-        "test4.icc" => include_bytes!("../../../../testbed/test4.icc"),
-        "test5.icc" => include_bytes!("../../../../testbed/test5.icc"),
-        "bad.icc" => include_bytes!("../../../../testbed/bad.icc"),
-        "bad_mpe.icc" => include_bytes!("../../../../testbed/bad_mpe.icc"),
-        "toosmall.icc" => include_bytes!("../../../../testbed/toosmall.icc"),
-        "crayons.icc" => include_bytes!("../../../../testbed/crayons.icc"),
-        "ibm-t61.icc" => include_bytes!("../../../../testbed/ibm-t61.icc"),
+        "test1.icc" => include_bytes!("../../../littlecms/testbed/test1.icc"),
+        "test2.icc" => include_bytes!("../../../littlecms/testbed/test2.icc"),
+        "test3.icc" => include_bytes!("../../../littlecms/testbed/test3.icc"),
+        "test4.icc" => include_bytes!("../../../littlecms/testbed/test4.icc"),
+        "test5.icc" => include_bytes!("../../../littlecms/testbed/test5.icc"),
+        "bad.icc" => include_bytes!("../../../littlecms/testbed/bad.icc"),
+        "bad_mpe.icc" => include_bytes!("../../../littlecms/testbed/bad_mpe.icc"),
+        "toosmall.icc" => include_bytes!("../../../littlecms/testbed/toosmall.icc"),
+        "crayons.icc" => include_bytes!("../../../littlecms/testbed/crayons.icc"),
+        "ibm-t61.icc" => include_bytes!("../../../littlecms/testbed/ibm-t61.icc"),
         _ => die(&format!("unknown testbed fixture '{name}'")),
     }
 }

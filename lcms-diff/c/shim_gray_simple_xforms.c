@@ -31,7 +31,7 @@
 #define IsOriginalMHC2Matrix lcms_gsx_IsOriginalMHC2Matrix
 #define CheckDictionary16 lcms_gsx_CheckDictionary16
 #define CheckDictionary24 lcms_gsx_CheckDictionary24
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 
 /* ---- the 14 checks of the unit, plus the two static helpers. Each clears the reason buffer first. ---- */

@@ -131,7 +131,7 @@ fn lcms_version_is_the_header_value() {
 
 #[test]
 fn fixtures_on_disk_match_the_embedded_set() {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testbed");
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../littlecms/testbed");
     let mut on_disk: Vec<String> = std::fs::read_dir(&dir)
         .expect("testbed directory")
         .map(|e| e.expect("dir entry").file_name().to_string_lossy().into_owned())

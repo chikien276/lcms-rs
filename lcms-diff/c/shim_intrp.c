@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmsintrp.c. Exposes static interpolators. */
-#include "../../../src/cmsintrp.c"
+#include "../../littlecms/src/cmsintrp.c"
 
 void ref_LinLerp1D(const cmsUInt16Number Value[], cmsUInt16Number Output[], const cmsInterpParams* p)
 {

@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmssm.c in the build. Exposes the static GBD helpers and a sector dump. */
-#include "../../../src/cmssm.c"
+#include "../../littlecms/src/cmssm.c"
 
 double ref_gbd_atan2(double y, double x) { return _cmsAtan2(y, x); }
 

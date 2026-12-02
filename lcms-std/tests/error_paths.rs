@@ -8,7 +8,7 @@ use lcms_std::io::open_profile_from_file;
 use std::path::PathBuf;
 
 fn testbed(name: &str) -> PathBuf {
-    [env!("CARGO_MANIFEST_DIR"), "..", "..", "testbed", name].iter().collect()
+    [env!("CARGO_MANIFEST_DIR"), "..", "littlecms", "testbed", name].iter().collect()
 }
 
 #[test]

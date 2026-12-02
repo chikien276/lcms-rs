@@ -1,6 +1,6 @@
 /* Shim TU: REPLACES src/cmsgamma.c in the build. Exposes static helpers with a ref_ prefix.
    Other gamma units append their exports below. */
-#include "../../../src/cmsgamma.c"
+#include "../../littlecms/src/cmsgamma.c"
 
 /* gamma-parametric */
 double ref_DefaultEvalParametricFn(int Type, const double Params[10], double R)

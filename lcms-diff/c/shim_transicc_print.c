@@ -140,10 +140,10 @@ void tpr_exit(int code)
 #define xoptind tpr_xoptind
 #define xoptarg tpr_xoptarg
 #define xgetopt tpr_xgetopt
-#include "../../../utils/common/utils.h"
-#include "../../../utils/common/vprf.c"
-#include "../../../utils/common/xgetopt.c"
-#include "../../../utils/transicc/transicc.c"
+#include "../../littlecms/utils/common/utils.h"
+#include "../../littlecms/utils/common/vprf.c"
+#include "../../littlecms/utils/common/xgetopt.c"
+#include "../../littlecms/utils/transicc/transicc.c"
 
 /* ---- wrappers ----------------------------------------------------------------------------------------------------- */
 

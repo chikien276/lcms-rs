@@ -2,5 +2,5 @@
  * (to_premul8_float, from_premul16, ...) are linkable. Its main() is renamed so it cannot clash with the
  * test binary's main. Owner: test-alpha-fixed. */
 #define main lcms_alpha_test_main
-#include "../../../testbed/alpha_test.c"
+#include "../../littlecms/testbed/alpha_test.c"
 #undef main

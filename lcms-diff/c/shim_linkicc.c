@@ -6,7 +6,7 @@
 #include <string.h>
 #include <setjmp.h>
 #include "lcms2.h"
-#include "../../../utils/common/utils.h"
+#include "../../littlecms/utils/common/utils.h"
 
 extern int ref_printf(const char* fmt, ...);
 extern int ref_fprintf(FILE* f, const char* fmt, ...);
@@ -31,7 +31,7 @@ static void lk_exit(int code)
 #define fprintf ref_fprintf
 #define exit lk_exit
 #define main ref_linkicc_main
-#include "../../../utils/linkicc/linkicc.c"
+#include "../../littlecms/utils/linkicc/linkicc.c"
 #undef main
 #undef exit
 #undef fprintf

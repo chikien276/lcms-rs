@@ -2,7 +2,7 @@
    and IsPCS. Only one shim may include cmsvirt.c (two would duplicate its symbols), so the other virt units add
    their wrappers to this file. */
 #include <string.h>
-#include "../../../src/cmsvirt.c"
+#include "../../littlecms/src/cmsvirt.c"
 
 /* SetTextTags with an ASCII description (each byte becomes one wchar_t). Returns the C BOOL. */
 int ref_SetTextTags(cmsHPROFILE h, const char* ascii)

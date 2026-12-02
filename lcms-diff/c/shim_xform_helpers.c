@@ -27,7 +27,7 @@
 #define IsOriginalMHC2Matrix lcms_xh_IsOriginalMHC2Matrix
 #define CheckDictionary16 lcms_xh_CheckDictionary16
 #define CheckDictionary24 lcms_xh_CheckDictionary24
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 
 /* Each wrapper clears the C fail buffer first, so a pass leaves an empty reason. */

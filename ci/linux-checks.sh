@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Linux checks for the Rust port, shared by .github/workflows/rust-port.yml and local Docker runs:
 #
-#   docker run --rm --platform linux/amd64 -v "$PWD/..:/src" -w /src/lcms-rs rust:1.91 bash ci/linux-checks.sh
+#   docker run --rm --platform linux/amd64 -v "$PWD:/src" -w /src rust:1.91 bash ci/linux-checks.sh
 #
 # Needs: cargo (rustup), a C compiler and `nm` (the stock C reference build renames symbols with it), node >= 18.
 set -euo pipefail
+
+if [ ! -f littlecms/src/cmsxform.c ]; then
+    echo "littlecms/ submodule is not checked out: run git submodule update --init" >&2
+    exit 1
+fi
 
 WASM_BINDGEN_VERSION=0.2.130   # must match wasm-bindgen in Cargo.lock
 

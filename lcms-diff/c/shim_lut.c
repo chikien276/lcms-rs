@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmslut.c in the build. Exposes static helpers with a ref_ prefix. */
-#include "../../../src/cmslut.c"
+#include "../../littlecms/src/cmslut.c"
 
 void ref_FromFloatTo16(const cmsFloat32Number In[], cmsUInt16Number Out[], cmsUInt32Number n)
 {

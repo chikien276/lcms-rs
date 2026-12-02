@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmsnamed.c in the build. Exposes the static UTF-8/lang helpers. */
-#include "../../../src/cmsnamed.c"
+#include "../../littlecms/src/cmsnamed.c"
 
 cmsUInt16Number ref_strTo16(const char str[3]) { return strTo16(str); }
 void ref_strFrom16(char str[3], cmsUInt16Number n) { strFrom16(str, n); }

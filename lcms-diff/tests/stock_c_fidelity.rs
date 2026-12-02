@@ -74,10 +74,10 @@ struct CViewing {
 }
 
 // Fixtures embedded from the testbed (PLAN decision Q7).
-static TEST4: &[u8] = include_bytes!("../../../testbed/test4.icc"); // v4.2 RGB, LUT based, PCS Lab
-static CRAYONS: &[u8] = include_bytes!("../../../testbed/crayons.icc"); // v4 RGB
-static TEST5: &[u8] = include_bytes!("../../../testbed/test5.icc"); // v2 RGB matrix/curves
-static TEST3: &[u8] = include_bytes!("../../../testbed/test3.icc"); // v2 RGB, Lab PCS LUT
+static TEST4: &[u8] = include_bytes!("../../littlecms/testbed/test4.icc"); // v4.2 RGB, LUT based, PCS Lab
+static CRAYONS: &[u8] = include_bytes!("../../littlecms/testbed/crayons.icc"); // v4 RGB
+static TEST5: &[u8] = include_bytes!("../../littlecms/testbed/test5.icc"); // v2 RGB matrix/curves
+static TEST3: &[u8] = include_bytes!("../../littlecms/testbed/test3.icc"); // v2 RGB, Lab PCS LUT
 
 struct Rng(u64);
 impl Rng {

@@ -1,5 +1,5 @@
 /* Shim TU: REPLACES src/cmscgats.c in the build. Drives ReadReal / ParseFloatNumber / xpow10. */
-#include "../../../src/cmscgats.c"
+#include "../../littlecms/src/cmscgats.c"
 
 cmsFloat64Number ref_xpow10(int n) { return xpow10(n); }
 cmsFloat64Number ref_ParseFloatNumber(const char* b) { return ParseFloatNumber(b); }

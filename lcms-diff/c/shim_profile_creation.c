@@ -12,7 +12,7 @@ static unsigned int shim_pc_saved_len = 0;
 static cmsBool shim_pc_save(cmsHPROFILE h, const char* file);
 #define cmsSaveProfileToFile shim_pc_save
 #define main lcms_testcms2_main
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 #undef cmsSaveProfileToFile
 

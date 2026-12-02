@@ -1,7 +1,7 @@
 /* Shim TU: REPLACES src/cmsalpha.c in the build. Exposes the static FormatterPos and the alpha formatter table
  * (_cmsGetFormatterAlpha) so the Rust converters can be compared bit for bit. Owners: alpha-convert (this part)
  * and alpha-quantize-extra (quantizers and _cmsHandleExtraChannels, to be added here). */
-#include "../../../src/cmsalpha.c"
+#include "../../littlecms/src/cmsalpha.c"
 
 /* FormatterPos: 0..5, or -1 when the format is not recognised. */
 int ref_formatter_pos(cmsUInt32Number frm)

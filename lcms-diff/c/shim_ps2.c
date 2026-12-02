@@ -2,7 +2,7 @@
  * memory/NULL IO handles they write to, for lcms-diff/tests/ps2_writer_static.rs. Later ps2 units add their
  * own ref_* exports here. */
 #include <stdint.h>
-#include "../../../src/cmsps2.c"
+#include "../../littlecms/src/cmsps2.c"
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>

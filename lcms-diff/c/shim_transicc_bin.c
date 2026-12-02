@@ -176,10 +176,10 @@ void tbin_exit(int code)
 #define xoptind tbin_xoptind
 #define xoptarg tbin_xoptarg
 #define xgetopt tbin_xgetopt
-#include "../../../utils/common/utils.h"
-#include "../../../utils/common/vprf.c"
-#include "../../../utils/common/xgetopt.c"
-#include "../../../utils/transicc/transicc.c"
+#include "../../littlecms/utils/common/utils.h"
+#include "../../littlecms/utils/common/vprf.c"
+#include "../../littlecms/utils/common/xgetopt.c"
+#include "../../littlecms/utils/transicc/transicc.c"
 
 /* ---- wrappers ----------------------------------------------------------------------------------------------------- */
 

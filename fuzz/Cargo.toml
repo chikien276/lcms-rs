@@ -18,7 +18,7 @@ debug = true
 overflow-checks = true
 debug-assertions = true
 
-# Targets: bodies call lcms_core::walk. Seed with ../../fuzzers/corpus/alltags.icc.
+# Targets: bodies call lcms_core::walk. Seed with ../littlecms/fuzzers/corpus/alltags.icc.
 
 [[bin]]
 name = "profile_all"

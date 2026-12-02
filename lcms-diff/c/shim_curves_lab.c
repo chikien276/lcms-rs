@@ -25,7 +25,7 @@
 #define IsOriginalMHC2Matrix lcms_cl_IsOriginalMHC2Matrix
 #define CheckDictionary16 lcms_cl_CheckDictionary16
 #define CheckDictionary24 lcms_cl_CheckDictionary24
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 
 int cl_curves_only(void) { ReasonToFailBuffer[0] = 0; return CheckCurvesOnlyTransforms(); }

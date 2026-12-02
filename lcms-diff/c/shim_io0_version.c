@@ -1,6 +1,6 @@
 /* Shim TU: REPLACES src/cmsio0.c in the build. Exposes the static version helpers (io0-version).
    NOTE: any other unit needing static cmsio0.c functions must add its wrappers HERE (one TU only). */
-#include "../../../src/cmsio0.c"
+#include "../../littlecms/src/cmsio0.c"
 
 cmsUInt32Number ref_base_to_base(cmsUInt32Number in, int a, int b) { return BaseToBase(in, a, b); }
 cmsUInt32Number ref_validated_version(cmsUInt32Number w) { return _validatedVersion(w); }

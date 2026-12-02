@@ -1,6 +1,6 @@
 /* Shim TU: REPLACES src/cmstypes.c in the build. Exposes the static helpers of the types-core unit.
  * Other types-* units append their own wrappers below (append only; keep sections separated). */
-#include "../../../src/cmstypes.c"
+#include "../../littlecms/src/cmstypes.c"
 
 /* ---- types-core ---- */
 

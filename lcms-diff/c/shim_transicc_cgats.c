@@ -139,10 +139,10 @@ void tcg_exit(int code)
 #define xoptind tcg_xoptind
 #define xoptarg tcg_xoptarg
 #define xgetopt tcg_xgetopt
-#include "../../../utils/common/utils.h"
-#include "../../../utils/common/vprf.c"
-#include "../../../utils/common/xgetopt.c"
-#include "../../../utils/transicc/transicc.c"
+#include "../../littlecms/utils/common/utils.h"
+#include "../../littlecms/utils/common/vprf.c"
+#include "../../littlecms/utils/common/xgetopt.c"
+#include "../../littlecms/utils/transicc/transicc.c"
 
 /* ---- wrappers ----------------------------------------------------------------------------------------------------- */
 

@@ -1,7 +1,7 @@
 /* Shim TU: REPLACES src/cmsxform.c in the build. Unit xform-runners: builds a _cmsTRANSFORM by hand (no profile
  * linking) from a CLUT pipeline and the stock formatters, selects one of the static kernels, and runs it through
  * the public cmsDoTransform* entry points. */
-#include "../../../src/cmsxform.c"
+#include "../../littlecms/src/cmsxform.c"
 
 /* kind: 0 Float, 1 NullFloat, 2 Null, 3 Precalculated, 4 PrecalculatedGamutCheck, 5 Cached, 6 CachedGamutCheck.
  * api: 0 cmsDoTransformLineStride, 1 cmsDoTransform (ppl = Size), 2 cmsDoTransformStride (bpp_in = Stride).

@@ -31,10 +31,10 @@ fn lock() -> MutexGuard<'static, ()> {
     g
 }
 
-const ALLTAGS: &[u8] = include_bytes!("../../../fuzzers/corpus/alltags.icc");
+const ALLTAGS: &[u8] = include_bytes!("../../littlecms/fuzzers/corpus/alltags.icc");
 macro_rules! tb {
     ($n:expr) => {
-        ($n, &include_bytes!(concat!("../../../testbed/", $n))[..])
+        ($n, &include_bytes!(concat!("../../littlecms/testbed/", $n))[..])
     };
 }
 

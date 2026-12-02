@@ -1,7 +1,7 @@
 /* Shim TU: REPLACES src/cmsio1.c in the build (io1-info-whitepoint). Exposes the static ReadICCMatrixRGB2XYZ, the
    static LUT tag tables and gray constants. Only one shim may include cmsio1.c (two would duplicate its symbols), so
    the other io1 units add their wrappers to this file. */
-#include "../../../src/cmsio1.c"
+#include "../../littlecms/src/cmsio1.c"
 
 /* Returns 1 and writes the 3x3 colorant matrix row-major, or returns 0 (C FALSE). */
 int ref_ReadICCMatrixRGB2XYZ(cmsHPROFILE h, cmsFloat64Number* out9)

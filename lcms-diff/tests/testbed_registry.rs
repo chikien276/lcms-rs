@@ -41,7 +41,7 @@ fn c_supported_intents() -> Vec<(u32, String)> {
 }
 
 fn testbed_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testbed")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../littlecms/testbed")
 }
 
 /// C: `cmsOpenProfileFromMem`. Returns true when the C reference opens the bytes.

@@ -52,7 +52,7 @@ extern "C" {
 static CWD: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn testbed_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../testbed")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../littlecms/testbed")
 }
 
 /// Runs a C check inside `dir` and returns (verdict, reason).

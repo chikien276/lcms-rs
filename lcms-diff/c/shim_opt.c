@@ -1,7 +1,7 @@
 /* Shim TU (unit opt-simple): REPLACES src/cmsopt.c in the build. Exposes the static pre-optimizer helpers
  * (_RemoveElement, _Remove1Op, _Remove2Op, CloseEnoughFloat, isFloatMatrixIdentity, _MultiplyMatrix, PreOptimize)
  * with a ref_ prefix, plus a flattening dump of a pipeline's stage list. Later opt units add their ref_ exports here. */
-#include "../../../src/cmsopt.c"
+#include "../../littlecms/src/cmsopt.c"
 
 cmsBool ref_RemoveElement(cmsPipeline* Lut, cmsUInt32Number idx)
 {

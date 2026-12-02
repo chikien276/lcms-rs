@@ -67,7 +67,7 @@ fn c_sigs(h: H) -> Vec<u32> {
 fn c_drivers_and_cross_read() {
     let dir = std::env::temp_dir().join(format!("lcms_pc_{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/../../testbed/crayons.icc"), dir.join("crayons.icc")).unwrap();
+    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/../littlecms/testbed/crayons.icc"), dir.join("crayons.icc")).unwrap();
     std::env::set_current_dir(&dir).unwrap();
 
     assert_eq!(unsafe { shim_pc_check_profile_creation() }, 1, "C CheckProfileCreation");
@@ -157,7 +157,7 @@ fn set_version_encoding_exhaustive() {
 
 #[test]
 fn crayons_vs_c() {
-    let bytes = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../testbed/crayons.icc")).unwrap();
+    let bytes = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../littlecms/testbed/crayons.icc")).unwrap();
     let ctx = Context::new();
     let rp = Profile::open_mem(&ctx, &bytes).unwrap();
     let v = rp.read_tag(TagSig::PROFILE_DESCRIPTION).unwrap().unwrap();

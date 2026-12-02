@@ -27,7 +27,7 @@
 #define IsOriginalMHC2Matrix lcms_ge_IsOriginalMHC2Matrix
 #define CheckDictionary16 lcms_ge_CheckDictionary16
 #define CheckDictionary24 lcms_ge_CheckDictionary24
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 
 int ge_chdir(const char* dir) { return chdir(dir); }

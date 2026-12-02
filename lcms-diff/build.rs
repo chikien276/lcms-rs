@@ -4,8 +4,15 @@ use std::{collections::HashSet, fs, path::PathBuf};
 
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-    let root = manifest.parent().unwrap().parent().unwrap().to_path_buf();
+    // The C reference is the upstream Little-CMS checkout in the `littlecms` git submodule.
+    let root = manifest.parent().unwrap().join("littlecms");
     let src = root.join("src");
+    if !src.join("cmsxform.c").exists() {
+        panic!(
+            "C reference sources not found in {}; run `git submodule update --init` (or clone with --recurse-submodules)",
+            root.display()
+        );
+    }
     let cdir = manifest.join("c");
 
     // shims: collect replaced sources
@@ -17,8 +24,8 @@ fn main() {
         if n.starts_with("shim_") && n.ends_with(".c") {
             let text = fs::read_to_string(&p).unwrap();
             for l in text.lines() {
-                if let Some(i) = l.find("#include \"../../../src/") {
-                    let rest = &l[i + "#include \"../../../src/".len()..];
+                if let Some(i) = l.find("#include \"../../littlecms/src/") {
+                    let rest = &l[i + "#include \"../../littlecms/src/".len()..];
                     if let Some(j) = rest.find('"') {
                         replaced.insert(rest[..j].to_string());
                     }

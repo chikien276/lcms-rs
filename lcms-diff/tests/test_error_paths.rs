@@ -30,7 +30,7 @@ extern "C" {
 }
 
 fn testbed(name: &str) -> Vec<u8> {
-    let p: PathBuf = [env!("CARGO_MANIFEST_DIR"), "..", "..", "testbed", name].iter().collect();
+    let p: PathBuf = [env!("CARGO_MANIFEST_DIR"), "..", "littlecms", "testbed", name].iter().collect();
     std::fs::read(&p).unwrap_or_else(|e| panic!("cannot read {}: {e}", p.display()))
 }
 

@@ -25,7 +25,7 @@
 #define IsOriginalMHC2Matrix lcms_ms_IsOriginalMHC2Matrix
 #define CheckDictionary16 lcms_ms_CheckDictionary16
 #define CheckDictionary24 lcms_ms_CheckDictionary24
-#include "../../../testbed/testcms2.c"
+#include "../../littlecms/testbed/testcms2.c"
 #undef main
 
 #define MS_WRAP(name, call) int name(void) { ReasonToFailBuffer[0] = 0; MaxErr = 0.0; return call; }

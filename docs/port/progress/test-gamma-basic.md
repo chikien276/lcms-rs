@@ -1,6 +1,6 @@
 # test-gamma-basic report
 
-Files: lcms-rs/lcms-core/tests/gamma_basic.rs, lcms-rs/lcms-diff/tests/testbed_gamma_basic.rs.
+Files: lcms-core/tests/gamma_basic.rs, lcms-diff/tests/testbed_gamma_basic.rs.
 
 Ported (testcms2.c 2428-2635): CheckGammaEstimation, CheckGammaCreation16, CheckGammaCreationFlt, CheckGammaFloat (+18/22/30), CheckGammaFloatTable (+18/22/30Table), CheckGammaWordTable (+18/22/30TableWord). Loop bounds (i < 0xffff vs <= 0xffff) kept as in C. MaxErr goes to Harness::max_err (C only prints it).
 

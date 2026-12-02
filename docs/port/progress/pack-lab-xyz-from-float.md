@@ -1,6 +1,6 @@
 # pack-lab-xyz-from-float report
 
-Files: lcms-rs/lcms-core/src/pack/from_float_pcs.rs (replaced STUB), lcms-rs/lcms-diff/c/shim_pack.c (appended REF_PACK_FF rows), lcms-rs/lcms-diff/tests/pack_lab_xyz_from_float.rs (new).
+Files: lcms-core/src/pack/from_float_pcs.rs (replaced STUB), lcms-diff/c/shim_pack.c (appended REF_PACK_FF rows), lcms-diff/tests/pack_lab_xyz_from_float.rs (new).
 
 Ported (cmspack.c): PackLabFloatFromFloat, PackLabDoubleFromFloat, PackEncodedBytesLabV2FromFloat, PackEncodedWordsLabV2FromFloat, PackXYZFloatFromFloat, PackXYZDoubleFromFloat (pack_*_from_float names).
 

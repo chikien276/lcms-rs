@@ -27,7 +27,7 @@
 - wasm32 no_std build of lcms-core: OK.
 - cargo test --workspace --release: 1147 passed, 0 failed, 15 ignored.
 - STUB( markers: ~75 lines; none owned by a unit in wave <= 6. Fixed the stale `STUB(pack-*)` header in pack/mod.rs (pack units all done).
-- DIVERGENCE( markers for wave-6 units all have headings in port/DIVERGENCES.md (types-mpe-curves has none in code).
+- DIVERGENCE( markers for wave-6 units all have headings in docs/port/DIVERGENCES.md (types-mpe-curves has none in code).
 
 ## Fixes at gate
 - pack/mod.rs stale STUB header replaced with a doc comment.

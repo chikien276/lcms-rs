@@ -1,6 +1,6 @@
 # types-type-registry
 
-Files: lcms-rs/lcms-core/src/tagtypes/registry.rs, lcms-rs/lcms-diff/c/shim_types_registry.c, lcms-rs/lcms-diff/tests/types_registry.rs.
+Files: lcms-core/src/tagtypes/registry.rs, lcms-diff/c/shim_types_registry.c, lcms-diff/tests/types_registry.rs.
 Ported: GetHandler (find_handler), _cmsGetTagTypeHandler, _cmsRegisterTagTypePlugin (non-NULL), SupportedTagTypes (signature table + AliasHandler; rows empty until handler units fill them), DupTagTypeList/_cmsAllocTagTypePluginChunk folded into Context.
 Open: built-in rows empty until handler units append; NULL-form plugin clear has no equivalent; diff tests need `use lcms_diff as _;`.
 

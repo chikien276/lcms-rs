@@ -1,11 +1,11 @@
 # pack16-3ch-1ch report
 
 Files:
-- lcms-rs/lcms-core/src/pack/pack16_3ch_1ch.rs (new)
-- lcms-rs/lcms-core/src/pack/mod.rs (added `pub mod pack16_3ch_1ch;`)
-- lcms-rs/lcms-diff/c/shim_pack.c (appended 16 `REF_PACK` wrappers, marked pack16-3ch-1ch)
-- lcms-rs/lcms-diff/tests/pack16_3ch_1ch.rs (new)
-- port/DIVERGENCES.md (appended section pack16-3ch-1ch)
+- lcms-core/src/pack/pack16_3ch_1ch.rs (new)
+- lcms-core/src/pack/mod.rs (added `pub mod pack16_3ch_1ch;`)
+- lcms-diff/c/shim_pack.c (appended 16 `REF_PACK` wrappers, marked pack16-3ch-1ch)
+- lcms-diff/tests/pack16_3ch_1ch.rs (new)
+- docs/port/DIVERGENCES.md (appended section pack16-3ch-1ch)
 
 Placement: units.json gives module `lcms_core::pack::pack16_fixed`, but `pack16-4ch-6ch-lab` and `pack16-3ch-skip1` also claim that file. To avoid three concurrent writers, the functions live in their own file `pack/pack16_3ch_1ch.rs`. The orchestrator should reconcile units.json.
 

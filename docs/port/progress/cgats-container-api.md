@@ -1,11 +1,11 @@
 # cgats-container-api
 
 ## Files
-- `lcms-rs/lcms-core/src/cgats/api.rs` (was STUB): `impl It8` with the container and property API, plus unit tests.
-- `lcms-rs/lcms-core/src/cgats/mod.rs`: header comment only, the STUB marker is removed. Module declarations unchanged.
-- `lcms-rs/lcms-diff/tests/cgats_api.rs` (new): differential tests.
-- `lcms-rs/lcms-diff/c/shim_cgats.c`: appended `ref_api_*` exports (log capture, `AllocateDataFormat`, `GetDataFormat` in range, state readers).
-- `port/DIVERGENCES.md`: appended section `cgats-container-api`.
+- `lcms-core/src/cgats/api.rs` (was STUB): `impl It8` with the container and property API, plus unit tests.
+- `lcms-core/src/cgats/mod.rs`: header comment only, the STUB marker is removed. Module declarations unchanged.
+- `lcms-diff/tests/cgats_api.rs` (new): differential tests.
+- `lcms-diff/c/shim_cgats.c`: appended `ref_api_*` exports (log capture, `AllocateDataFormat`, `GetDataFormat` in range, state readers).
+- `docs/port/DIVERGENCES.md`: appended section `cgats-container-api`.
 
 ## Functions ported (C names -> Rust)
 - `cmsIT8Alloc` -> `It8::new(&Context)`. The predefined properties and sample IDs are added. Sheet type `CGATS.17`.

@@ -1,6 +1,6 @@
 # virt-sampled-clut report
 
-Files: lcms-rs/lcms-core/src/virt/sampled.rs (STUB replaced), lcms-rs/lcms-diff/c/shim_virt.c (added ref_InkLimitingSampler, ref_bchswSampler), lcms-rs/lcms-diff/tests/virt_sampled_clut.rs (new).
+Files: lcms-core/src/virt/sampled.rs (STUB replaced), lcms-diff/c/shim_virt.c (added ref_InkLimitingSampler, ref_bchswSampler), lcms-diff/tests/virt_sampled_clut.rs (new).
 
 Ported: InkLimitingSampler -> ink_limiting_sampler; cmsCreateInkLimitingDeviceLink(THR) -> create_ink_limiting_device_link(_with_clock); bchswSampler -> bchsw_sampler; BCHSWADJUSTS -> BchswAdjusts; cmsCreateBCHSWabstractProfile(THR) -> create_bchsw_abstract_profile(_with_clock).
 

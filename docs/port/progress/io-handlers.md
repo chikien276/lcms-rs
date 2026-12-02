@@ -1,9 +1,9 @@
 # io-handlers report
 
 ## Files touched
-- `lcms-rs/lcms-core/src/io/mod.rs`: replaced the `todo!("STUB(io-handlers)")` bodies of `MemIo` and `NullIo`, added the constructors and helpers listed below, and added unit tests. The `IoHandler` trait gained one provided method (`read_items`). `Clock`, `FixedClock` and `pub mod codec;` are unchanged.
-- `lcms-rs/lcms-diff/tests/io_handlers.rs` (new): differential tests against the C handlers.
-- `port/progress/io-handlers.md` (this file).
+- `lcms-core/src/io/mod.rs`: replaced the `todo!("STUB(io-handlers)")` bodies of `MemIo` and `NullIo`, added the constructors and helpers listed below, and added unit tests. The `IoHandler` trait gained one provided method (`read_items`). `Clock`, `FixedClock` and `pub mod codec;` are unchanged.
+- `lcms-diff/tests/io_handlers.rs` (new): differential tests against the C handlers.
+- `docs/port/progress/io-handlers.md` (this file).
 - Not touched: the C sources, `io/codec.rs`, other units' files. No `DIVERGENCES.md` entry was needed (see notes).
 
 ## C functions ported

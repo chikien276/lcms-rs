@@ -1,14 +1,14 @@
 # io0-tag-dir report
 
 ## Files touched
-- `lcms-rs/lcms-core/src/profile/tagdir.rs`: replaces the placeholder. Tag directory lookup, slot creation and
+- `lcms-core/src/profile/tagdir.rs`: replaces the placeholder. Tag directory lookup, slot creation and
   deletion, link queries, and the bodies of `cmsWriteRawTag` and `cmsLinkTag`. Unit tests (21).
-- `lcms-rs/lcms-diff/c/shim_io0_version.c`: appended the `io0-tag-dir` wrappers (`ref_search_one_tag`,
+- `lcms-diff/c/shim_io0_version.c`: appended the `io0-tag-dir` wrappers (`ref_search_one_tag`,
   `ref_new_tag`, `ref_delete_tag_by_pos`, `ref_free_one_tag`, `ref_is_type_supported`, `ref_dir_entry`). The file
   header says other io0 units add their static-helper wrappers here. Nothing else in it changed.
-- `lcms-rs/lcms-diff/tests/io0_tag_dir.rs` (new): differential tests against the C reference (6 tests).
-- `port/DIVERGENCES.md`: appended section `## io0-tag-dir` (3 items).
-- `port/progress/io0-tag-dir.md` (this file).
+- `lcms-diff/tests/io0_tag_dir.rs` (new): differential tests against the C reference (6 tests).
+- `docs/port/DIVERGENCES.md`: appended section `## io0-tag-dir` (3 items).
+- `docs/port/progress/io0-tag-dir.md` (this file).
 - Not touched: the C sources, `profile/tagrw.rs` (io0-tag-rw), `profile/mod.rs`, other units' files.
 
 ## C functions ported
@@ -48,7 +48,7 @@ Test hooks (`#[doc(hidden)]`): `DirEntry` and `Profile::tag_dir_entries()`, a sn
 - `rustfmt --check` on both new files: clean.
 
 ## FIDELITY / DIVERGENCE
-- DIVERGENCE(io0-tag-dir) 1: a cyclic link chain makes `search_tag` (and `tag_true_type`) return `None` after 100 links. C does not terminate. Listed in `port/DIVERGENCES.md`.
+- DIVERGENCE(io0-tag-dir) 1: a cyclic link chain makes `search_tag` (and `tag_true_type`) return `None` after 100 links. C does not terminate. Listed in `docs/port/DIVERGENCES.md`.
 - DIVERGENCE(io0-tag-dir) 2: `delete_tag_by_pos` also frees a decoded payload on a slot with no handler. C leaks it there. Listed.
 - DIVERGENCE(io0-tag-dir) 3: `delete_tag_by_pos` and `free_one_tag` ignore out-of-range indices. C reads out of bounds. Listed.
 - No float arithmetic here. No FIDELITY notes.

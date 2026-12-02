@@ -1,9 +1,9 @@
 # cgats-writer
 
 ## Files
-- `lcms-rs/lcms-core/src/cgats/write.rs`: the STUB module, replaced with the serializer. Unit tests (16).
-- `lcms-rs/lcms-diff/tests/cgats_writer.rs` (new): differential tests against the public `cmsIT8SaveToMem` and `cmsIT8SaveToFile`. No C shim was needed, since both are exported from `src/cmscgats.c`.
-- `port/DIVERGENCES.md`: appended section `cgats-writer`.
+- `lcms-core/src/cgats/write.rs`: the STUB module, replaced with the serializer. Unit tests (16).
+- `lcms-diff/tests/cgats_writer.rs` (new): differential tests against the public `cmsIT8SaveToMem` and `cmsIT8SaveToFile`. No C shim was needed, since both are exported from `src/cmscgats.c`.
+- `docs/port/DIVERGENCES.md`: appended section `cgats-writer`.
 - This report.
 
 ## Functions ported (C names -> Rust)
@@ -37,7 +37,7 @@
 
 ## Open issues
 - For cgats-std-file-io: `cmsIT8SaveToFile` should call `save_to_vec_partial()`, write the bytes to the file (including the partial bytes when the result is `false`), and return the flag. That reproduces C's partial file.
-- For cgats-container-api and cgats-lexer (not changed here): `It8::format_double` and `get_val` fall back to `%.10g` for a formatter with no conversion, where C prints the literal text. `cgats-dataset`'s `format_with_formatter` does the C thing. The writer test leaves out the formatter `abc` for this reason. The same gap is in `port/progress/cgats-dataset.md`.
+- For cgats-container-api and cgats-lexer (not changed here): `It8::format_double` and `get_val` fall back to `%.10g` for a formatter with no conversion, where C prints the literal text. `cgats-dataset`'s `format_with_formatter` does the C thing. The writer test leaves out the formatter `abc` for this reason. The same gap is in `docs/port/progress/cgats-dataset.md`.
 - WRITE_BINARY is reachable only through the parser (the public API never sets it). The writer unit test covers it through `add_to_list`. The cgats-parser round-trip test should cover it through a real file.
 
 ## Review

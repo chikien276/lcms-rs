@@ -5,13 +5,13 @@ and `mkgrayer.c` are out of scope (PLAN 6.3, 6.6). Logic lives in `lcms_std::sam
 `lcms-std/examples/` are thin mains over it, so lcms-diff tests can drive the same code.
 
 ## Files touched
-- `lcms-rs/lcms-std/src/samples.rs` (new): all sample logic, with unit tests.
-- `lcms-rs/lcms-std/src/lib.rs`: `pub mod samples;` line.
-- `lcms-rs/lcms-std/examples/{roundtrip,vericc,wtpt,mktiff8}.rs` (new).
-- `lcms-rs/lcms-diff/c/shim_samples.c` (new): includes `roundtrip.c` and `mktiff8.c` unmodified (main renamed) and
+- `lcms-std/src/samples.rs` (new): all sample logic, with unit tests.
+- `lcms-std/src/lib.rs`: `pub mod samples;` line.
+- `lcms-std/examples/{roundtrip,vericc,wtpt,mktiff8}.rs` (new).
+- `lcms-diff/c/shim_samples.c` (new): includes `roundtrip.c` and `mktiff8.c` unmodified (main renamed) and
   exports wrappers that run the same bodies on memory profiles.
-- `lcms-rs/lcms-diff/tests/samples_tools.rs` (new).
-- `port/DIVERGENCES.md`: section `samples-tools` appended.
+- `lcms-diff/tests/samples_tools.rs` (new).
+- `docs/port/DIVERGENCES.md`: section `samples-tools` appended.
 
 ## Functions ported (C names)
 VecDist; roundtrip main (sweep, statistics, `%g` report); vericc PrintUsage and main (argument parsing, version set,

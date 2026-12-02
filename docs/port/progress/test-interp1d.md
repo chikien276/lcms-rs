@@ -1,6 +1,6 @@
 # test-interp1d report
 
-Files: lcms-rs/lcms-core/tests/interp1d.rs, lcms-rs/lcms-diff/tests/testbed_interp1d.rs.
+Files: lcms-core/tests/interp1d.rs, lcms-diff/tests/testbed_interp1d.rs.
 
 Ported (C testcms2.c): BuildTable, Check1D, Check1DLERP{2,3,4,6,18}, Check1DLERP{2,3,6,18}Down, ExhaustiveCheck1DLERP, ExhaustiveCheck1DLERPDown (the last two `#[ignore]`, pass with --include-ignored in a few seconds).
 

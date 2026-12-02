@@ -1,5 +1,5 @@
 # test-reverse-interp
-Files: lcms-rs/lcms-core/tests/reverse_interp.rs, lcms-rs/lcms-diff/tests/test_reverse_interp.rs
+Files: lcms-core/tests/reverse_interp.rs, lcms-diff/tests/test_reverse_interp.rs
 Ported: CheckReverseInterpolation3x3, CheckReverseInterpolation4x3 (using Pipeline::eval_reverse_f32).
 Tests: 2 unit + 2 diff (bit-exact replay incl. forward feasibility), all pass in release.
 DIVERGENCE: none. STUBs: none created/resolved.

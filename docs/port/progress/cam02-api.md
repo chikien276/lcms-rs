@@ -1,8 +1,8 @@
 # cam02-api report
 
 ## Files touched
-- `lcms-rs/lcms-core/src/cam02.rs`: added `D_CALCULATE`, `Surround` (+ `from_u32`, private `parameters`), `ViewingConditions`, `impl Cam02 { new, forward, reverse }`, module doc line updated. The kernel helpers and the existing `tests` module are unchanged. Two unit tests were added in `api_tests`.
-- `lcms-rs/lcms-diff/tests/cam02_api.rs` (new): differential tests. Declares its own repr(C) mirrors of `cmsCIEXYZ`, `cmsJCh` and `cmsViewingConditions`, and calls the exported C `cmsCIECAM02Init/Done/Forward/Reverse` from `src/cmscam02.c`.
+- `lcms-core/src/cam02.rs`: added `D_CALCULATE`, `Surround` (+ `from_u32`, private `parameters`), `ViewingConditions`, `impl Cam02 { new, forward, reverse }`, module doc line updated. The kernel helpers and the existing `tests` module are unchanged. Two unit tests were added in `api_tests`.
+- `lcms-diff/tests/cam02_api.rs` (new): differential tests. Declares its own repr(C) mirrors of `cmsCIEXYZ`, `cmsJCh` and `cmsViewingConditions`, and calls the exported C `cmsCIECAM02Init/Done/Forward/Reverse` from `src/cmscam02.c`.
 - No C files, registry tables or STUB markers were touched. No `STUB(cam02-api)` marker existed in the tree and no test was `#[ignore]`d for this unit.
 
 ## C functions ported
@@ -24,7 +24,7 @@
 - `cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features`: finished.
 
 ## FIDELITY / DIVERGENCE notes
-- No DIVERGENCE was introduced and `port/DIVERGENCES.md` was not edited.
+- No DIVERGENCE was introduced and `docs/port/DIVERGENCES.md` was not edited.
 - The C `cmsViewingConditions.surround` is a raw `u32`. Rust takes a `Surround` enum, and C's `default:` (any value other than 2, 3, 4, including 0 and 99) maps to `Average`. `Cam02.surround` stores the enum's discriminant (1 to 4), not the raw C value. The field is not read by any computation and is not exposed through the C API, so output is identical. The differential test passes raw values through `Surround::from_u32` on the Rust side.
 - `D_CALCULATE` keeps the exact `== -1.0` comparison, as the spec requires.
 - The white chroma from `Forward` is about 1.2 for D65 at La = 63.66 (D < 1, so the adaptation is partial). This is what C produces and is checked bit-exact. It is not zero.

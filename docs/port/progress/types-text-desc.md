@@ -1,5 +1,5 @@
 # types-text-desc
-Files: lcms-rs/lcms-core/src/tagtypes/text.rs (rewritten from stub), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section), lcms-rs/lcms-diff/tests/types_text_desc.rs (new), port/DIVERGENCES.md (appended).
+Files: lcms-core/src/tagtypes/text.rs (rewritten from stub), lcms-diff/c/shim_cmstypes.c (appended section), lcms-diff/tests/types_text_desc.rs (new), docs/port/DIVERGENCES.md (appended).
 Ported: Type_Text_Read/Write/Dup/Free, DecideTextType, Type_Text_Description_Read/Write/Dup/Free, DecideTextDescType (Free = Drop; Dup = Mlu::dup). Handlers `TextHandler`, `TextDescriptionHandler` implement TagTypeHandler; free fns `type_text_*`, `type_text_description_*`, `decide_text_type`, `decide_text_desc_type`.
 Tests: 4 unit tests in text.rs, 9 diff tests (4 proptests x 20000 cases, exhaustive truncation/edge cases, decide). All pass in release; stream position after read, MLU contents and re-serialized bytes compared with C.
 Divergence: size pre-check in text read (see DIVERGENCES.md).

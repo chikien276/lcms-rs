@@ -1,11 +1,11 @@
 # intrp-params-factory
 
 Files:
-- lcms-rs/lcms-core/src/intrp/mod.rs (owned; STUB body replaced)
-- lcms-rs/lcms-diff/tests/intrp_params.rs (new differential tests)
-- lcms-rs/lcms-diff/c/shim_intrp.c (appended shim exports only: ref_params_info, ref_eval16, ref_eval16_retrilinear)
-- port/DIVERGENCES.md (appended section `## intrp-params-factory`)
-- port/progress/intrp-params-factory.md (this file)
+- lcms-core/src/intrp/mod.rs (owned; STUB body replaced)
+- lcms-diff/tests/intrp_params.rs (new differential tests)
+- lcms-diff/c/shim_intrp.c (appended shim exports only: ref_params_info, ref_eval16, ref_eval16_retrilinear)
+- docs/port/DIVERGENCES.md (appended section `## intrp-params-factory`)
+- docs/port/progress/intrp-params-factory.md (this file)
 
 Ported (C names):
 - `_cmsComputeInterpParamsEx` -> `InterpParams::new(ctx, n_samples, n_in, n_out, flags)`

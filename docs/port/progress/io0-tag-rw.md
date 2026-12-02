@@ -1,5 +1,5 @@
 # io0-tag-rw report
-Files: lcms-rs/lcms-core/src/profile/tagrw.rs (impl), profile/mod.rs (io RefCell, TagSlot.read_handler), header.rs/accessors.rs/tagdir.rs (small adaptations), lcms-diff/tests/io0_tag_rw.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/profile/tagrw.rs (impl), profile/mod.rs (io RefCell, TagSlot.read_handler), header.rs/accessors.rs/tagdir.rs (small adaptations), lcms-diff/tests/io0_tag_rw.rs, docs/port/DIVERGENCES.md.
 Ported: cmsReadTag, cmsWriteTag, cmsReadRawTag (cmsWriteRawTag/cmsLinkTag wired to dir_*).
 Tests: 2 unit tests, 5 diff tests (incl. 5000-case proptest of random tag blobs: raw/cooked/serialized-raw parity with C). All pass in release; wasm32 build ok.
 Divergences: see DIVERGENCES.md (io RefCell, failed read keeps payload, read_handler cell).

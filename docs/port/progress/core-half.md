@@ -1,7 +1,7 @@
 # core-half report
 
 ## Files
-- `lcms-rs/lcms-core/src/half.rs` (replaces the `STUB(core-half)` module file). Tables are generated, the rest is hand-written.
+- `lcms-core/src/half.rs` (replaces the `STUB(core-half)` module file). Tables are generated, the rest is hand-written.
 - Generator and C reference (kept outside the repo, in a scratch directory):
   - `half/gen.py` (copies the five arrays verbatim from `src/cmshalf.c`)
   - `half/ref.c` (C reference, built against the unmodified `src/cmshalf.c`)
@@ -52,4 +52,4 @@
 - wasm32 target not installed; not verified. No changes needed to the code.
 
 ## Differential follow-up
-lcms-diff/tests added (see port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.
+lcms-diff/tests added (see docs/port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.

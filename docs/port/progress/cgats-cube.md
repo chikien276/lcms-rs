@@ -1,12 +1,12 @@
 # cgats-cube
 
-Files: lcms-rs/lcms-core/src/cgats/cube.rs (replaces the STUB header), lcms-rs/lcms-diff/tests/cgats_cube.rs, port/DIVERGENCES.md (appended).
+Files: lcms-core/src/cgats/cube.rs (replaces the STUB header), lcms-diff/tests/cgats_cube.rs, docs/port/DIVERGENCES.md (appended).
 
 Ported: ReadNumbers (`It8::read_numbers`), ParseCube (`It8::parse_cube` -> `CubeParts`), cmsCreateDeviceLinkFromCubeFileTHR bytes form (`create_device_link_from_cube`, `create_device_link_from_cube_with_clock`).
 
 Tests: 3 unit tests in cube.rs; 7 differential tests in lcms-diff/tests/cgats_cube.rs (sizes 2..65, 1D+3D, domains incl. max==min, titles, CRLF, range/video-range/size errors, truncated/extra data, lexer errors, 300-case proptest). Accept/reject, description, stage count and float pipeline output (bit-exact on a 343-point grid) are compared to `cmsCreateDeviceLinkFromCubeFile`. All pass (release).
 
-DIVERGENCE: see port/DIVERGENCES.md "cgats-cube". FIDELITY: f64 normalisation narrowed to f32, BGR-reversed CLUT, domain index follows nums index, ParseCube TRUE on lexer SynError.
+DIVERGENCE: see docs/port/DIVERGENCES.md "cgats-cube". FIDELITY: f64 normalisation narrowed to f32, BGR-reversed CLUT, domain index follows nums index, ParseCube TRUE on lexer SynError.
 
 STUBs created: none. Resolved: STUB(cgats-cube) in cube.rs.
 

@@ -1,10 +1,10 @@
 # types-cicp-mhc2
 
 ## Files
-- `lcms-rs/lcms-core/src/tagtypes/video.rs`: STUB replaced. Handlers, free functions, and unit tests (7).
-- `lcms-rs/lcms-diff/c/shim_cmstypes.c`: appended section `types-cicp-mhc2` (8 `ref_cm_*` wrappers). Shim TU is unchanged otherwise.
-- `lcms-rs/lcms-diff/tests/types_cicp_mhc2.rs`: new, 12 differential tests.
-- `port/DIVERGENCES.md`: appended section `types-cicp-mhc2`.
+- `lcms-core/src/tagtypes/video.rs`: STUB replaced. Handlers, free functions, and unit tests (7).
+- `lcms-diff/c/shim_cmstypes.c`: appended section `types-cicp-mhc2` (8 `ref_cm_*` wrappers). Shim TU is unchanged otherwise.
+- `lcms-diff/tests/types_cicp_mhc2.rs`: new, 12 differential tests.
+- `docs/port/DIVERGENCES.md`: appended section `types-cicp-mhc2`.
 - This report.
 
 No changes to `types.rs` or `tagtypes/mod.rs`. The existing `Mhc2` and `VideoSignalType` structs are used as they are, including the `curve_entries` field.
@@ -45,7 +45,7 @@ Handler structs for the registry units: `VideoSignalHandler` (signature `TagType
 - FIDELITY: the final stream position after `Type_MHC2_Write` is `tables_pos + 16`, as in C. The position is not restored to the end of the data. The diff test compares the position, and the byte buffers, with C.
 - FIDELITY: the io position on a failed MHC2 read is not compared. Only success is compared.
 - FIDELITY: the test feeds the handlers after an 8-byte seek (Rust) or `Seek(8)` (C), which is how the tag reader calls them.
-- DIVERGENCE(types-cicp-mhc2): `type_mhc2_write` returns `Err(Range)` when any curve is shorter than `curve_entries`. C reads past the end of the array (UB). Recorded in `port/DIVERGENCES.md`.
+- DIVERGENCE(types-cicp-mhc2): `type_mhc2_write` returns `Err(Range)` when any curve is shorter than `curve_entries`. C reads past the end of the array (UB). Recorded in `docs/port/DIVERGENCES.md`.
 - `Type_VideoSignal_Read` with `SizeOfTag != 4` fails before reading in both C and Rust. The position is compared.
 
 ## STUBs
@@ -63,7 +63,7 @@ Handler structs for the registry units: `VideoSignalHandler` (signature `TagType
 ## Open issues
 - The registry units must register `VideoSignalHandler` and `Mhc2Handler` (`tagtypes::video`).
 - The tag writer (cmsio0 owner) must account for MHC2 leaving the stream at `tables_pos + 16`, as C does. The diff test checks this only inside the type handler, not in a full tag save.
-- `AGENTS.md` does not exist in this repository. The user's global instruction asks for it to be read first. `port/PLAN.md` records the same finding.
+- `AGENTS.md` does not exist in this repository. The user's global instruction asks for it to be read first. `docs/port/PLAN.md` records the same finding.
 
 ## Review
 - Reviewed video.rs line by line against src/cmstypes.c (cicp read/write/dup, SetIdentity, CloseEnough, IsIdentity, MHC2 dup/read/write, WriteDoubles, ReadDoublesAt). All branches, offsets (base = tell-8, +8 skip), non-restored position after write, and the 4096 limit match. No STUBs left. no_std clean (alloc only), no unsafe.

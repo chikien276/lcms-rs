@@ -1,6 +1,6 @@
 # types-dictionary
 
-Files: lcms-rs/lcms-core/src/tagtypes/dict.rs (STUB replaced), tagtypes/registry.rs (row [29] DictionaryHandler registered), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section), lcms-rs/lcms-diff/tests/types_dictionary.rs.
+Files: lcms-core/src/tagtypes/dict.rs (STUB replaced), tagtypes/registry.rs (row [29] DictionaryHandler registered), lcms-diff/c/shim_cmstypes.c (appended section), lcms-diff/tests/types_dictionary.rs.
 
 Ported: Type_Dictionary_Read (`type_dictionary_read`), Type_Dictionary_Write (`type_dictionary_write`), Type_Dictionary_Dup (`type_dictionary_dup` = `Dict::dup`), Type_Dictionary_Free (Drop); `DictionaryHandler` implements `TagTypeHandler` (sig `dict`, 1 item).
 

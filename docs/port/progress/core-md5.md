@@ -1,8 +1,8 @@
 # Unit report: core-md5 (src/cmsmd5.c -> lcms_core::md5)
 
 ## Files touched
-- `lcms-rs/lcms-core/src/md5.rs` (replaced the `//! STUB(core-md5)` file; no other files edited)
-- `port/progress/core-md5.md` (this report)
+- `lcms-core/src/md5.rs` (replaced the `//! STUB(core-md5)` file; no other files edited)
+- `docs/port/progress/core-md5.md` (this report)
 - Nothing under `src/`, `include/`, or `plugins/` was read or modified. `plugins/` was not touched.
 
 ## Functions ported (C names, all with `/// C:` doc lines)
@@ -61,4 +61,4 @@ None. The `STUB(core-md5)` marker in md5.rs is removed.
 - Minor: byteReverse intentionally not ported (LE-independent via from_le_bytes). Differential tests still pending diff-harness.
 
 ## Differential follow-up
-lcms-diff/tests added (see port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.
+lcms-diff/tests added (see docs/port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.

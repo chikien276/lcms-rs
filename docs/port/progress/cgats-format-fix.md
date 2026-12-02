@@ -1,6 +1,6 @@
 # cgats-format-fix
 
-Files touched: lcms-rs/lcms-core/src/cgats/api.rs (`format_double`), lcms-rs/lcms-core/src/cgats/lexer.rs (`get_val`), lcms-rs/lcms-diff/tests/cgats_format.rs (new), port/DIVERGENCES.md (appended).
+Files touched: lcms-core/src/cgats/api.rs (`format_double`), lcms-core/src/cgats/lexer.rs (`get_val`), lcms-diff/tests/cgats_format.rs (new), docs/port/DIVERGENCES.md (appended).
 
 Problem: lexer `get_val` and api `format_double` used `DblFormat::parse(..).unwrap_or(%.10g)`, so a no-conversion formatter printed a number instead of the literal text. `data.rs` (`set_data*_dbl`) already handled this via `format_with_formatter`. Both now use that function.
 

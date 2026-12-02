@@ -170,7 +170,7 @@ cell = (int) floor(val2);           // floor of f32 promoted to double
 ## 5. wasm32 / no_std concerns
 
 - `lcms-core` is `no_std + alloc`. Tests that use `std` (threads, files) belong in `lcms-std` or `std`-enabled integration tests. The core's own tests can use `#[cfg(test)] extern crate std`.
-- File I/O: `cmsOpenProfileFromFileTHR(ctx, "test2.icc", "r")` appears in `CheckMethodPackDoublesFromFloat`. Use `include_bytes!("../../testbed/test2.icc")` plus `open_from_mem` in core-level tests, and the file route only in `lcms-std`.
+- File I/O: `cmsOpenProfileFromFileTHR(ctx, "test2.icc", "r")` appears in `CheckMethodPackDoublesFromFloat`. Use `include_bytes!("../../../littlecms/testbed/test2.icc")` plus `open_from_mem` in core-level tests, and the file route only in `lcms-std`.
 - Threads/mutex: `CheckMutexPlugin` is dropped. Contexts and plugin registries are `Arc`-based, so `Send + Sync` bounds on every plugin trait object are required (the rayon path in `lcms-std`). For wasm32 without threads, `Arc` is still fine (atomics emulated or single-threaded). Avoid `std::sync::Mutex` in core. Use `spin`/`core::cell::RefCell` per cfg if interior mutability is needed. Global default context: a `static` needs `once_cell::race`/`spin::Once` in no_std.
 - libm: `floor`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `pow` are not in `core`. Use the `libm` crate under no_std (`#[cfg(not(feature="std"))]`). Numeric differences from the C libm are possible in the last ulp (see section 4).
 - Unaligned reads: `*(cmsUInt16Number*) accum` in `my_Unroll565` assumes alignment and native endianness. Use `u16::from_ne_bytes([accum[0], accum[1]])` (wasm32 is little-endian, like x86 and arm64).

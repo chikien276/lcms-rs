@@ -1,6 +1,6 @@
 # test-gamma-join report
 
-Files: lcms-rs/lcms-core/tests/gamma_join.rs, lcms-rs/lcms-diff/tests/testbed_gamma_join.rs, shim addition `ref_BuildFakedDescending` in lcms-rs/lcms-diff/c/shim_gamma.c.
+Files: lcms-core/tests/gamma_join.rs, lcms-diff/tests/testbed_gamma_join.rs, shim addition `ref_BuildFakedDescending` in lcms-diff/c/shim_gamma.c.
 
 Ported (testcms2.c 2641-2875): CheckJointCurves, CheckJointCurvesDescending, CheckFToneCurvePoint, CheckReverseDegenerated, Build_sRGBGamma, CombineGammaFloat, CombineGamma16, CheckJointFloatCurves_sRGB, CheckJoint16Curves_sRGB, CheckJointCurvesSShaped.
 

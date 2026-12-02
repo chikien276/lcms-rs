@@ -1,6 +1,6 @@
 # types-scalars-2 report
 
-Files: lcms-core/src/tagtypes/scalars2.rs, tagtypes/mod.rs, lcms-diff/c/shim_cmstypes.c, lcms-diff/tests/types_scalars_2.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/tagtypes/scalars2.rs, tagtypes/mod.rs, lcms-diff/c/shim_cmstypes.c, lcms-diff/tests/types_scalars_2.rs, docs/port/DIVERGENCES.md.
 Ported: S15Fixed16, U16Fixed16, Signature, Data, DateTime, Measurement handlers (Read/Write/Dup; Free is Drop). 8 unit tests, 21 diff tests.
 
 ## Review

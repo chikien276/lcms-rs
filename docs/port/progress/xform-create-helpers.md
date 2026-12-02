@@ -1,6 +1,6 @@
 # xform-create-helpers
 
-Files: lcms-core/src/xform/create_helpers.rs (new), xform/mod.rs (mod line), xform/create.rs (`change_buffers_format` body now calls the helper; the other STUB(xform-create) bodies untouched), lcms-diff/c/shim_xform.c (appended wrappers), lcms-diff/tests/xform_create_helpers.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/xform/create_helpers.rs (new), xform/mod.rs (mod line), xform/create.rs (`change_buffers_format` body now calls the helper; the other STUB(xform-create) bodies untouched), lcms-diff/c/shim_xform.c (appended wrappers), lcms-diff/tests/xform_create_helpers.rs, docs/port/DIVERGENCES.md.
 
 Ported (C names): AllocEmptyTransform (`alloc_empty_transform`), GetXFormColorSpaces (`get_xform_color_spaces`), IsProperColorSpace (`is_proper_color_space`), NormalizeXYZ (`normalize_xyz`), SetWhitePoint (`set_white_point`), cmsChangeBuffersFormat (`change_buffers_format`, reached as `Transform::change_buffers_format`). Test hook `Transform::builtin_kernel_index`.
 

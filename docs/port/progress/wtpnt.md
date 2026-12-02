@@ -1,5 +1,5 @@
 # wtpnt report
-Files: lcms-rs/lcms-core/src/wtpnt.rs, lcms-rs/lcms-diff/tests/wtpnt.rs.
+Files: lcms-core/src/wtpnt.rs, lcms-diff/tests/wtpnt.rs.
 Ported (C names): cmsD50_XYZ, cmsD50_xyY (wrappers over types consts), cmsWhitePointFromTemp, isotempdata, cmsTempFromWhitePoint, ComputeChromaticAdaptation, _cmsAdaptationMatrix, _cmsAdaptMatrixToD50, _cmsBuildRGB2XYZtransferMatrix, cmsAdaptToIlluminant.
 API: white_point_from_temp -> Result<CieXyY>; temp_from_white_point/adaptation_matrix/build_rgb2xyz_transfer_matrix/adapt_to_illuminant -> Option.
 Tests: 4 unit tests; 7 diff tests (exhaustive integer temps 0..30000, 100k proptest each for temp, Robertson, adaptation incl. custom cone, RGB2XYZ, adapt_to_illuminant); all bit-exact, passing.

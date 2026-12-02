@@ -1,14 +1,14 @@
 # test-xform-helpers
 
-Unit: `test-xform-helpers` (wave 14, module `lcms-core/tests`). Source: `testbed/testcms2.c` lines 5890-6080. Spec: `port/analysis/testcms2-b.md` section 2, row T8.
+Unit: `test-xform-helpers` (wave 14, module `lcms-core/tests`). Source: `testbed/testcms2.c` lines 5890-6080. Spec: `docs/port/analysis/testcms2-b.md` section 2, row T8.
 
 ## Files
-- `lcms-rs/lcms-core/tests/common/xform_helpers.rs` (new): the six sweeps, ported.
-- `lcms-rs/lcms-core/tests/common/mod.rs`: one `pub mod xform_helpers;` line added (another unit has added `pub mod profiles;` next to it).
-- `lcms-rs/lcms-core/tests/xform_helpers.rs` (new): 7 Rust unit tests.
-- `lcms-rs/lcms-diff/c/shim_xform_helpers.c` (new): includes `testbed/testcms2.c` unmodified (main renamed) and exports `xh_*` wrappers, `xh_reason()` and `xh_max_err()`.
-- `lcms-rs/lcms-diff/tests/testbed_xform_helpers.rs` (new): 4 differential tests. It pulls the Rust helpers in with `#[path = "../../lcms-core/tests/common/mod.rs"]` and links the C reference with `use lcms_diff as _;`.
-- `port/progress/test-xform-helpers.md`: this report.
+- `lcms-core/tests/common/xform_helpers.rs` (new): the six sweeps, ported.
+- `lcms-core/tests/common/mod.rs`: one `pub mod xform_helpers;` line added (another unit has added `pub mod profiles;` next to it).
+- `lcms-core/tests/xform_helpers.rs` (new): 7 Rust unit tests.
+- `lcms-diff/c/shim_xform_helpers.c` (new): includes `testbed/testcms2.c` unmodified (main renamed) and exports `xh_*` wrappers, `xh_reason()` and `xh_max_err()`.
+- `lcms-diff/tests/testbed_xform_helpers.rs` (new): 4 differential tests. It pulls the Rust helpers in with `#[path = "../../lcms-core/tests/common/mod.rs"]` and links the C reference with `use lcms_diff as _;`.
+- `docs/port/progress/test-xform-helpers.md`: this report.
 
 ## Functions ported (C -> Rust)
 - `Check8linearXFORM` -> `common::xform_helpers::check_8bit_linear(x, n_chan)`

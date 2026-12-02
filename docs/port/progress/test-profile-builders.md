@@ -1,6 +1,6 @@
 # test-profile-builders
 
-Files: lcms-rs/lcms-core/tests/common/profiles.rs (builders; `pub mod profiles;` added to common/mod.rs), lcms-core/tests/test_profile_builders.rs (7 tests, 2 ignored), lcms-std/tests/test_profile_files.rs (file variants, 2 tests), lcms-diff/c/shim_profile_creation.c (appended shim_pb_* wrappers; the shim already compiles testcms2.c), lcms-diff/tests/testbed_profile_builders.rs (5 tests, 2 ignored).
+Files: lcms-core/tests/common/profiles.rs (builders; `pub mod profiles;` added to common/mod.rs), lcms-core/tests/test_profile_builders.rs (7 tests, 2 ignored), lcms-std/tests/test_profile_files.rs (file variants, 2 tests), lcms-diff/c/shim_profile_creation.c (appended shim_pb_* wrappers; the shim already compiles testcms2.c), lcms-diff/tests/testbed_profile_builders.rs (5 tests, 2 ignored).
 
 Ported (testcms2.c 361-730): Create_AboveRGB, Create_Gray22, Create_Gray30, Create_GrayLab, Create_CMYK_DeviceLink, Clip, ForwardSampler, ReverseSampler (FakeCMYKParams becomes captured Transforms), CreateFakeCMYK, OneVirtual (save to Vec, reopen from memory), CreateTestProfiles (returns the 14 (name, bytes) pairs; `_opt` variant can skip the CMYK entry), RemoveTestProfiles (name list; file removal in lcms-std test), DumpToneCurve (IT8 text via cgats; file written in lcms-std test).
 

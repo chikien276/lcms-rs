@@ -1,10 +1,10 @@
 # core-error-log report
 
 ## Files touched
-- `lcms-rs/lcms-core/src/error.rs`: added the log and signature functions (the existing `ErrorCode`, `Error`, `LogSink`, `cms_err!` are unchanged).
-- `lcms-rs/lcms-core/src/alloc_util.rs`: added the allocation-cap helpers `check_alloc_size`, `try_calloc`, `try_dup` (existing `try_vec` and `MAX_MEMORY_FOR_ALLOC` unchanged).
-- `lcms-rs/lcms-diff/tests/core_error.rs` (new): differential tests against the C build.
-- `port/progress/core-error-log.md` (this file).
+- `lcms-core/src/error.rs`: added the log and signature functions (the existing `ErrorCode`, `Error`, `LogSink`, `cms_err!` are unchanged).
+- `lcms-core/src/alloc_util.rs`: added the allocation-cap helpers `check_alloc_size`, `try_calloc`, `try_dup` (existing `try_vec` and `MAX_MEMORY_FOR_ALLOC` unchanged).
+- `lcms-diff/tests/core_error.rs` (new): differential tests against the C build.
+- `docs/port/progress/core-error-log.md` (this file).
 - Not touched: the C sources, `context.rs`, `ffi.rs`, `build.rs`.
 
 ## C functions ported
@@ -42,7 +42,7 @@ Also added: `MAX_ERROR_MESSAGE_LEN` (1024) and `MAX_LOGGED_MESSAGE_BYTES` (1022)
 - `cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features`: NOT RUN. The target is not installed (only `aarch64-apple-darwin` is present). Per the instructions I did not install it. The new code uses only `alloc` and `core`.
 
 ## FIDELITY / DIVERGENCE notes
-- **Truncation length: the spec is off by one.** `port/analysis/cmserr.md` says "truncate to 1023 bytes". The C source is `vsnprintf(Buffer, MAX_ERROR_MESSAGE_LEN-1, ...)` with `MAX_ERROR_MESSAGE_LEN` 1024. That writes at most 1022 characters plus the NUL. I replicate 1022, and the differential test confirms it against the C build.
+- **Truncation length: the spec is off by one.** `docs/port/analysis/cmserr.md` says "truncate to 1023 bytes". The C source is `vsnprintf(Buffer, MAX_ERROR_MESSAGE_LEN-1, ...)` with `MAX_ERROR_MESSAGE_LEN` 1024. That writes at most 1022 characters plus the NUL. I replicate 1022, and the differential test confirms it against the C build.
 - **FIDELITY (UTF-8 boundary):** for multi-byte text, the Rust cut moves back to a char boundary. C may split a character. This is byte-exact for ASCII and is marked in the code with `// FIDELITY:`.
 - **Calloc policy:** the C overflow tests (`num >= UINT_MAX/size`, `Total < num`, and so on) are replaced by `u32::checked_mul` plus the cap. I checked by hand that every product that fits in u32 and is at most 512 MiB is accepted in both versions, and every other product is rejected in both. So the accept/reject decisions match. The C `_cmsCallocDefaultFn` is `static`, so there is no C entry point to diff against. Its policy is covered by golden values derived from the C code.
 - **Dup policy:** `try_dup` rejects an empty source, because C's `_cmsMalloc(0)` returns NULL. Callers that accept an empty copy should use `to_vec()`. This is a caller-visible decision. No memory-safety divergence, so there is no `DIVERGENCE(Dn)` entry.
@@ -59,7 +59,7 @@ None created. None replaced.
 
 ## Open issues
 - The wasm32 no_std check was not run (target not installed).
-- The truncation off-by-one in the spec should be corrected in `port/analysis/cmserr.md` (the owner of that file is not this unit).
+- The truncation off-by-one in the spec should be corrected in `docs/port/analysis/cmserr.md` (the owner of that file is not this unit).
 - `try_vec` (existing, infra) does not reject zero-length requests, while `check_alloc_size` does. Callers should pick the right helper for C's zero-size semantics.
 
 ## Review

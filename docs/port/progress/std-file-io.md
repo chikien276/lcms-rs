@@ -5,18 +5,18 @@ Status: done, with one differential test ignored on a dependency (`types-lut-ato
 ## Files touched
 
 Created:
-- `lcms-rs/lcms-core/src/file_glue.rs`: core side. `open_profile_io` (open with an injected clock), `is_write_mode`, `load_cgats_stream`, `cube_device_link_from_stream`. These need private core state (`Profile::io`, `created`, `is_write`, the `It8` file stack), so they live in core. Nothing here touches the disk.
-- `lcms-rs/lcms-diff/tests/std_file_io.rs`: differential tests against the C reference.
+- `lcms-core/src/file_glue.rs`: core side. `open_profile_io` (open with an injected clock), `is_write_mode`, `load_cgats_stream`, `cube_device_link_from_stream`. These need private core state (`Profile::io`, `created`, `is_write`, the `It8` file stack), so they live in core. Nothing here touches the disk.
+- `lcms-diff/tests/std_file_io.rs`: differential tests against the C reference.
 
 Replaced (the STUB bodies):
-- `lcms-rs/lcms-std/src/io.rs`: `FileIo: IoHandler`, the open, save and close functions, `file_length`.
-- `lcms-rs/lcms-std/src/cgats.rs`: `FileByteStream`, `FsIncludeResolver`, `load_file`, `save_file`, `load_cube_file`.
-- `lcms-rs/lcms-std/src/clock.rs`: `SystemClock`, `unix_now`, `datetime_from_unix`.
+- `lcms-std/src/io.rs`: `FileIo: IoHandler`, the open, save and close functions, `file_length`.
+- `lcms-std/src/cgats.rs`: `FileByteStream`, `FsIncludeResolver`, `load_file`, `save_file`, `load_cube_file`.
+- `lcms-std/src/clock.rs`: `SystemClock`, `unix_now`, `datetime_from_unix`.
 
 Edited (shared files, minimal):
-- `lcms-rs/lcms-core/src/lib.rs`: one `pub mod file_glue;` line.
-- `lcms-rs/lcms-diff/Cargo.toml`: `[dev-dependencies] lcms-std = { path = "../lcms-std" }`, so the tests can drive the Rust file layer.
-- `port/DIVERGENCES.md`: appended the `## std-file-io` section.
+- `lcms-core/src/lib.rs`: one `pub mod file_glue;` line.
+- `lcms-diff/Cargo.toml`: `[dev-dependencies] lcms-std = { path = "../lcms-std" }`, so the tests can drive the Rust file layer.
+- `docs/port/DIVERGENCES.md`: appended the `## std-file-io` section.
 
 ## Functions ported (C names)
 

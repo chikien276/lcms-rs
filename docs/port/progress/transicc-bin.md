@@ -3,13 +3,13 @@
 Unit: the `transicc` command-line tool, `utils/transicc/transicc.c` functions `Help`, `GetLine`, `GetIndex`, `TakeFloatValues`, `OpenCGATSFiles` and `main`. Module `lcms_std::cli::transicc::run`, binary `lcms-std/src/bin/transicc.rs`.
 
 ## Files touched
-- `lcms-rs/lcms-std/src/cli/transicc/run.rs` (new): the tool. `run(argv, stdin, stdin_is_tty, out, err) -> i32`, `write_help`, the stdin token reader (`Io::scan_token`, `Io::get_line`), `get_index`, `take_float_values`, `open_cgats_files`, `execute`, and 12 unit tests.
-- `lcms-rs/lcms-std/src/bin/transicc.rs` (new): the binary. Reads argv, stdin (with its terminal flag) and the standard streams, and calls `run`.
-- `lcms-rs/lcms-std/src/cli/transicc.rs`: one line, `pub mod run;`. Nothing else changed in that file.
-- `lcms-rs/lcms-diff/c/shim_transicc_bin.c` (new): includes `vprf.c`, `xgetopt.c` and `transicc.c` in one TU, renames every non-static symbol with `tbin_`, runs the tool's own `main` (`tbin_run`), replaces `scanf`, `feof` and `isatty` for stdin, and captures stdout and stderr.
-- `lcms-rs/lcms-diff/tests/transicc_bin.rs` (new): differential tests (34, including one proptest of 300 cases).
-- `port/DIVERGENCES.md`: section `## transicc-bin` appended.
-- `port/progress/transicc-bin.md`: this report.
+- `lcms-std/src/cli/transicc/run.rs` (new): the tool. `run(argv, stdin, stdin_is_tty, out, err) -> i32`, `write_help`, the stdin token reader (`Io::scan_token`, `Io::get_line`), `get_index`, `take_float_values`, `open_cgats_files`, `execute`, and 12 unit tests.
+- `lcms-std/src/bin/transicc.rs` (new): the binary. Reads argv, stdin (with its terminal flag) and the standard streams, and calls `run`.
+- `lcms-std/src/cli/transicc.rs`: one line, `pub mod run;`. Nothing else changed in that file.
+- `lcms-diff/c/shim_transicc_bin.c` (new): includes `vprf.c`, `xgetopt.c` and `transicc.c` in one TU, renames every non-static symbol with `tbin_`, runs the tool's own `main` (`tbin_run`), replaces `scanf`, `feof` and `isatty` for stdin, and captures stdout and stderr.
+- `lcms-diff/tests/transicc_bin.rs` (new): differential tests (34, including one proptest of 300 cases).
+- `docs/port/DIVERGENCES.md`: section `## transicc-bin` appended.
+- `docs/port/progress/transicc-bin.md`: this report.
 
 No git command was run. No other unit's file was edited beyond the `pub mod run;` line.
 
@@ -36,7 +36,7 @@ No git command was run. No other unit's file was edited beyond the `pub mod run;
 - The binary was run by hand: a pipe with `q`, a missing profile, and the help path.
 
 ## FIDELITY and DIVERGENCE notes
-- DIVERGENCE(transicc-bin), tagged in `run.rs` and listed in `port/DIVERGENCES.md`:
+- DIVERGENCE(transicc-bin), tagged in `run.rs` and listed in `docs/port/DIVERGENCES.md`:
   - A negative named-color index is a fatal `out of range` error. C reads uninitialised name text.
   - An unknown input color space reads no channels. C writes past the input array.
   - `-e` with a CGATS output writes zeros for the float values. C writes uninitialised memory.

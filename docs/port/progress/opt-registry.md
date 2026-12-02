@@ -1,11 +1,11 @@
 # opt-registry
 
 ## Files touched
-- lcms-rs/lcms-core/src/opt/mod.rs (owned: registry, `optimize_pipeline`, forwarders, unit tests)
-- lcms-rs/lcms-diff/c/shim_opt.c (appended section `opt-registry`; the single `#include "../../../src/cmsopt.c"` is unchanged)
-- lcms-rs/lcms-diff/tests/opt_registry.rs (new differential tests)
-- lcms-rs/lcms-diff/tests/opt_registry.proptest-regressions (proptest seed file, written by one failing case during bring-up, now passing)
-- port/progress/opt-registry.md (this report)
+- lcms-core/src/opt/mod.rs (owned: registry, `optimize_pipeline`, forwarders, unit tests)
+- lcms-diff/c/shim_opt.c (appended section `opt-registry`; the single `#include "../../littlecms/src/cmsopt.c"` is unchanged)
+- lcms-diff/tests/opt_registry.rs (new differential tests)
+- lcms-diff/tests/opt_registry.proptest-regressions (proptest seed file, written by one failing case during bring-up, now passing)
+- docs/port/progress/opt-registry.md (this report)
 
 No DIVERGENCE(opt-registry) entries: the port keeps the C order and results of every check.
 

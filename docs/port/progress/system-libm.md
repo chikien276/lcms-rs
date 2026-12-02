@@ -1,12 +1,12 @@
 # system-libm (follow-up task)
 
 ## Files touched
-- lcms-rs/lcms-core/src/math.rs (feature-switched wrappers; new `math::sys` audited FFI module; compile_error! on wasm32)
-- lcms-rs/lcms-core/src/lib.rs (forbid/deny unsafe_code switched on the feature), lcms-core/Cargo.toml (feature `system-libm`, off by default)
-- lcms-rs/lcms-std/Cargo.toml (feature `system-libm`, default ON; disable with `default-features = false`)
-- lcms-rs/lcms-diff/Cargo.toml (default feature `system-libm`; lcms-std dev-dep with default-features = false), build.rs (`build_stock`), src/libm_export.rs (lcmsref_* now forward to `lcms_core::math`, so shimmed comparisons hold in both modes), tests/smoke.rs (expected value via lcms_core::math::pow), tests/stock_c_fidelity.rs (new)
+- lcms-core/src/math.rs (feature-switched wrappers; new `math::sys` audited FFI module; compile_error! on wasm32)
+- lcms-core/src/lib.rs (forbid/deny unsafe_code switched on the feature), lcms-core/Cargo.toml (feature `system-libm`, off by default)
+- lcms-std/Cargo.toml (feature `system-libm`, default ON; disable with `default-features = false`)
+- lcms-diff/Cargo.toml (default feature `system-libm`; lcms-std dev-dep with default-features = false), build.rs (`build_stock`), src/libm_export.rs (lcmsref_* now forward to `lcms_core::math`, so shimmed comparisons hold in both modes), tests/smoke.rs (expected value via lcms_core::math::pow), tests/stock_c_fidelity.rs (new)
 - lcms-diff/tests/core_mtrx.rs: `b1` NaN canonicalizer now tests the bit pattern instead of `is_nan()` (see below). Assertions unchanged.
-- port/PLAN.md: 4.1 rule 5, 4.4, 4.7 (two reference builds).
+- docs/port/PLAN.md: 4.1 rule 5, 4.4, 4.7 (two reference builds).
 
 ## Design
 - `math::*` -> `libm::*` (default) or `sys::*` (extern "C" pow, exp, log, log10, sqrt, cbrt, floor, ceil, fabs, sin, cos, atan, atan2, fmod, powf, floorf, ceilf, fabsf, sqrtf, sinf). Unsafe is confined to `math::sys` with a SAFETY note; links `-lm` explicitly on non-Apple unix.

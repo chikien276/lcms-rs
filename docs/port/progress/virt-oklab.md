@@ -1,5 +1,5 @@
 # virt-oklab
-Files: lcms-rs/lcms-core/src/virt/oklab.rs, lcms-rs/lcms-diff/tests/virt_oklab.rs
+Files: lcms-core/src/virt/oklab.rs, lcms-diff/tests/virt_oklab.rs
 Ported: cmsCreate_OkLabProfile (create_oklab_profile, create_oklab_profile_with_clock).
 Tests: 2 unit tests, 2 diff tests (header; AToB0/BToA0 pipelines eval16 + float, 20000 points each, bit-exact). All pass.
 Not testable yet: Transform::new is STUB(xform-create), so tests compare the pipelines directly.

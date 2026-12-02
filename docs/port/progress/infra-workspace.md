@@ -1,8 +1,8 @@
 # infra-workspace report
 
 ## Files
-- lcms-rs/{Cargo.toml, rust-toolchain.toml, rustfmt.toml, clippy.toml, .gitignore, .github/workflows/ci.yml}
-- lcms-rs/lcms-core (no_std+alloc, forbid(unsafe), features: std (default, empty), strict-cgats; dep libm)
+- {Cargo.toml, rust-toolchain.toml, rustfmt.toml, clippy.toml, .gitignore, .github/workflows/ci.yml}
+- lcms-core (no_std+alloc, forbid(unsafe), features: std (default, empty), strict-cgats; dep libm)
   - Full module tree from PLAN 2.1 (every unit's module file exists as a `//! STUB(unit)` file). fast_float and threaded are NOT created (GPL exclusion).
   - Real shells (types/traits, bodies `todo!("STUB(owner)")`): error, alloc_util (implemented try_vec + test), sig (8 newtypes, no consts yet), types (CieXyz.., DateTime, IccHeader, IccData, Screening, UcrBg, Mhc2, ...), format (PixelFormat, TransformInfo, Unroll/Pack types, Formatter, FormatterFactory, Stride), io (IoHandler, MemIo, NullIo, Clock, FixedClock), context (Context/ContextInner/Plugin; new/user_data/alarm/adaptation/log implemented, register* are STUB(core-context)), intrp (InterpParams, Interpolator, factory), gamma (ToneCurve, CurveSegment, ParametricCurves; reverse.rs/smooth.rs hold their impls), lut (Stage, StageData, ClutData, Pipeline, StageImpl, OptimizedEval16, StageLoc, Sampler aliases; pipeline.rs/reverse.rs impls), named (Mlu, NamedColorList, Seq, Dict structs), tagtypes (TagValue, HandlerCx, TagTypeHandler, TagDescriptor), profile (Profile, TagSlot, HeaderHandler; tagrw.rs/save.rs impls), xform (Transform, Kernel, TransformKernel, TransformFactory, Scheduler, WorkSlice; create.rs/run.rs impls), intents (IntentLinker), opt (Optimizer).
 - lcms-std, lcms-wasm, lcms-diff, fuzz (excluded from workspace, own Cargo.toml) skeletons.

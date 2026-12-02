@@ -1,5 +1,5 @@
 # test-profile-io report
-Files: lcms-rs/lcms-core/tests/profile_io.rs (7 pass, 2 ignored), lcms-rs/lcms-diff/tests/test_profile_io.rs (7 diff tests, all pass, release).
+Files: lcms-core/tests/profile_io.rs (7 pass, 2 ignored), lcms-diff/tests/test_profile_io.rs (7 diff tests, all pass, release).
 Ported (C testbed names): CheckReadRAW, CheckMeta, CheckLinking, CheckMD5, CheckEmptyMLUC, CheckForgedMPE, CheckInducedCorruption.
 Diff coverage: raw bytes of every tag of all fixtures + sRGB vs C; meta save/reload byte parity; MD5 IDs of all fixtures + sRGB (twice, idempotent) vs C; linking sequence (dup/unlink/insert/rewrite, cmsTagLinkedTo, saved bytes) vs C; empty-MLU bytes vs C (date and ID zeroed) and Rust ID = MD5 of image; bad_mpe per-tag Ok/Err parity and C transform refusal; induced raw corruption parity.
 Notes: CheckLinking uses a hand-built CMYK curves/CLUT/curves lut16 devicelink (v2.1) because cmsCreateInkLimitingDeviceLink (STUB virt-transform2devicelink) and the lutAtoB (mAB) handler (STUB types-lut-atob-btoa, not registered) are missing. CheckInducedCorruption raw-read-after-failed-read follows the documented DIVERGENCE(io0-tag-rw); no new divergences.

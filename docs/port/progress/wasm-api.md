@@ -1,7 +1,7 @@
 # wasm-api
 
-Files: lcms-rs/lcms-wasm/src/{lib.rs,consts.rs,tests.rs}, lcms-rs/lcms-wasm/tests/js_smoke.mjs,
-lcms-rs/lcms-diff/tests/wasm_api.rs, lcms-rs/lcms-diff/Cargo.toml (dev-dep lcms-wasm).
+Files: lcms-wasm/src/{lib.rs,consts.rs,tests.rs}, lcms-wasm/tests/js_smoke.mjs,
+lcms-diff/tests/wasm_api.rs, lcms-diff/Cargo.toml (dev-dep lcms-wasm).
 
 Ported (new glue, no C functions): classes Profile (fromBytes/srgb/lab4/lab2/xyz/okLab/gray/rgb/fromCube, toBytes, info,
 colorSpace/pcs/deviceClass/version getters, isIntentSupported, isMatrixShaper, tags, hasTag, detectBlackPoint,

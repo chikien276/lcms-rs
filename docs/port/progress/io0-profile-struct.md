@@ -1,11 +1,11 @@
 # io0-profile-struct report
 
 ## Files touched
-- `lcms-rs/lcms-core/src/profile/mod.rs`: rewritten. Keeps the `Profile`, `TagSlot` and `HeaderHandler` declarations from PLAN 3.8. Adds `LCMS_SIGNATURE`, `TagSlot::new` (crate-private), `Profile::placeholder_with_clock`, the placeholder body, and unit tests. Adds `pub mod accessors;`. The `open_mem` and `open_io` bodies stay `todo!`, re-tagged `STUB(io0-header-rw)` (see Open issues).
-- `lcms-rs/lcms-core/src/profile/accessors.rs` (new): context, IO handler, user data, tag-count getters, and all header getters and setters. Unit tests included.
-- `lcms-rs/lcms-diff/tests/io0_profile_struct.rs` (new): differential tests against the C reference. The extern block is local to the file, so `ffi.rs` is untouched.
-- `port/DIVERGENCES.md`: appended section `## io0-profile-struct` (2 items).
-- `port/progress/io0-profile-struct.md` (this file).
+- `lcms-core/src/profile/mod.rs`: rewritten. Keeps the `Profile`, `TagSlot` and `HeaderHandler` declarations from PLAN 3.8. Adds `LCMS_SIGNATURE`, `TagSlot::new` (crate-private), `Profile::placeholder_with_clock`, the placeholder body, and unit tests. Adds `pub mod accessors;`. The `open_mem` and `open_io` bodies stay `todo!`, re-tagged `STUB(io0-header-rw)` (see Open issues).
+- `lcms-core/src/profile/accessors.rs` (new): context, IO handler, user data, tag-count getters, and all header getters and setters. Unit tests included.
+- `lcms-diff/tests/io0_profile_struct.rs` (new): differential tests against the C reference. The extern block is local to the file, so `ffi.rs` is untouched.
+- `docs/port/DIVERGENCES.md`: appended section `## io0-profile-struct` (2 items).
+- `docs/port/progress/io0-profile-struct.md` (this file).
 - Not touched: the C sources, `profile/{header,tagdir,tagrw,save,version}.rs`, other units' files.
 
 ## C functions ported
@@ -49,8 +49,8 @@
 - `rustfmt --check` on the three files: clean. `cargo clippy -p lcms-core -p lcms-diff --all-targets`: no warnings in these files.
 
 ## FIDELITY / DIVERGENCE
-- DIVERGENCE(io0-profile-struct) D22: `tag_signature(n)` and `tag_offset_and_size(n)` return `None` for `n == TagCount`. C returns 0 for the signature and TRUE with `(0, 0)` for offset and size. Listed in `port/DIVERGENCES.md`.
-- DIVERGENCE(io0-profile-struct) D13: `Profile::placeholder(ctx)` sets the zero `DateTime`, since it has no clock. C uses wall-clock time. `placeholder_with_clock` is C-equivalent. Listed in `port/DIVERGENCES.md`.
+- DIVERGENCE(io0-profile-struct) D22: `tag_signature(n)` and `tag_offset_and_size(n)` return `None` for `n == TagCount`. C returns 0 for the signature and TRUE with `(0, 0)` for offset and size. Listed in `docs/port/DIVERGENCES.md`.
+- DIVERGENCE(io0-profile-struct) D13: `Profile::placeholder(ctx)` sets the zero `DateTime`, since it has no clock. C uses wall-clock time. `placeholder_with_clock` is C-equivalent. Listed in `docs/port/DIVERGENCES.md`.
 - No float arithmetic here. No FIDELITY notes.
 
 ## STUBs

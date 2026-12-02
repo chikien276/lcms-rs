@@ -3,9 +3,9 @@
 C: `testbed/testcms2.c` 7607-7961, 8685-8812.
 
 ## Files
-- `lcms-rs/lcms-core/tests/common/float_xform.rs` (builders: identity_matrix_profile, create_rgb_gamma, straight_line, rec709, curve builders; registered in common/mod.rs)
-- `lcms-rs/lcms-core/tests/float_xform_curves.rs`
-- `lcms-rs/lcms-diff/tests/testbed_float_xform_curves.rs` (public C API only, no shim needed)
+- `lcms-core/tests/common/float_xform.rs` (builders: identity_matrix_profile, create_rgb_gamma, straight_line, rec709, curve builders; registered in common/mod.rs)
+- `lcms-core/tests/float_xform_curves.rs`
+- `lcms-diff/tests/testbed_float_xform_curves.rs` (public C API only, no shim needed)
 
 ## Ported
 IdentityMatrixProfile, CheckFloatXYZ, ChecksRGB2LabFLT, Rec709, CheckParametricRec709, StraightLine, TestCurve, CheckFloatSamples, CheckFloatSegments, Check_OkLab, Check_OkLab2, createRgbGamma, CheckGammaSpaceDetection.

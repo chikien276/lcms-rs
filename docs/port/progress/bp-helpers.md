@@ -1,6 +1,6 @@
 # bp-helpers
 
-Files: lcms-rs/lcms-core/src/samp/helpers.rs (new), samp/mod.rs (stub header kept for bp-detect), lcms-rs/lcms-diff/c/shim_samp.c (replaces src/cmssamp.c, exports ref_* wrappers), lcms-rs/lcms-diff/tests/bp_helpers.rs.
+Files: lcms-core/src/samp/helpers.rs (new), samp/mod.rs (stub header kept for bp-detect), lcms-diff/c/shim_samp.c (replaces src/cmssamp.c, exports ref_* wrappers), lcms-diff/tests/bp_helpers.rs.
 
 Ported (C names): isInkColorspace, CreateRoundtripXForm, BlackPointAsDarkerColorant, BlackPointUsingPerceptualBlack, RootOfLeastSquaresFitQuadraticCurve, cmsmin/cmsmax.
 API: bool-returning C functions return `(bool, CieXyz)` (zero point on failure, as in C). `dwFlags` of darker-colorant dropped (unused in C).

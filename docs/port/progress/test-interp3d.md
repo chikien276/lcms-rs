@@ -1,6 +1,6 @@
 # test-interp3d
 
-Files: lcms-rs/lcms-core/tests/interp3d.rs (new), lcms-rs/lcms-diff/tests/testbed_interp3d.rs (new), this report.
+Files: lcms-core/tests/interp3d.rs (new), lcms-diff/tests/testbed_interp3d.rs (new), this report.
 
 Ported (testcms2.c 1160-1536): Check3DinterpolationFloatTetrahedral/FloatTrilinear/Tetrahedral16/Trilinear16 (diagonal sweep, 65535 points),
 ExaustiveCheck3DinterpolationFloatTetrahedral/FloatTrilinear, ExhaustiveCheck3DinterpolationTetrahedral16/Trilinear16 (255^3, #[ignore]).

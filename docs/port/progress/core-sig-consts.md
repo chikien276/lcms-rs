@@ -1,7 +1,7 @@
 # core-sig-consts report
 
 ## Files
-- `lcms-rs/lcms-core/src/sig.rs` (rewritten; the 8 newtypes and `from_bytes`/`to_bytes` kept as they were).
+- `lcms-core/src/sig.rs` (rewritten; the 8 newtypes and `from_bytes`/`to_bytes` kept as they were).
 - No other files touched. `types.rs`, `error.rs` and `lib.rs` are unchanged.
 
 ## C items ported

@@ -1,6 +1,6 @@
 # pcs-conversion
 
-Files: lcms-rs/lcms-core/src/intents/pcs.rs, lcms-rs/lcms-diff/tests/pcs_conversion.rs, lcms-rs/lcms-diff/c/shim_cnvrt.c (appended wrappers), port/DIVERGENCES.md.
+Files: lcms-core/src/intents/pcs.rs, lcms-diff/tests/pcs_conversion.rs, lcms-diff/c/shim_cnvrt.c (appended wrappers), docs/port/DIVERGENCES.md.
 
 Ported: ComputeBlackPointCompensation, CHAD2Temp, Temp2CHAD, ComputeAbsoluteIntent, IsEmptyLayer, ComputeConversion, AddConversion.
 

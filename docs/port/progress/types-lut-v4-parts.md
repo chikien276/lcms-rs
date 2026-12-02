@@ -1,6 +1,6 @@
 # types-lut-v4-parts
 
-Files: lcms-rs/lcms-core/src/tagtypes/lutv4.rs (replaces STUB), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section), lcms-rs/lcms-diff/tests/types_lut_v4_parts.rs, port/DIVERGENCES.md (appended).
+Files: lcms-core/src/tagtypes/lutv4.rs (replaces STUB), lcms-diff/c/shim_cmstypes.c (appended section), lcms-diff/tests/types_lut_v4_parts.rs, docs/port/DIVERGENCES.md (appended).
 
 Ported (C names): ReadCLUT -> read_clut, ReadEmbeddedCurve -> read_embedded_curve, ReadSetOfCurves -> read_set_of_curves, WriteSetOfCurves -> write_set_of_curves, WriteCLUT -> write_clut. The C `self` handler is replaced by `&Context`.
 

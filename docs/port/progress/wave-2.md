@@ -18,4 +18,4 @@ Fixes made: none needed.
 
 Open stubs (owner): core-context, gamma-curve, gamma-parametric, gamma-smooth, gamma-reverse-analysis, core-mtrx, cam02-kernel/cam02-api, cmssm-gbd, wtpnt, pcs-* (xyz-lab, lch-deltae, colorspace-tables), io1-* (lut-readers, info-whitepoint, matrix-shaper, profile-sequence), ps2-csa, ps2-gamma-clut, std-file-io, threaded-scheduler, utils-*, wasm-api.
 
-Blocking issues: none. Pending: wasm32 toolchain check; port/DIVERGENCES.md does not exist yet.
+Blocking issues: none. Pending: wasm32 toolchain check; docs/port/DIVERGENCES.md does not exist yet.

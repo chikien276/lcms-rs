@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux checks for the Rust port, shared by .github/workflows/rust-port.yml and local Docker runs:
+# Linux checks for the Rust port, shared by .github/workflows/ci.yml and local Docker runs:
 #
 #   docker run --rm --platform linux/amd64 -v "$PWD:/src" -w /src rust:1.91 bash ci/linux-checks.sh
 #

@@ -1,12 +1,12 @@
 # test-mlu-namedcolor report
 
 Unit: `test-mlu-namedcolor` (wave 9, module `lcms-core/tests`). Source: `testbed/testcms2.c` lines 3594-3907.
-Spec: `port/analysis/testcms2-b.md` (T2 mlu_namedcolor_tests). Depends on test-harness, io0-tag-rw, mlu-get.
+Spec: `docs/port/analysis/testcms2-b.md` (T2 mlu_namedcolor_tests). Depends on test-harness, io0-tag-rw, mlu-get.
 
 ## Files
-- `lcms-rs/lcms-core/tests/mlu_namedcolor.rs` (new): Rust testbed port, 4 `#[test]`s using `common::check`.
-- `lcms-rs/lcms-diff/tests/testbed_mlu_namedcolor.rs` (new): differential tests against the C library, 6 `#[test]`s.
-- `port/progress/test-mlu-namedcolor.md`: this report.
+- `lcms-core/tests/mlu_namedcolor.rs` (new): Rust testbed port, 4 `#[test]`s using `common::check`.
+- `lcms-diff/tests/testbed_mlu_namedcolor.rs` (new): differential tests against the C library, 6 `#[test]`s.
+- `docs/port/progress/test-mlu-namedcolor.md`: this report.
 - No library source touched. No STUB markers existed for this unit, so none were replaced or un-ignored.
 
 ## C functions covered
@@ -36,7 +36,7 @@ Spec: `port/analysis/testcms2-b.md` (T2 mlu_namedcolor_tests). Depends on test-h
 - rustfmt applied to both files.
 
 ## FIDELITY / DIVERGENCE notes
-- No DIVERGENCE introduced. No entries added to `port/DIVERGENCES.md`.
+- No DIVERGENCE introduced. No entries added to `docs/port/DIVERGENCES.md`.
 - No FIDELITY tolerances. The only tolerance is the C `IsGoodFixed15_16` check on the D50 white point round trip through s15Fixed16.
 
 ## STUBs

@@ -1,6 +1,6 @@
 # gmt-chain-ktone
 
-Files: lcms-rs/lcms-core/src/gmt/ktone.rs, lcms-rs/lcms-diff/tests/gmt_ktone.rs, port/DIVERGENCES.md (append).
+Files: lcms-core/src/gmt/ktone.rs, lcms-diff/tests/gmt_ktone.rs, docs/port/DIVERGENCES.md (append).
 
 Ported: `_cmsChain2Lab` -> `chain2lab`, `ComputeKToLstar` -> `compute_k_to_lstar` (private), `_cmsBuildKToneCurve` -> `build_k_tone_curve` (returns Option).
 

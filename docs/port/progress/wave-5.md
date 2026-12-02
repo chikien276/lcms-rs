@@ -19,7 +19,7 @@
 - cargo build --workspace: OK. wasm32 no_std lcms-core build: OK. clippy: no errors (warnings only).
 - cargo test --workspace --release --no-fail-fast: 859 passed, 0 failed, 14 ignored.
 - STUB( markers: 105 lines; none owned by units in wave <= 5 remain.
-- Every DIVERGENCE(<id>) marker has an entry in port/DIVERGENCES.md.
+- Every DIVERGENCE(<id>) marker has an entry in docs/port/DIVERGENCES.md.
 
 ## Fixes
 - lcms-core/src/lib.rs: shell test stubs_panic_with_owner referenced the now-implemented gamma-curve; retargeted to STUB(gamma-smooth) via ToneCurve::smooth.

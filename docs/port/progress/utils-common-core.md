@@ -1,11 +1,11 @@
 # utils-common-core
 
 Files:
-- `lcms-rs/lcms-std/src/cli/common.rs` (replaces `STUB(utils-*)`): the module of `lcms_std::cli::common`, with unit tests.
-- `lcms-rs/lcms-diff/c/shim_utils_common.c`: new shim. Includes `utils/common/vprf.c`, `utils/common/xgetopt.c` and `utils/transicc/transicc.c` (for the static `ComponentNames` and `SetRange`). printf/fprintf/vfprintf are redirected to capture buffers, and `exit` longjmps back to the wrapper that armed it.
-- `lcms-rs/lcms-diff/tests/utils_common_core.rs`: new differential test file (14 tests).
-- `lcms-rs/lcms-diff/build.rs`: one added line, `.include(root.join("utils").join("common"))`, so transicc.c can find `utils.h`. Nothing else in build.rs changed. Note that rustfmt was run on the file, and its output was the same apart from that line.
-- `port/DIVERGENCES.md`: new section `## utils-common-core`.
+- `lcms-std/src/cli/common.rs` (replaces `STUB(utils-*)`): the module of `lcms_std::cli::common`, with unit tests.
+- `lcms-diff/c/shim_utils_common.c`: new shim. Includes `utils/common/vprf.c`, `utils/common/xgetopt.c` and `utils/transicc/transicc.c` (for the static `ComponentNames` and `SetRange`). printf/fprintf/vfprintf are redirected to capture buffers, and `exit` longjmps back to the wrapper that armed it.
+- `lcms-diff/tests/utils_common_core.rs`: new differential test file (14 tests).
+- `lcms-diff/build.rs`: one added line, `.include(root.join("utils").join("common"))`, so transicc.c can find `utils.h`. Nothing else in build.rs changed. Note that rustfmt was run on the file, and its output was the same apart from that line.
+- `docs/port/DIVERGENCES.md`: new section `## utils-common-core`.
 
 Functions ported (C names):
 - `PixelTypeFromChanCount` -> `pixel_type_from_chan_count` (returns `Result<u32, FatalError>`).

@@ -1,6 +1,6 @@
 # pack16-generic report
 
-Files: lcms-rs/lcms-core/src/pack/pack16_generic.rs (replaced STUB), lcms-rs/lcms-diff/c/shim_pack.c (appended ref_Pack* wrappers), lcms-rs/lcms-diff/tests/pack16_generic.rs (new).
+Files: lcms-core/src/pack/pack16_generic.rs (replaced STUB), lcms-diff/c/shim_pack.c (appended ref_Pack* wrappers), lcms-diff/tests/pack16_generic.rs (new).
 
 Ported (cmspack.c): PackChunkyBytes -> pack_chunky_bytes, PackChunkyWords -> pack_chunky_words, PackPlanarBytes -> pack_planar_bytes, PackPlanarWords -> pack_planar_words.
 

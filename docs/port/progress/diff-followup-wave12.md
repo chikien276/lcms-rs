@@ -1,6 +1,6 @@
 # Follow-up: differential tests for wave-1/2 units
 
-Files added (lcms-rs/lcms-diff): tests/{core_fixed,core_half,core_md5,pixel_format,cgats_numeric,core_cfmt,mlu_codec}.rs;
+Files added (lcms-diff): tests/{core_fixed,core_half,core_md5,pixel_format,cgats_numeric,core_cfmt,mlu_codec}.rs;
 c/shim_fixed.c (inline helpers/macros of lcms2_internal.h), c/shim_types.c (generated TYPE_*/PT_* table + T_*/*_SH wrappers),
 c/shim_lut.c (cmslut.c statics FromFloatTo16/From16ToFloat), c/shim_named.c (cmsnamed.c statics strTo16/strFrom16/decodeUTF8/encodeUTF8),
 c/shim_cgats.c (xpow10/ParseFloatNumber/ReadReal on a memory source); wrappers LinearInterp/fclamp appended to c/shim_intrp.c.

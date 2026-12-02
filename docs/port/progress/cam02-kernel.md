@@ -1,6 +1,6 @@
 # cam02-kernel
 
-Files: lcms-rs/lcms-core/src/cam02.rs, lcms-rs/lcms-diff/c/shim_cam02.c (replaces src/cmscam02.c, exposes statics), lcms-rs/lcms-diff/tests/cam02_kernel.rs.
+Files: lcms-core/src/cam02.rs, lcms-diff/c/shim_cam02.c (replaces src/cmscam02.c, exposes statics), lcms-diff/tests/cam02_kernel.rs.
 
 Ported (15): compute_n, compute_z, computeNbb, computeFL, computeD, XYZtoCAT02, ChromaticAdaptation, CAT02toHPE, NonlinearCompression, ComputeCorrelates, InverseCorrelates, InverseNonlinearity, HPEtoCAT02, InverseChromaticAdaptation, CAT02toXYZ (snake_case, pub fns taking/returning `Cam02Color` by value). Types `Cam02Color`, `Cam02` (pub fields; cam02-api adds new/forward/reverse).
 

@@ -8,7 +8,7 @@ WebAssembly. The core library is `no_std` and is tested bit for bit against the 
 | Crate | What it is |
 |---|---|
 | `lcms-core` | The library: profiles, tag types, tone curves, pipelines, interpolation, transforms, rendering intents, black point compensation, CGATS, PostScript CSA/CRD. `#![no_std]` + `alloc`, no `unsafe` (except the optional `system-libm` FFI). |
-| `lcms-std` | File I/O, a system clock, an optional rayon scheduler (feature `threads`), and the logic of the `transicc`, `linkicc` and `psicc` tools (`lcms_std::cli`). The sample tools are examples. |
+| `lcms-std` | File I/O, a system clock, an optional rayon scheduler (feature `threads`), and the `transicc`, `linkicc` and `psicc` command-line tools. The sample tools are examples. |
 | `lcms-wasm` | A wasm-bindgen JavaScript API: `Profile`, `Transform`, `Cam02`, `It8`, `deltaE*`, `constants()`. |
 | `lcms-diff` | Test-only. Builds the C library from the `littlecms/` submodule and compares Rust against it. Never published. |
 | `fuzz` | cargo-fuzz targets. |
@@ -25,6 +25,16 @@ cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features
 ```
 
 The minimum supported Rust version is 1.81.
+
+The command-line tools take the same options as the C ones and give the same output:
+
+```sh
+cargo install --path lcms-std          # installs transicc, linkicc, psicc
+echo "255 0 0" | transicc -i'*sRGB' -o'*Lab' -n
+```
+
+Their logic is in `lcms_std::cli`, so they can also be called as library functions. psicc stamps a CRD's
+`% Created:` line in UTC where C uses local time.
 
 ## Testing
 

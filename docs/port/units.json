@@ -22,9 +22,9 @@
     "depends_on": [],
     "est_c_loc": 350,
     "spec_refs": [
-      "port/analysis/api-headers.md",
-      "port/analysis/cmslut.md",
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/api-headers.md",
+      "docs/port/analysis/cmslut.md",
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": "Type and trait skeleton only (bodies todo!()). Every other unit builds against it. Copy the signatures in PLAN.md section 3 verbatim."
   },
@@ -57,7 +57,7 @@
     ],
     "est_c_loc": 450,
     "spec_refs": [
-      "port/analysis/api-headers.md"
+      "docs/port/analysis/api-headers.md"
     ],
     "notes": "u32 newtypes with associated consts, never closed enums."
   },
@@ -109,10 +109,10 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/api-headers.md",
-      "port/analysis/cmsplugin.md",
-      "port/analysis/cmslut.md",
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/api-headers.md",
+      "docs/port/analysis/cmsplugin.md",
+      "docs/port/analysis/cmslut.md",
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": "The single home of every shared numeric helper. Copy the magic-number floor exactly. Use wrapping ops. Test exhaustively against the C build."
   },
@@ -137,10 +137,10 @@
     ],
     "est_c_loc": 150,
     "spec_refs": [
-      "port/analysis/cmsplugin.md",
-      "port/analysis/cmscgats-a.md",
-      "port/analysis/cmscgats-b.md",
-      "port/analysis/cmsps2.md"
+      "docs/port/analysis/cmsplugin.md",
+      "docs/port/analysis/cmscgats-a.md",
+      "docs/port/analysis/cmscgats-b.md",
+      "docs/port/analysis/cmsps2.md"
     ],
     "notes": "New code that replaces vsnprintf. Round-trip shortest digits plus C %g trimming rules. Test against snprintf with millions of random f64 values through lcms-diff."
   },
@@ -167,7 +167,7 @@
     ],
     "est_c_loc": 535,
     "spec_refs": [
-      "port/analysis/cmshalf.md"
+      "docs/port/analysis/cmshalf.md"
     ],
     "notes": "Generate the tables by script from the C source. Test all 65536 halves and a large f32 sample. Never use the half crate (C truncates)."
   },
@@ -193,7 +193,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+      "docs/port/analysis/cmsmd5-mtrx-wtpnt.md"
     ],
     "notes": ""
   },
@@ -220,10 +220,10 @@
     ],
     "est_c_loc": 0,
     "spec_refs": [
-      "port/analysis/api-headers.md",
-      "port/analysis/cmspack-b.md",
-      "port/analysis/cmsintrp.md",
-      "port/analysis/tests-misc.md"
+      "docs/port/analysis/api-headers.md",
+      "docs/port/analysis/cmspack-b.md",
+      "docs/port/analysis/cmsintrp.md",
+      "docs/port/analysis/tests-misc.md"
     ],
     "notes": "New infrastructure, no C port. Every later unit adds its tests here. The C sources are compiled unmodified."
   },
@@ -248,7 +248,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": ""
   },
@@ -273,7 +273,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/api-headers.md"
+      "docs/port/analysis/api-headers.md"
     ],
     "notes": "BYTES=0 means 8-byte double. Generate TYPE_* with a script from lcms2.h and assert equality with the C values in lcms-diff."
   },
@@ -309,8 +309,8 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/api-headers.md",
-      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+      "docs/port/analysis/api-headers.md",
+      "docs/port/analysis/cmsmd5-mtrx-wtpnt.md"
     ],
     "notes": ""
   },
@@ -339,7 +339,7 @@
     ],
     "est_c_loc": 160,
     "spec_refs": [
-      "port/analysis/cmserr.md"
+      "docs/port/analysis/cmserr.md"
     ],
     "notes": "cmsSignalError becomes Error construction plus an optional LogSink warning. The cap is 512 MiB (CMS_LARGE_FILE_SUPPORT is off in the reference build)."
   },
@@ -365,7 +365,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": ""
   },
@@ -391,7 +391,7 @@
     ],
     "est_c_loc": 290,
     "spec_refs": [
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": "Clamp the one-past-the-end node (PLAN decision D6)."
   },
@@ -435,7 +435,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmslut.md"
+      "docs/port/analysis/cmslut.md"
     ],
     "notes": "Constructors, getters, Clone/Drop only. The Evaluate* bodies are in lut-stage-eval-pcs."
   },
@@ -465,7 +465,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": "Pool is Vec<WChar=i32> with byte offsets, as in C. dup of an empty MLU returns None."
   },
@@ -488,7 +488,7 @@
     ],
     "est_c_loc": 180,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md"
+      "docs/port/analysis/cmscgats-a.md"
     ],
     "notes": ""
   },
@@ -522,7 +522,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": "Also hosts the shared glue that testcms2-c T1 duplicated. The memory plugin harness is dropped."
   },
@@ -556,7 +556,7 @@
     ],
     "est_c_loc": 176,
     "spec_refs": [
-      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+      "docs/port/analysis/cmsmd5-mtrx-wtpnt.md"
     ],
     "notes": ""
   },
@@ -594,9 +594,9 @@
     ],
     "est_c_loc": 430,
     "spec_refs": [
-      "port/analysis/cmsplugin.md",
-      "port/analysis/api-headers.md",
-      "port/analysis/cmserr.md"
+      "docs/port/analysis/cmsplugin.md",
+      "docs/port/analysis/api-headers.md",
+      "docs/port/analysis/cmserr.md"
     ],
     "notes": "Registries are Vec<Arc<dyn Trait>> (newest first). Single-slot: interpolator, scheduler, header. Built-in defaults stay in the owning module's static table and are searched after the plugins."
   },
@@ -630,7 +630,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": "Keep the u32 overflow checks and the truncating memory write."
   },
@@ -656,7 +656,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmspcs.md"
+      "docs/port/analysis/cmspcs.md"
     ],
     "notes": ""
   },
@@ -703,7 +703,7 @@
     ],
     "est_c_loc": 280,
     "spec_refs": [
-      "port/analysis/cmspcs.md"
+      "docs/port/analysis/cmspcs.md"
     ],
     "notes": ""
   },
@@ -739,7 +739,7 @@
     ],
     "est_c_loc": 370,
     "spec_refs": [
-      "port/analysis/cmscam02.md"
+      "docs/port/analysis/cmscam02.md"
     ],
     "notes": "Use the truncated pi 3.141592654."
   },
@@ -764,7 +764,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": "One generic recursive implementation over (table, domain, opta) slices."
   },
@@ -789,7 +789,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": ""
   },
@@ -817,7 +817,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": ""
   },
@@ -847,7 +847,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": "Keep prepend order and the order reversal on dup."
   },
@@ -895,7 +895,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmsalpha.md"
+      "docs/port/analysis/cmsalpha.md"
     ],
     "notes": ""
   },
@@ -926,8 +926,8 @@
     ],
     "est_c_loc": 120,
     "spec_refs": [
-      "port/analysis/cmspack-a.md",
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-a.md",
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": "Shared quick floor/saturate come from core-numeric. Formatter convention: fn(&TransformInfo, &mut [u16;16], &[u8] or &mut [u8], offset: usize, stride: u32) -> usize (new offset)."
   },
@@ -953,7 +953,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md"
+      "docs/port/analysis/cmscgats-a.md"
     ],
     "notes": "Copy the unsorted TabKeysCUBE order verbatim (bug-compatible binary search)."
   },
@@ -980,7 +980,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -1002,7 +1002,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -1048,8 +1048,8 @@
     ],
     "est_c_loc": 400,
     "spec_refs": [
-      "port/analysis/cmsplugin.md",
-      "port/analysis/api-headers.md"
+      "docs/port/analysis/cmsplugin.md",
+      "docs/port/analysis/api-headers.md"
     ],
     "notes": "_cmsReadFloat32Number: compare fabs as f64 against 1e20 and accept only zero/normal classes, storing the value before validating. Fixed-point math comes from core-numeric. _cmsIOPrintf keeps the 2047-byte limit and comma-to-period replacement."
   },
@@ -1080,7 +1080,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmspcs.md"
+      "docs/port/analysis/cmspcs.md"
     ],
     "notes": ""
   },
@@ -1111,7 +1111,7 @@
     ],
     "est_c_loc": 353,
     "spec_refs": [
-      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+      "docs/port/analysis/cmsmd5-mtrx-wtpnt.md"
     ],
     "notes": ""
   },
@@ -1135,7 +1135,7 @@
     ],
     "est_c_loc": 120,
     "spec_refs": [
-      "port/analysis/cmscam02.md"
+      "docs/port/analysis/cmscam02.md"
     ],
     "notes": "Keep the D_CALCULATE == -1.0 sentinel. Done becomes Drop."
   },
@@ -1170,7 +1170,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmssm.md"
+      "docs/port/analysis/cmssm.md"
     ],
     "notes": "The #if 0 VRML dump is not ported."
   },
@@ -1198,7 +1198,7 @@
     ],
     "est_c_loc": 290,
     "spec_refs": [
-      "port/analysis/cmsintrp.md"
+      "docs/port/analysis/cmsintrp.md"
     ],
     "notes": "Keep the nIn>=4 && nOut>=128 rejection. Reject nSamples==0 with Err."
   },
@@ -1230,7 +1230,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsgamma.md"
+      "docs/port/analysis/cmsgamma.md"
     ],
     "notes": ""
   },
@@ -1257,7 +1257,7 @@
     ],
     "est_c_loc": 110,
     "spec_refs": [
-      "port/analysis/cmsnamed.md"
+      "docs/port/analysis/cmsnamed.md"
     ],
     "notes": ""
   },
@@ -1292,7 +1292,7 @@
     ],
     "est_c_loc": 340,
     "spec_refs": [
-      "port/analysis/cmsalpha.md"
+      "docs/port/analysis/cmsalpha.md"
     ],
     "notes": "Merges alpha_quantize, alpha_layout and alpha_handle_extra."
   },
@@ -1343,7 +1343,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmspack-a.md"
+      "docs/port/analysis/cmspack-a.md"
     ],
     "notes": ""
   },
@@ -1369,7 +1369,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmspack-a.md"
+      "docs/port/analysis/cmspack-a.md"
     ],
     "notes": "Premul with Extra==0: do not read out of bounds. Treat alpha as 0xFFFF and document."
   },
@@ -1397,7 +1397,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmspack-a.md"
+      "docs/port/analysis/cmspack-a.md"
     ],
     "notes": ""
   },
@@ -1430,7 +1430,7 @@
     ],
     "est_c_loc": 430,
     "spec_refs": [
-      "port/analysis/cmspack-a.md"
+      "docs/port/analysis/cmspack-a.md"
     ],
     "notes": ""
   },
@@ -1454,7 +1454,7 @@
     ],
     "est_c_loc": 310,
     "spec_refs": [
-      "port/analysis/cmspack-a.md"
+      "docs/port/analysis/cmspack-a.md"
     ],
     "notes": "Premul multiply with the alpha read back from the output buffer. SwapFirst rotate of the output."
   },
@@ -1490,8 +1490,8 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmspack-a.md",
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-a.md",
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": "Pack4BytesReverse is claimed by both the cmspack-a and cmspack-b analyses. It is assigned here."
   },
@@ -1527,7 +1527,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": ""
   },
@@ -1559,7 +1559,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": ""
   },
@@ -1586,7 +1586,7 @@
     ],
     "est_c_loc": 235,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": "Keep the Reverse = maximum - v/maximum quirk and the swap1 memmove rotate."
   },
@@ -1610,7 +1610,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": ""
   },
@@ -1637,7 +1637,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": ""
   },
@@ -1662,7 +1662,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": ""
   },
@@ -1696,8 +1696,8 @@
     ],
     "est_c_loc": 160,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md",
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-a.md",
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": "satoi is claimed by both cmscgats analyses. It is assigned here. Emulate glibc atoi on the 64-bit host (long, then truncate to int)."
   },
@@ -1729,7 +1729,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": "Fix the off-by-one in getters (n == TagCount returns None) and record it as a documented divergence."
   },
@@ -1758,7 +1758,7 @@
     ],
     "est_c_loc": 130,
     "spec_refs": [
-      "port/analysis/cmscnvrt.md"
+      "docs/port/analysis/cmscnvrt.md"
     ],
     "notes": "The DefaultIntents table lives in black-preserve-k-plane (it references all built-in linkers). Use STUB until then."
   },
@@ -1797,7 +1797,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsgamma.md"
+      "docs/port/analysis/cmsgamma.md"
     ],
     "notes": "Reject an unknown parametric type with Err at build time (documented divergence)."
   },
@@ -1832,7 +1832,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmslut.md"
+      "docs/port/analysis/cmslut.md"
     ],
     "notes": "Table stored as Arc<[u16]>/Arc<[f32]> (decision D5)."
   },
@@ -1869,7 +1869,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": "Table order matters. Keep the OPTIMIZED rows even though they are unreachable."
   },
@@ -1893,7 +1893,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md"
+      "docs/port/analysis/cmscgats-a.md"
     ],
     "notes": ""
   },
@@ -1926,7 +1926,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md"
+      "docs/port/analysis/cmscgats-a.md"
     ],
     "notes": ""
   },
@@ -1958,7 +1958,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": ""
   },
@@ -1987,7 +1987,7 @@
     ],
     "est_c_loc": 140,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": ""
   },
@@ -2024,7 +2024,7 @@
     ],
     "est_c_loc": 370,
     "spec_refs": [
-      "port/analysis/cmsps2.md"
+      "docs/port/analysis/cmsps2.md"
     ],
     "notes": "Merges ps2_writer_fmt and ps2_static_emit. The column counter is writer state. The clock is injected."
   },
@@ -2058,7 +2058,7 @@
     ],
     "est_c_loc": 160,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -2087,7 +2087,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -2115,7 +2115,7 @@
     ],
     "est_c_loc": 180,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -2151,7 +2151,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/tests-misc.md"
+      "docs/port/analysis/tests-misc.md"
     ],
     "notes": ""
   },
@@ -2179,7 +2179,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmsgamma.md"
+      "docs/port/analysis/cmsgamma.md"
     ],
     "notes": "Merges G3 and G4. Keep the loop-carried stale a/b. cmsEstimateGamma accumulation order matters."
   },
@@ -2215,7 +2215,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmslut.md"
+      "docs/port/analysis/cmslut.md"
     ],
     "notes": ""
   },
@@ -2246,7 +2246,7 @@
     ],
     "est_c_loc": 150,
     "spec_refs": [
-      "port/analysis/cmspack-b.md"
+      "docs/port/analysis/cmspack-b.md"
     ],
     "notes": "cmsFormatterFor*OfProfile need Profile header getters (io0-profile-struct). Stub them if needed."
   },
@@ -2285,8 +2285,8 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmscgats-a.md",
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-a.md",
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": "AllocateDataFormat, GetDataFormat and cmsIT8GetPropertyMulti are claimed by both cmscgats analyses. They are assigned here. AllocChunk, AllocBigBlock and AllocString are dropped."
   },
@@ -2314,7 +2314,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": ""
   },
@@ -2340,7 +2340,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": "U16Fixed16 write uses the floor(v*65536+0.5) cast. Out-of-range values saturate (D9)."
   },
@@ -2365,7 +2365,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": ""
   },
@@ -2387,8 +2387,8 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md",
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-a.md",
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Must support the phantom Tell-8 base when the dictionary calls it."
   },
@@ -2413,7 +2413,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": ""
   },
@@ -2436,7 +2436,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md"
+      "docs/port/analysis/cmstypes-b.md"
     ],
     "notes": ""
   },
@@ -2464,8 +2464,8 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md",
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-b.md",
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Type_ViewingConditions_Dup/Free are claimed by both cmstypes-b and cmstypes-c. They are assigned here. Emulate size_t arithmetic as u64."
   },
@@ -2495,7 +2495,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": ""
   },
@@ -2520,7 +2520,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": ""
   },
@@ -2550,7 +2550,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Type_MHC2_Write leaves the io position after the offsets. Replicate it."
   },
@@ -2577,7 +2577,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Descriptors reference DecideType fns by path. Use STUB if the owner is not done yet."
   },
@@ -2603,7 +2603,7 @@
     ],
     "est_c_loc": 150,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Mechanism plus an empty SUPPORTED_TAG_TYPES table in registry.rs. Each handler unit appends its own rows in C table order (row positions are pre-numbered in comments by this unit)."
   },
@@ -2630,7 +2630,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": ""
   },
@@ -2662,7 +2662,7 @@
     ],
     "est_c_loc": 280,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -2684,7 +2684,7 @@
     ],
     "est_c_loc": 160,
     "spec_refs": [
-      "port/analysis/cmsgamma.md"
+      "docs/port/analysis/cmsgamma.md"
     ],
     "notes": "Strict f32 operation order, 1-based arrays."
   },
@@ -2724,7 +2724,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmslut.md"
+      "docs/port/analysis/cmslut.md"
     ],
     "notes": "InsertStage must accept the gamut-check channel-count mismatch, as C does (see cmsgmt). Dup drops an optimized eval that is not duplicable."
   },
@@ -2771,7 +2771,7 @@
     ],
     "est_c_loc": 390,
     "spec_refs": [
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": "Number formatting goes through core-cfmt. Keep the EnumPropertyMulti repeat-first-subkey bug (D14)."
   },
@@ -2800,7 +2800,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md"
+      "docs/port/analysis/cmstypes-b.md"
     ],
     "notes": ""
   },
@@ -2825,7 +2825,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": ""
   },
@@ -2859,7 +2859,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": ""
   },
@@ -2891,7 +2891,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": "Add a cycle guard (depth 100) when following linked tags."
   },
@@ -2919,7 +2919,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmsps2.md"
+      "docs/port/analysis/cmsps2.md"
     ],
     "notes": ""
   },
@@ -2955,7 +2955,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -2986,7 +2986,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -3009,7 +3009,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -3033,7 +3033,7 @@
     ],
     "est_c_loc": 140,
     "spec_refs": [
-      "port/analysis/cmslut.md"
+      "docs/port/analysis/cmslut.md"
     ],
     "notes": "Copy the hint before writing the result. The caller passes the same buffer for both."
   },
@@ -3060,7 +3060,7 @@
     ],
     "est_c_loc": 240,
     "spec_refs": [
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": "Keep the 4094-byte Writef truncation. cmsIT8SaveToFile is in std-file-io."
   },
@@ -3090,7 +3090,7 @@
     ],
     "est_c_loc": 410,
     "spec_refs": [
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": ""
   },
@@ -3120,8 +3120,8 @@
     ],
     "est_c_loc": 310,
     "spec_refs": [
-      "port/analysis/cmstypes-a.md",
-      "port/analysis/cmstypes-b.md"
+      "docs/port/analysis/cmstypes-a.md",
+      "docs/port/analysis/cmstypes-b.md"
     ],
     "notes": "Merges cmstypes_a_lut8 helpers with cmstypes-b lut_common. uipow is claimed by both and is assigned here."
   },
@@ -3152,7 +3152,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "The MPE registry was moved here from U7_type_registry so the dependency graph has no cycle."
   },
@@ -3176,7 +3176,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmstypes-c.md"
+      "docs/port/analysis/cmstypes-c.md"
     ],
     "notes": "Keep the bug-compatible Length computation when the DisplayValue column is absent."
   },
@@ -3201,7 +3201,7 @@
     ],
     "est_c_loc": 380,
     "spec_refs": [
-      "port/analysis/cmsio0.md"
+      "docs/port/analysis/cmsio0.md"
     ],
     "notes": "read_tag(&self) -> Result<Option<Arc<TagValue>>> using a per-slot OnceCell. write_tag(&mut self)."
   },
@@ -3229,7 +3229,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3264,7 +3264,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3314,7 +3314,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmsxform.md"
+      "docs/port/analysis/cmsxform.md"
     ],
     "notes": "Alarm codes and adaptation state are atomics in the Context, read at run time as in C (D3)."
   },
@@ -3342,7 +3342,7 @@
     ],
     "est_c_loc": 280,
     "spec_refs": [
-      "port/analysis/cmscnvrt.md"
+      "docs/port/analysis/cmscnvrt.md"
     ],
     "notes": ""
   },
@@ -3377,7 +3377,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": "Check4StageLUT moved to test-pipeline-chains (it was listed twice)."
   },
@@ -3403,7 +3403,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": ""
   },
@@ -3431,8 +3431,8 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md",
-      "port/analysis/cmstypes-a.md"
+      "docs/port/analysis/cmstypes-b.md",
+      "docs/port/analysis/cmstypes-a.md"
     ],
     "notes": "Type_LUT8_Read is claimed by both cmstypes-a and cmstypes-b. It is assigned here. Writing a float CLUT returns Err(NotSuitable)."
   },
@@ -3458,7 +3458,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md"
+      "docs/port/analysis/cmstypes-b.md"
     ],
     "notes": ""
   },
@@ -3486,8 +3486,8 @@
     ],
     "est_c_loc": 415,
     "spec_refs": [
-      "port/analysis/cmsio0.md",
-      "port/analysis/cmsmd5-mtrx-wtpnt.md"
+      "docs/port/analysis/cmsio0.md",
+      "docs/port/analysis/cmsmd5-mtrx-wtpnt.md"
     ],
     "notes": "Save serializes through &self plus scratch state, so neither save nor MD5 needs the Keep snapshot. md5_profile_id was folded in here."
   },
@@ -3521,7 +3521,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmsio1.md"
+      "docs/port/analysis/cmsio1.md"
     ],
     "notes": ""
   },
@@ -3546,7 +3546,7 @@
     ],
     "est_c_loc": 110,
     "spec_refs": [
-      "port/analysis/cmsio1.md"
+      "docs/port/analysis/cmsio1.md"
     ],
     "notes": ""
   },
@@ -3570,7 +3570,7 @@
     ],
     "est_c_loc": 140,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3597,7 +3597,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": "PatchLUT runs on the owned table before it is wrapped in Arc (D5)."
   },
@@ -3618,7 +3618,7 @@
     ],
     "est_c_loc": 125,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3644,7 +3644,7 @@
     ],
     "est_c_loc": 130,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": "The order of the built-in optimizer list is load-bearing. It references the four built-in optimizers through STUB() until their units land."
   },
@@ -3680,7 +3680,7 @@
     ],
     "est_c_loc": 420,
     "spec_refs": [
-      "port/analysis/cmsxform.md"
+      "docs/port/analysis/cmsxform.md"
     ],
     "notes": "The cache is a per-call local seeded from the transform's cached value at creation. _cmsTransform2toTransformAdaptor is dropped. [Dependency on excluded GPL units ['threaded-split'] removed; do not port plugin code.]"
   },
@@ -3706,7 +3706,7 @@
     ],
     "est_c_loc": 175,
     "spec_refs": [
-      "port/analysis/cmsvirt.md"
+      "docs/port/analysis/cmsvirt.md"
     ],
     "notes": ""
   },
@@ -3729,7 +3729,7 @@
     ],
     "est_c_loc": 165,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": ""
   },
@@ -3760,7 +3760,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -3786,7 +3786,7 @@
     ],
     "est_c_loc": 350,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -3826,7 +3826,7 @@
     ],
     "est_c_loc": 450,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -3855,7 +3855,7 @@
     ],
     "est_c_loc": 380,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -3877,7 +3877,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmstypes-b.md"
+      "docs/port/analysis/cmstypes-b.md"
     ],
     "notes": ""
   },
@@ -3903,7 +3903,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmsio1.md"
+      "docs/port/analysis/cmsio1.md"
     ],
     "notes": ""
   },
@@ -3924,7 +3924,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3946,7 +3946,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -3974,7 +3974,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmsopt.md"
+      "docs/port/analysis/cmsopt.md"
     ],
     "notes": ""
   },
@@ -4002,7 +4002,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsxform.md"
+      "docs/port/analysis/cmsxform.md"
     ],
     "notes": ""
   },
@@ -4033,7 +4033,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsvirt.md"
+      "docs/port/analysis/cmsvirt.md"
     ],
     "notes": ""
   },
@@ -4054,7 +4054,7 @@
     ],
     "est_c_loc": 120,
     "spec_refs": [
-      "port/analysis/cmsvirt.md"
+      "docs/port/analysis/cmsvirt.md"
     ],
     "notes": ""
   },
@@ -4096,9 +4096,9 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsio0.md",
-      "port/analysis/cmserr.md",
-      "port/analysis/cmscgats-b.md"
+      "docs/port/analysis/cmsio0.md",
+      "docs/port/analysis/cmserr.md",
+      "docs/port/analysis/cmscgats-b.md"
     ],
     "notes": ""
   },
@@ -4131,7 +4131,7 @@
     ],
     "est_c_loc": 420,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4159,7 +4159,7 @@
     ],
     "est_c_loc": 400,
     "spec_refs": [
-      "port/analysis/cmsio1.md"
+      "docs/port/analysis/cmsio1.md"
     ],
     "notes": "Keep the C inconsistencies (devicelink float fallback, Intent > 3)."
   },
@@ -4206,7 +4206,7 @@
     ],
     "est_c_loc": 580,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": "Merges T5 and T6. Large, but repetitive."
   },
@@ -4229,7 +4229,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4254,7 +4254,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmscnvrt.md"
+      "docs/port/analysis/cmscnvrt.md"
     ],
     "notes": "BPC calls samp::detect_*_black_point through STUB(bp-detect) until bp-detect is done."
   },
@@ -4283,7 +4283,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/cmsxform.md"
+      "docs/port/analysis/cmsxform.md"
     ],
     "notes": "The gamut check pipeline goes through STUB(gmt-gamut-check) until that unit is done."
   },
@@ -4308,7 +4308,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/cmsgmt.md"
+      "docs/port/analysis/cmsgmt.md"
     ],
     "notes": ""
   },
@@ -4335,7 +4335,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsgmt.md"
+      "docs/port/analysis/cmsgmt.md"
     ],
     "notes": ""
   },
@@ -4362,7 +4362,7 @@
     ],
     "est_c_loc": 260,
     "spec_refs": [
-      "port/analysis/cmssamp.md"
+      "docs/port/analysis/cmssamp.md"
     ],
     "notes": ""
   },
@@ -4389,7 +4389,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsvirt.md"
+      "docs/port/analysis/cmsvirt.md"
     ],
     "notes": "Clamp the ink limit and continue as C does. If WhitePointFromTemp fails, return Err."
   },
@@ -4417,7 +4417,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/cmsvirt.md"
+      "docs/port/analysis/cmsvirt.md"
     ],
     "notes": ""
   },
@@ -4450,7 +4450,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -4485,7 +4485,7 @@
     ],
     "est_c_loc": 360,
     "spec_refs": [
-      "port/analysis/testcms2-a.md"
+      "docs/port/analysis/testcms2-a.md"
     ],
     "notes": "Uses in-memory profiles. The file variants go in lcms-std tests."
   },
@@ -4512,7 +4512,7 @@
     ],
     "est_c_loc": 240,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4538,7 +4538,7 @@
     ],
     "est_c_loc": 170,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": "Assert on Err results, not on error counts."
   },
@@ -4565,7 +4565,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4599,7 +4599,7 @@
     ],
     "est_c_loc": 650,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": "criterion benches in lcms-std/benches. Low priority."
   },
@@ -4628,7 +4628,7 @@
     ],
     "est_c_loc": 320,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": ""
   },
@@ -4652,7 +4652,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/cmsgmt.md"
+      "docs/port/analysis/cmsgmt.md"
     ],
     "notes": ""
   },
@@ -4674,7 +4674,7 @@
     ],
     "est_c_loc": 340,
     "spec_refs": [
-      "port/analysis/cmssamp.md"
+      "docs/port/analysis/cmssamp.md"
     ],
     "notes": "The CMS_USE_PROFILE_BLACK_POINT_TAG feature is off by default."
   },
@@ -4699,7 +4699,7 @@
     ],
     "est_c_loc": 190,
     "spec_refs": [
-      "port/analysis/cmscnvrt.md"
+      "docs/port/analysis/cmscnvrt.md"
     ],
     "notes": ""
   },
@@ -4728,7 +4728,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -4754,7 +4754,7 @@
     ],
     "est_c_loc": 350,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": "Copy the rounding and printf snippets exactly. Golden-compare stdout with C transicc."
   },
@@ -4783,7 +4783,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4811,7 +4811,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": ""
   },
@@ -4842,7 +4842,7 @@
     ],
     "est_c_loc": 520,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -4877,7 +4877,7 @@
     ],
     "est_c_loc": 450,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -4910,7 +4910,7 @@
     ],
     "est_c_loc": 380,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": ""
   },
@@ -4936,7 +4936,7 @@
     ],
     "est_c_loc": 220,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": ""
   },
@@ -4967,7 +4967,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": ""
   },
@@ -4990,7 +4990,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": "Write counts 1/3/5 must match. The Rust save path makes the same passes."
   },
@@ -5016,7 +5016,7 @@
     ],
     "est_c_loc": 290,
     "spec_refs": [
-      "port/analysis/cmscnvrt.md"
+      "docs/port/analysis/cmscnvrt.md"
     ],
     "notes": "Keep the debug-only ColorimetricLab/BlackPreservingLab transforms for failure parity (D15). Also owns the DefaultIntents static table."
   },
@@ -5045,7 +5045,7 @@
     ],
     "est_c_loc": 270,
     "spec_refs": [
-      "port/analysis/cmsps2.md"
+      "docs/port/analysis/cmsps2.md"
     ],
     "notes": ""
   },
@@ -5069,7 +5069,7 @@
     ],
     "est_c_loc": 350,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -5094,7 +5094,7 @@
     ],
     "est_c_loc": 350,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -5126,7 +5126,7 @@
     ],
     "est_c_loc": 380,
     "spec_refs": [
-      "port/analysis/utils-samples.md"
+      "docs/port/analysis/utils-samples.md"
     ],
     "notes": "Only the v2-API samples. lcms1 samples are dropped."
   },
@@ -5164,7 +5164,7 @@
     ],
     "est_c_loc": 420,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -5191,7 +5191,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -5217,7 +5217,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/cmsps2.md"
+      "docs/port/analysis/cmsps2.md"
     ],
     "notes": ""
   },
@@ -5244,7 +5244,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -5270,7 +5270,7 @@
     ],
     "est_c_loc": 330,
     "spec_refs": [
-      "port/analysis/testcms2-b.md"
+      "docs/port/analysis/testcms2-b.md"
     ],
     "notes": "CheckKPlaneBlackPreserving is in both testcms2-b and testcms2-c. It is assigned here."
   },
@@ -5299,7 +5299,7 @@
     ],
     "est_c_loc": 300,
     "spec_refs": [
-      "port/analysis/testplugin.md"
+      "docs/port/analysis/testplugin.md"
     ],
     "notes": ""
   },
@@ -5334,7 +5334,7 @@
     ],
     "est_c_loc": 0,
     "spec_refs": [
-      "port/analysis/api-headers.md"
+      "docs/port/analysis/api-headers.md"
     ],
     "notes": "New glue code. Keep the API surface small and stable, as defined in PLAN.md section 2.3. DECISION 2026-12-01: idiomatic JS naming (camelCase, classes like Profile/Transform with fromBytes/new), no C-name aliases."
   },
@@ -5360,7 +5360,7 @@
     ],
     "est_c_loc": 230,
     "spec_refs": [
-      "port/analysis/utils-cli.md"
+      "docs/port/analysis/utils-cli.md"
     ],
     "notes": ""
   },
@@ -5390,7 +5390,7 @@
     ],
     "est_c_loc": 310,
     "spec_refs": [
-      "port/analysis/testcms2-c.md"
+      "docs/port/analysis/testcms2-c.md"
     ],
     "notes": ""
   },
@@ -5424,7 +5424,7 @@
     ],
     "est_c_loc": 200,
     "spec_refs": [
-      "port/analysis/tests-misc.md"
+      "docs/port/analysis/tests-misc.md"
     ],
     "notes": ""
   },
@@ -5451,7 +5451,7 @@
     ],
     "est_c_loc": 250,
     "spec_refs": [
-      "port/analysis/tests-misc.md"
+      "docs/port/analysis/tests-misc.md"
     ],
     "notes": "Reads the directory in LCMS_ZOO_DIR. Skipped when the variable is unset.",
     "excluded": "Skipped by user decision 2026-12-01 (no ZOO corpus)"

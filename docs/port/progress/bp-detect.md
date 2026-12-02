@@ -1,6 +1,6 @@
 # bp-detect
 
-Files: lcms-rs/lcms-core/src/samp/detect.rs (new), samp/mod.rs (`pub mod detect`), lcms-rs/lcms-diff/tests/bp_detect.rs (new). Un-ignored STUB(bp-detect) tests in testbed_profile_builders.rs, testbed_formatters_float_half.rs, icc_link.rs, gmt_detect.rs, bench_speed.rs; bp_helpers.rs no longer skips v4 perceptual/saturation combos.
+Files: lcms-core/src/samp/detect.rs (new), samp/mod.rs (`pub mod detect`), lcms-diff/tests/bp_detect.rs (new). Un-ignored STUB(bp-detect) tests in testbed_profile_builders.rs, testbed_formatters_float_half.rs, icc_link.rs, gmt_detect.rs, bench_speed.rs; bp_helpers.rs no longer skips v4 perceptual/saturation combos.
 
 Ported: cmsDetectBlackPoint, cmsDetectDestinationBlackPoint (as `(bool, CieXyz)` returning functions).
 Tests: bp_detect.rs (2 diff tests: 12 profile kinds x 6 intents x 2 flags, bit-exact). Previously ignored tests now pass in release (bench_speed, icc_link, gmt_detect, testbed_*, xform_create, gmt_ktone, bp_helpers).

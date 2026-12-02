@@ -1,8 +1,8 @@
 # pcs-colorspace-tables report
 
 ## Files
-- `lcms-rs/lcms-core/src/pcs/spaces.rs` (replaced the STUB header with the implementation and unit tests).
-- `lcms-rs/lcms-diff/tests/pcs_spaces.rs` (new differential test file, no shim TU needed).
+- `lcms-core/src/pcs/spaces.rs` (replaced the STUB header with the implementation and unit tests).
+- `lcms-diff/tests/pcs_spaces.rs` (new differential test file, no shim TU needed).
 - No other files touched. `pcs/mod.rs` already had `pub mod spaces;`. No DIVERGENCE entries were added.
 
 ## C functions ported (src/cmspcs.c)

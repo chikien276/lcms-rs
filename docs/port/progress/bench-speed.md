@@ -1,14 +1,14 @@
 # bench-speed
 
-Unit: `bench-speed` (wave 14, module `lcms-std/benches`). Source: `testbed/testcms2.c` lines 9062-9727 (`SpeedTest*`, `CreateCurves`, `TitlePerformance`, `PrintPerformance`, `SpeedTest` driver). Spec: `port/analysis/testcms2-c.md`, section 2 and section 6 (T8). Depends on `test-registry-fixtures` (done) and `xform-create` (done).
+Unit: `bench-speed` (wave 14, module `lcms-std/benches`). Source: `testbed/testcms2.c` lines 9062-9727 (`SpeedTest*`, `CreateCurves`, `TitlePerformance`, `PrintPerformance`, `SpeedTest` driver). Spec: `docs/port/analysis/testcms2-c.md`, section 2 and section 6 (T8). Depends on `test-registry-fixtures` (done) and `xform-create` (done).
 
 ## Files
-- `lcms-rs/lcms-std/benches/speed.rs` (new): criterion harness, `harness = false`. One benchmark per row of the C driver, in C order. The transform is built outside the timed loop. The timed loop is `apply_in_place` on the whole buffer, the C `cmsDoTransform(x, In, In, n)`. Throughput is reported in pixels per second.
-- `lcms-rs/lcms-std/benches/support/workloads.rs` (new): shared by the bench and the differential tests (`#[path]` include, no criterion dependency). Holds the 27-row scenario table, the nine input loops, the built-in profile builders (`Create_AboveRGB`, `Create_Gray22/30`, `Create_GrayLab`, `CreateCurves`), the BPC rule, and `build_transform`.
-- `lcms-rs/lcms-std/Cargo.toml`: dev-dependency `criterion` 0.7 (`default-features = false`, `cargo_bench_support`), and `[[bench]] name = "speed", harness = false`.
-- `lcms-rs/lcms-diff/c/shim_speed.c` (new): `ref_speed_fill` (the C input loops, copied line for line, with the stride as a parameter), `ref_speed_inplace` (`cmsCreateTransform` with `cmsFLAGS_NOCACHE` and `cmsDoTransform(x, buf, buf, n)`), `ref_speed_create_curves`, `ref_speed_roundtrip` (save to memory and reopen, as `OneVirtual` does). It does not include `testcms2.c`, because that would duplicate non-static symbols that `shim_profile_creation.c` already brings in. The built-ins come from the existing `shim_pb_create`.
-- `lcms-rs/lcms-diff/tests/bench_speed.rs` (new): differential tests.
-- `port/progress/bench-speed.md` (this file).
+- `lcms-std/benches/speed.rs` (new): criterion harness, `harness = false`. One benchmark per row of the C driver, in C order. The transform is built outside the timed loop. The timed loop is `apply_in_place` on the whole buffer, the C `cmsDoTransform(x, In, In, n)`. Throughput is reported in pixels per second.
+- `lcms-std/benches/support/workloads.rs` (new): shared by the bench and the differential tests (`#[path]` include, no criterion dependency). Holds the 27-row scenario table, the nine input loops, the built-in profile builders (`Create_AboveRGB`, `Create_Gray22/30`, `Create_GrayLab`, `CreateCurves`), the BPC rule, and `build_transform`.
+- `lcms-std/Cargo.toml`: dev-dependency `criterion` 0.7 (`default-features = false`, `cargo_bench_support`), and `[[bench]] name = "speed", harness = false`.
+- `lcms-diff/c/shim_speed.c` (new): `ref_speed_fill` (the C input loops, copied line for line, with the stride as a parameter), `ref_speed_inplace` (`cmsCreateTransform` with `cmsFLAGS_NOCACHE` and `cmsDoTransform(x, buf, buf, n)`), `ref_speed_create_curves`, `ref_speed_roundtrip` (save to memory and reopen, as `OneVirtual` does). It does not include `testcms2.c`, because that would duplicate non-static symbols that `shim_profile_creation.c` already brings in. The built-ins come from the existing `shim_pb_create`.
+- `lcms-diff/tests/bench_speed.rs` (new): differential tests.
+- `docs/port/progress/bench-speed.md` (this file).
 - `Cargo.lock`: changed by the criterion dependency tree.
 
 ## Functions ported (C names)

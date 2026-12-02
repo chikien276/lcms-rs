@@ -1,5 +1,5 @@
 # io0-version
-Files: lcms-rs/lcms-core/src/profile/version.rs, lcms-rs/lcms-diff/c/shim_io0_version.c (replaces src/cmsio0.c in the C build; any other unit needing static cmsio0.c helpers must add wrappers there), lcms-rs/lcms-diff/tests/io0_version.rs.
+Files: lcms-core/src/profile/version.rs, lcms-diff/c/shim_io0_version.c (replaces src/cmsio0.c in the C build; any other unit needing static cmsio0.c helpers must add wrappers there), lcms-diff/tests/io0_version.rs.
 Ported: BaseToBase (base_to_base), cmsSetProfileVersion/cmsGetProfileVersion (Profile::set_version/version), _validatedVersion (validated_version([u8;4]) -> host u32), validDeviceClass, SupportedICCVersion, ReadHeaderPlugin, WriteHeaderPlugin (pub(crate), for io0-header-rw / io0-save).
 Tests: 5 unit tests, 7 diff tests (exhaustive BaseToBase 0..200k, exhaustive _validatedVersion over 2 bytes x 3 reserved patterns, version sweep 0..99.99, proptest Get over any u32). All pass.
 Notes: no FIDELITY/DIVERGENCE. (u32)floor() out-of-range casts saturate in Rust (UB in C). STUBs: none created/resolved (version.rs was an empty stub marker).

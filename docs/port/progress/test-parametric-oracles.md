@@ -1,6 +1,6 @@
 # test-parametric-oracles report
 
-Files: lcms-rs/lcms-core/tests/parametric_oracles.rs, lcms-rs/lcms-diff/tests/testbed_parametric_oracles.rs.
+Files: lcms-core/tests/parametric_oracles.rs, lcms-diff/tests/testbed_parametric_oracles.rs.
 
 Ported (testcms2.c): Gamma, CIE122, IEC61966_3, IEC61966_21, param_5..8, sigmoidal, CheckSingleParametric, CheckParametricToneCurves (types 1-8, 108, exact C params). Oracles evaluate in f64 via libm pow/log10 and cast to f32.
 

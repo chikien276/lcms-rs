@@ -1,10 +1,10 @@
 # opt-evaluators-basic
 
 Files:
-- lcms-rs/lcms-core/src/opt/eval.rs (implemented; STUB removed)
-- lcms-rs/lcms-diff/c/shim_opt.c (shared with opt-simple: appended a section, nothing else touched)
-- lcms-rs/lcms-diff/tests/opt_eval.rs (new)
-- port/DIVERGENCES.md (appended section opt-evaluators-basic)
+- lcms-core/src/opt/eval.rs (implemented; STUB removed)
+- lcms-diff/c/shim_opt.c (shared with opt-simple: appended a section, nothing else touched)
+- lcms-diff/tests/opt_eval.rs (new)
+- docs/port/DIVERGENCES.md (appended section opt-evaluators-basic)
 
 Ported (src/cmsopt.c): Eval16nop1D (the `None` curve slot of Prelin16), CLUTEval16 (OptEval::Clut), PrelinEval16,
 PrelinOpt16alloc, PrelinOpt16free (Drop), Prelin16dup (Clone), CurvesAlloc, CurvesFree (Drop), CurvesDup (Clone),
@@ -38,7 +38,7 @@ STUBs: none created. STUB(opt-evaluators-basic) markers in eval.rs and opt/mod.r
 Open issues:
 - lut-pipeline (not this unit): Pipeline::dup drops an optimized evaluator whose box_clone returns None. C keeps it (see
   DIVERGENCES.md, opt-evaluators-basic note). No current OptEval variant returns None, so nothing is affected today.
-- shim_opt.c is shared with opt-simple. Keep one `#include "../../../src/cmsopt.c"` in that file.
+- shim_opt.c is shared with opt-simple. Keep one `#include "../../littlecms/src/cmsopt.c"` in that file.
 
 ## Review
 Reviewed eval.rs line by line against cmsopt.c (Eval16nop1D, PrelinEval16, PrelinOpt16alloc/free, Prelin16dup, CLUTEval16, CurvesAlloc/Free/Dup, FastEvaluateCurves8/16, FastIdentity16, IsDegenerated, AllCurvesAreLinear). Logic, constants and branch order match; no unsafe, no_std OK, no STUB markers left; divergences are recorded. Minor non-issue: Curves16Data::alloc rejects 0 curves/elements (C would allow an empty set). Ran: workspace build OK, wasm32 build OK, core opt::eval tests 8/8, lcms-diff opt_eval 9/9 (release). No changes needed.

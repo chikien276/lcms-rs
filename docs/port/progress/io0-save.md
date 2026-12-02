@@ -1,5 +1,5 @@
 # io0-save report
-Files: lcms-core/src/profile/save.rs (SaveTags, SetLinks, cmsSaveProfileToIOhandler, cmsSaveProfileToMem, cmsCloseProfile core, cmsMD5computeID), profile/header.rs (added `write_header_dir`, `write_header` delegates), lcms-diff/tests/io0_save.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/profile/save.rs (SaveTags, SetLinks, cmsSaveProfileToIOhandler, cmsSaveProfileToMem, cmsCloseProfile core, cmsMD5computeID), profile/header.rs (added `write_header_dir`, `write_header` delegates), lcms-diff/tests/io0_save.rs, docs/port/DIVERGENCES.md.
 Tests: 3 unit tests in save.rs, 7 diff tests (testbed unmodified copy, read-all-then-save, short buffer truncation, MD5 ID + header restore, built placeholder profile with raw/link/delete/version change, open-modify-save) all pass in release; byte-exact vs C (date normalised for placeholder profiles).
 Notes: read-all test skips profiles with mAB/mBA tags (lutv4 handler not ported yet by another unit). Save is &self (see DIVERGENCES). STUB(io0-save) resolved: save_to_vec, save_to_io, compute_md5_id.
 Open: none.

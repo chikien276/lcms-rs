@@ -1,6 +1,6 @@
 # pack-half
 
-Files: lcms-rs/lcms-core/src/pack/half.rs (STUB replaced), lcms-rs/lcms-diff/c/shim_pack.c (appended ref_* wrappers), lcms-rs/lcms-diff/tests/pack_half.rs.
+Files: lcms-core/src/pack/half.rs (STUB replaced), lcms-diff/c/shim_pack.c (appended ref_* wrappers), lcms-diff/tests/pack_half.rs.
 
 Ported: UnrollHalfTo16, UnrollHalfToFloat, PackHalfFrom16, PackHalfFromFloat (Rust: unroll_half_to16, unroll_half_to_float, pack_half_from16, pack_half_from_float).
 

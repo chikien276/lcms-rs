@@ -1,11 +1,11 @@
 # opt-simple
 
 Files:
-- lcms-rs/lcms-core/src/opt/pre.rs (implemented; replaces the STUB(opt-simple) placeholder)
-- lcms-rs/lcms-diff/c/shim_opt.c (new shim TU; replaces src/cmsopt.c in the build; `ref_*` exports for the pre-optimizer helpers and a pipeline dump). Other opt units have appended their own section to this file.
-- lcms-rs/lcms-diff/tests/opt_pre.rs (new differential tests)
-- lcms-rs/lcms-diff/tests/opt_pre.proptest-regressions (proptest regression seeds, written by the two bugs found during bring-up, both fixed)
-- port/DIVERGENCES.md (appended section `opt-simple`)
+- lcms-core/src/opt/pre.rs (implemented; replaces the STUB(opt-simple) placeholder)
+- lcms-diff/c/shim_opt.c (new shim TU; replaces src/cmsopt.c in the build; `ref_*` exports for the pre-optimizer helpers and a pipeline dump). Other opt units have appended their own section to this file.
+- lcms-diff/tests/opt_pre.rs (new differential tests)
+- lcms-diff/tests/opt_pre.proptest-regressions (proptest regression seeds, written by the two bugs found during bring-up, both fixed)
+- docs/port/DIVERGENCES.md (appended section `opt-simple`)
 
 Ported (src/cmsopt.c): `_RemoveElement` (remove_element), `_Remove1Op` (remove_1op), `_Remove2Op` (remove_2op), `CloseEnoughFloat` (close_enough_float), `isFloatMatrixIdentity` (is_float_matrix_identity), `_MultiplyMatrix` (multiply_matrix), `PreOptimize` (pre_optimize).
 
@@ -17,7 +17,7 @@ Fidelity:
 - Early `return false` in `_MultiplyMatrix` (offset present, or a channel count != 3) discards the `any` flag even when earlier folds happened in that call. Replicated.
 - `Stage::alloc_matrix` failure after both matrices are removed returns false with both removed, as in C. Not reachable with 3x3 inputs.
 
-DIVERGENCE(opt-simple) (see port/DIVERGENCES.md): a stage whose `implements` is MATRIX but whose payload is not a matrix, or whose 3x3 payload has fewer than nine coefficients, is treated as a non-matrix stage. C reads it as a matrix (UB). Only reachable by building `Stage` with hand-set public fields.
+DIVERGENCE(opt-simple) (see docs/port/DIVERGENCES.md): a stage whose `implements` is MATRIX but whose payload is not a matrix, or whose 3x3 payload has fewer than nine coefficients, is treated as a non-matrix stage. C reads it as a matrix (UB). Only reachable by building `Stage` with hand-set public fields.
 
 Tests:
 - lcms-core unit tests (`opt::pre::tests`): 12, all pass in release. They cover the threshold boundary, the no-advance cursor rule, the offset and non-3x3 refusals, the identity-product removal, and the PreOptimize cascade and return value.
@@ -44,7 +44,7 @@ STUBs created: none. STUBs resolved: the single `STUB(opt-simple)` placeholder i
 Open issues / notes for other units:
 - `optimize_pipeline` (`_cmsOptimizePipeline`) is not part of this unit. It calls `pre_optimize` and returns its result as AnyOpt, as in C.
 - `Stage::alloc_matrix` returns `Result`, so the failure branch in multiply_matrix is reachable only in theory.
-- The shim `shim_opt.c` is shared with opt-evaluators-basic, which has appended its own section. Keep the `#include "../../../src/cmsopt.c"` line at the top.
+- The shim `shim_opt.c` is shared with opt-evaluators-basic, which has appended its own section. Keep the `#include "../../littlecms/src/cmsopt.c"` line at the top.
 
 ## Review
 

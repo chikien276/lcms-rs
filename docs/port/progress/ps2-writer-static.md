@@ -1,12 +1,12 @@
 # ps2-writer-static
 
 ## Files touched
-- `lcms-rs/lcms-core/src/ps2/emit.rs` (replaces the module stub; no STUB markers were left in it)
-- `lcms-rs/lcms-diff/c/shim_ps2.c` (new). Replaces `src/cmsps2.c` in the C reference build and exports the static
+- `lcms-core/src/ps2/emit.rs` (replaces the module stub; no STUB markers were left in it)
+- `lcms-diff/c/shim_ps2.c` (new). Replaces `src/cmsps2.c` in the C reference build and exports the static
   emitters and IO/profile helpers. Later ps2 units add their `ref_*` exports here.
-- `lcms-rs/lcms-diff/tests/ps2_writer_static.rs` (new)
-- `port/DIVERGENCES.md` (appended section `ps2-writer-static`)
-- `port/progress/ps2-writer-static.md` (this report)
+- `lcms-diff/tests/ps2_writer_static.rs` (new)
+- `docs/port/DIVERGENCES.md` (appended section `ps2-writer-static`)
+- `docs/port/progress/ps2-writer-static.md` (this report)
 
 ## Functions ported (C names)
 - `Word2Byte` -> `word2byte`

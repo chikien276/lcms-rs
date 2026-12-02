@@ -1,6 +1,6 @@
 # types-mlu report
 
-Files: lcms-rs/lcms-core/src/tagtypes/mluc.rs (stub replaced), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section), lcms-rs/lcms-diff/tests/types_mlu.rs (new).
+Files: lcms-core/src/tagtypes/mluc.rs (stub replaced), lcms-diff/c/shim_cmstypes.c (appended section), lcms-diff/tests/types_mlu.rs (new).
 
 Ported: Type_MLU_Read -> `read_mlu`, Type_MLU_Write -> `write_mlu` (None = NULL placeholder), Type_MLU_Dup -> `dup_mlu`, Type_MLU_Free -> Drop; `MluHandler` implements `TagTypeHandler`.
 

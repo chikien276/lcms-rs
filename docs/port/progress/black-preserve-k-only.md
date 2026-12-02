@@ -1,6 +1,6 @@
 # black-preserve-k-only
 
-Files: lcms-rs/lcms-core/src/intents/kpreserve.rs (GrayOnlyParams -> closure, BlackPreservingGrayOnlySampler -> gray_only_sample, BlackPreservingKOnlyIntents -> black_preserving_k_only_intents + KOnlyLinker); wired in intents/link.rs (BuiltinLink::KOnly).
+Files: lcms-core/src/intents/kpreserve.rs (GrayOnlyParams -> closure, BlackPreservingGrayOnlySampler -> gray_only_sample, BlackPreservingKOnlyIntents -> black_preserving_k_only_intents + KOnlyLinker); wired in intents/link.rs (BuiltinLink::KOnly).
 Tests: lcms-diff/tests/intents_konly.rs (3 tests, pass, release): vs C through _cmsLinkProfiles intents 10..12, stage structure + eval16 on grid/pure-K ray/random points, 0..3 trailing CMYK devicelinks, non-CMYK fallbacks, count errors.
 FIDELITY/DIVERGENCE: none. Error paths map C NULL to Err.
 STUBs: none for this unit. Open: BPC-enabled K-only chains not diff-tested (bp-detect dependency).

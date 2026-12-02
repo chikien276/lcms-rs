@@ -1,6 +1,6 @@
 # types-dict-elems
 
-Files: lcms-rs/lcms-core/src/tagtypes/dict_elems.rs (STUB replaced), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section), lcms-rs/lcms-diff/tests/types_dict_elems.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/tagtypes/dict_elems.rs (STUB replaced), lcms-diff/c/shim_cmstypes.c (appended section), lcms-diff/tests/types_dict_elems.rs, docs/port/DIVERGENCES.md.
 
 Ported: AllocElem, FreeElem/FreeArray (Drop), AllocArray, ReadOneElem, ReadOffsetArray, WriteOneElem, WriteOffsetArray, ReadOneWChar, mywcslen, WriteOneWChar, ReadOneMLUC, WriteOneMLUC.
 

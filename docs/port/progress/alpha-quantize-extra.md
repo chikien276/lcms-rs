@@ -1,12 +1,12 @@
 # alpha-quantize-extra report
 
 ## Files
-- `lcms-rs/lcms-core/src/alpha/quantize.rs` (new): `quick_saturate_byte`, `from_flt_to_8/16/16se`, `from_hlf_to_8/16/16se`, `from_dbl_to_8/16/16se`.
-- `lcms-rs/lcms-core/src/alpha/layout.rs` (new): `true_bytes_size`, `compute_increments_for_chunky`, `compute_increments_for_planar`, `compute_component_increments`, unit tests.
-- `lcms-rs/lcms-core/src/alpha/extra.rs` (new): `handle_extra_channels` (C `_cmsHandleExtraChannels`).
-- `lcms-rs/lcms-core/src/alpha/mod.rs`: STUBs removed, module declarations and re-exports.
-- `lcms-rs/lcms-diff/c/shim_alpha.c`: added `ref_quick_saturate_byte`, `ref_true_bytes_size`, `ref_compute_increments`, `ref_handle_extra`.
-- `lcms-rs/lcms-diff/tests/alpha_extra.rs` (new), `port/DIVERGENCES.md` (appended).
+- `lcms-core/src/alpha/quantize.rs` (new): `quick_saturate_byte`, `from_flt_to_8/16/16se`, `from_hlf_to_8/16/16se`, `from_dbl_to_8/16/16se`.
+- `lcms-core/src/alpha/layout.rs` (new): `true_bytes_size`, `compute_increments_for_chunky`, `compute_increments_for_planar`, `compute_component_increments`, unit tests.
+- `lcms-core/src/alpha/extra.rs` (new): `handle_extra_channels` (C `_cmsHandleExtraChannels`).
+- `lcms-core/src/alpha/mod.rs`: STUBs removed, module declarations and re-exports.
+- `lcms-diff/c/shim_alpha.c`: added `ref_quick_saturate_byte`, `ref_true_bytes_size`, `ref_compute_increments`, `ref_handle_extra`.
+- `lcms-diff/tests/alpha_extra.rs` (new), `docs/port/DIVERGENCES.md` (appended).
 
 ## Functions ported
 All 15 listed C functions. `_cmsQuickFloor*` and `_cmsQuickSaturateWord` already existed in `fixed.rs` and are reused. The nExtra==1 fast path and the general path are one loop in Rust (identical order and offsets).

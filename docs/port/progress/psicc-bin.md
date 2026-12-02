@@ -1,7 +1,7 @@
 # psicc-bin
 
-Files: lcms-rs/lcms-std/src/cli/psicc.rs (new), lcms-rs/lcms-std/src/bin/psicc.rs (new), lcms-std/src/cli/mod.rs
-(`pub mod psicc;`), lcms-rs/lcms-diff/c/shim_psicc.c (new), lcms-rs/lcms-diff/tests/psicc_bin.rs (new), port/DIVERGENCES.md.
+Files: lcms-std/src/cli/psicc.rs (new), lcms-std/src/bin/psicc.rs (new), lcms-std/src/cli/mod.rs
+(`pub mod psicc;`), lcms-diff/c/shim_psicc.c (new), lcms-diff/tests/psicc_bin.rs (new), docs/port/DIVERGENCES.md.
 
 Ported (psicc.c): Help, HandleSwitches, GenerateCSA, GenerateCRD, main -> `run(argv, clock, out, err) -> i32`.
 

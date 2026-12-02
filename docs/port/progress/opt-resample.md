@@ -1,6 +1,6 @@
 # opt-resample
 
-Files: lcms-rs/lcms-core/src/opt/resample.rs (added optimize_by_resampling, restore_stages, build_resample_eval, 1 unit test); lcms-rs/lcms-core/src/opt/mod.rs (builtin_resampling now calls it; STUB(opt-resample) removed; force_clut_runs_resampling un-ignored); lcms-rs/lcms-diff/c/shim_opt.c (ref_OptimizeByResampling); lcms-rs/lcms-diff/tests/opt_resample_full.rs (new); port/DIVERGENCES.md.
+Files: lcms-core/src/opt/resample.rs (added optimize_by_resampling, restore_stages, build_resample_eval, 1 unit test); lcms-core/src/opt/mod.rs (builtin_resampling now calls it; STUB(opt-resample) removed; force_clut_runs_resampling un-ignored); lcms-diff/c/shim_opt.c (ref_OptimizeByResampling); lcms-diff/tests/opt_resample_full.rs (new); docs/port/DIVERGENCES.md.
 
 Ported (src/cmsopt.c): OptimizeByResampling.
 

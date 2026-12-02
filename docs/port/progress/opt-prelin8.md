@@ -1,5 +1,5 @@
 # opt-prelin8
-Files: lcms-rs/lcms-core/src/opt/prelin8.rs (STUB removed), lcms-rs/lcms-diff/c/shim_opt.c (appended ref_prelin8_batch), lcms-rs/lcms-diff/tests/opt_prelin8.rs (new), port/DIVERGENCES.md (appended).
+Files: lcms-core/src/opt/prelin8.rs (STUB removed), lcms-diff/c/shim_opt.c (appended ref_prelin8_batch), lcms-diff/tests/opt_prelin8.rs (new), docs/port/DIVERGENCES.md (appended).
 Ported (src/cmsopt.c): PrelinOpt8alloc (Prelin8::alloc), Prelin8free (Drop), Prelin8dup (Clone), PrelinEval8 (Prelin8::eval16, also an OptimizedEval16 impl). Table accessor `tables()` for tests.
 Fidelity: fixed-point ops use wrapping i32/u32 arithmetic with arithmetic shifts, tetrahedron test order identical to C. Tables are heap boxed slices.
 Tests: opt_prelin8 diff: prelin8_matches_c (3000 proptest cases, compares X0/Y0/Z0/rx/ry/rz tables and outputs, curves/no curves, dup, 1-4 outputs, trilinear flag), exhaustive_8bit_ramps (all 256 values, grids 2..33). Both pass in release.

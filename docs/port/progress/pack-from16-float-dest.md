@@ -1,6 +1,6 @@
 # pack-from16-float-dest report
 
-Files: lcms-rs/lcms-core/src/pack/from16_float.rs (replaced STUB), lcms-rs/lcms-diff/c/shim_pack.c (appended REF_PACK wrappers), lcms-rs/lcms-diff/tests/pack_from16_float.rs (new).
+Files: lcms-core/src/pack/from16_float.rs (replaced STUB), lcms-diff/c/shim_pack.c (appended REF_PACK wrappers), lcms-diff/tests/pack_from16_float.rs (new).
 
 Ported (cmspack.c): PackLabDoubleFrom16, PackLabFloatFrom16, PackXYZDoubleFrom16, PackXYZFloatFrom16, PackDoubleFrom16, PackFloatFrom16 (snake_case `pack_*_from16`).
 

@@ -11,7 +11,7 @@ All 24 units: pass (unroll16-generic and pack-half were fixed in review). No int
 121 STUB( markers total. None with an owner unit in wave <= 4 other than module-root wildcard markers (pcs-*, pack-*, gmt-*, io1-*, utils-*, types-scalars-1/2), which are doc comments on module roots / not-yet-ported modules owned by later units.
 
 ## DIVERGENCES
-Every DIVERGENCE(<unit>) marker in the Rust sources has a matching entry in port/DIVERGENCES.md. intents-registry has a DIVERGENCES entry but no inline marker (context.rs, owned by core-context).
+Every DIVERGENCE(<unit>) marker in the Rust sources has a matching entry in docs/port/DIVERGENCES.md. intents-registry has a DIVERGENCES entry but no inline marker (context.rs, owned by core-context).
 
 ## Open issues
 - units.json module path for pack16-3ch-1ch / 3ch-skip1 (pack16_fixed) differs from the real files.

@@ -1,6 +1,6 @@
 # xform-runners
 
-Files: lcms-core/src/xform/run.rs (replaces STUBs), lcms-diff/c/shim_xform.c (replaces src/cmsxform.c in the C build), lcms-diff/tests/xform_runners.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/xform/run.rs (replaces STUBs), lcms-diff/c/shim_xform.c (replaces src/cmsxform.c in the C build), lcms-diff/tests/xform_runners.rs, docs/port/DIVERGENCES.md.
 
 Ported (C names): FloatXFORM, NullFloatXFORM, NullXFORM, PrecalculatedXFORM, TransformOnePixelWithGamutCheck, PrecalculatedXFORMGamutCheck, CachedXFORM, CachedXFORMGamutCheck, cmsDoTransform (`apply`), cmsDoTransformStride (`apply_stride`, new), cmsDoTransformLineStride (`apply_line_stride`), UnrollNothing, PackNothing, ParalellizeIfSuitable (`parallelize_if_suitable` returns the SchedulerEntry; `dispatch` runs the scheduler with the real kernel as worker), apply_in_place.
 

@@ -1,12 +1,12 @@
 # types-ps-misc
 
 ## Files touched
-- `lcms-rs/lcms-core/src/tagtypes/misc.rs`: replaced the STUB header with the implementation and unit tests.
-- `lcms-rs/lcms-diff/c/shim_cmstypes.c`: appended a `types-ps-misc` section (`psm_*` wrappers around the four C handlers, plus build-from-raw-data writers). No existing section was changed.
-- `lcms-rs/lcms-diff/tests/types_ps_misc.rs`: new differential test file.
-- `lcms-rs/lcms-diff/tests/types_ps_misc.proptest-regressions`: created by a failing run (empty UcrBg description). Kept, because it replays that case.
-- `port/DIVERGENCES.md`: appended a `types-ps-misc` section (2 entries).
-- `port/progress/types-ps-misc.md`: this report.
+- `lcms-core/src/tagtypes/misc.rs`: replaced the STUB header with the implementation and unit tests.
+- `lcms-diff/c/shim_cmstypes.c`: appended a `types-ps-misc` section (`psm_*` wrappers around the four C handlers, plus build-from-raw-data writers). No existing section was changed.
+- `lcms-diff/tests/types_ps_misc.rs`: new differential test file.
+- `lcms-diff/tests/types_ps_misc.proptest-regressions`: created by a failing run (empty UcrBg description). Kept, because it replays that case.
+- `docs/port/DIVERGENCES.md`: appended a `types-ps-misc` section (2 entries).
+- `docs/port/progress/types-ps-misc.md`: this report.
 
 ## C functions ported
 | C | Rust |
@@ -41,8 +41,8 @@ Handler structs `UcrBgHandler`, `CrdInfoHandler`, `ScreeningHandler` and `Viewin
 - **Replicated: CrdInfo missing sections use the `cmsMLUgetASCII` best-match fallback.** A section missing from an MLU that has other "PS" entries returns the first "PS" entry. A write fails only when the MLU has no entries.
 - **Replicated: Screening read clamps `nChannels` to 15 silently.** `Type_Screening_Read` ignores `SizeOfTag`, as C does.
 - **Dup of UcrBg with an empty MLU description.** C stores a NULL description. Rust stores `Mlu::alloc(0)`, which fails the write the same way (FIDELITY, not a divergence).
-- **DIVERGENCE(types-ps-misc) 1: Screening write with more than 16 channels** returns `Err(Range)`. C reads past the 16-slot array (UB). Recorded in `port/DIVERGENCES.md`.
-- **DIVERGENCE(types-ps-misc) 2: CrdInfo string stream check before allocation.** Same result as C, which fails at the short read after allocating `Count + 1` bytes. Recorded in `port/DIVERGENCES.md`.
+- **DIVERGENCE(types-ps-misc) 1: Screening write with more than 16 channels** returns `Err(Range)`. C reads past the 16-slot array (UB). Recorded in `docs/port/DIVERGENCES.md`.
+- **DIVERGENCE(types-ps-misc) 2: CrdInfo string stream check before allocation.** Same result as C, which fails at the short read after allocating `Count + 1` bytes. Recorded in `docs/port/DIVERGENCES.md`.
 - Size arithmetic: the UcrBg size bookkeeping stays in `i32`, as in C. The `size_t` products of C cannot wrap, because curve counts are checked against 32760 before any product is formed. The CrdInfo `Count + 4` comparison uses u64.
 
 ## STUBs

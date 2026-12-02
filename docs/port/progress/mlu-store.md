@@ -1,8 +1,8 @@
 # mlu-store
 
 ## Files
-- lcms-rs/lcms-core/src/named/mlu.rs (replaced the STUB header; impl block on `named::Mlu`, unit tests)
-- lcms-rs/lcms-diff/tests/mlu_store.rs (new; differential tests against the C `cmsMLU*` API)
+- lcms-core/src/named/mlu.rs (replaced the STUB header; impl block on `named::Mlu`, unit tests)
+- lcms-diff/tests/mlu_store.rs (new; differential tests against the C `cmsMLU*` API)
 
 ## C functions ported
 | C | Rust |

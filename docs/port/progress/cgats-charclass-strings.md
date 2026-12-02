@@ -1,10 +1,10 @@
 # cgats-charclass-strings
 
 Files:
-- `lcms-rs/lcms-core/src/cgats/strings.rs` (STUB replaced; the one-line marker is gone)
-- `lcms-rs/lcms-diff/tests/cgats_strings.rs` (new, differential tests)
-- `lcms-rs/lcms-diff/c/shim_cgats.c` (appended 9 exports: `ref_isseparator`, `ref_ismiddle`, `ref_isidchar`, `ref_isfirstidchar`, `ref_isabsolutepath`, `ref_NoMeta`, `ref_atoi`, `ref_satoi`, `ref_BuildAbsolutePath`; the existing content is unchanged)
-- `port/DIVERGENCES.md` (appended section `cgats-charclass-strings`, 2 entries)
+- `lcms-core/src/cgats/strings.rs` (STUB replaced; the one-line marker is gone)
+- `lcms-diff/tests/cgats_strings.rs` (new, differential tests)
+- `lcms-diff/c/shim_cgats.c` (appended 9 exports: `ref_isseparator`, `ref_ismiddle`, `ref_isidchar`, `ref_isfirstidchar`, `ref_isabsolutepath`, `ref_NoMeta`, `ref_atoi`, `ref_satoi`, `ref_BuildAbsolutePath`; the existing content is unchanged)
+- `docs/port/DIVERGENCES.md` (appended section `cgats-charclass-strings`, 2 entries)
 
 Ported (C names):
 - `isseparator` -> `isseparator(c: i32)`, `ismiddle` -> `ismiddle`, `isidchar` -> `isidchar`, `isfirstidchar` -> `isfirstidchar`. ASCII only (C locale).
@@ -36,7 +36,7 @@ Tests:
 FIDELITY:
 - `atoi`/`satoi` overflow: C leaves `atoi` overflow undefined. The emulation follows glibc and macOS on a 64-bit host (saturate at i64, truncate to i32). The differential test checks it on the host it runs on. On a 32-bit-long libc (wasm32) the C result would differ. The Rust code gives the 64-bit result on every target (see open issues).
 
-DIVERGENCE (entries in port/DIVERGENCES.md, code marked `// DIVERGENCE(cgats-charclass-strings)`):
+DIVERGENCE (entries in docs/port/DIVERGENCES.md, code marked `// DIVERGENCE(cgats-charclass-strings)`):
 1. `build_absolute_path` with `max_len == 0` returns `None`. C writes `buffer[-1]`.
 2. A too-long relative result is cut to `max_len - 1` and is always terminated. C's `strncpy` writes one byte past the buffer and leaves no terminator. Results that fit are identical.
 

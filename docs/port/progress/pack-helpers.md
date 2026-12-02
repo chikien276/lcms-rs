@@ -1,10 +1,10 @@
 # pack-helpers report
 
 ## Files
-- `lcms-rs/lcms-core/src/pack/helpers.rs`: replaced the STUB body. Helpers, `FormatInfo`, re-exports, unit tests.
-- `lcms-rs/lcms-diff/c/shim_pack.c`: appended `ref_*` exports of the cmspack.c helpers (no existing lines changed).
-- `lcms-rs/lcms-diff/tests/pack_helpers.rs`: new differential test file.
-- `port/progress/pack-helpers.md`: this report.
+- `lcms-core/src/pack/helpers.rs`: replaced the STUB body. Helpers, `FormatInfo`, re-exports, unit tests.
+- `lcms-diff/c/shim_pack.c`: appended `ref_*` exports of the cmspack.c helpers (no existing lines changed).
+- `lcms-diff/tests/pack_helpers.rs`: new differential test file.
+- `docs/port/progress/pack-helpers.md`: this report.
 - No changes to `pack/mod.rs` (already declares `pub mod helpers;`), `pack/*` siblings, `format.rs`, `fixed.rs`, `PLAN.md`, `units.json` or the C sources. No DIVERGENCE added.
 
 ## C items ported (src/cmspack.c)

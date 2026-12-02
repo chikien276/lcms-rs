@@ -1,12 +1,12 @@
 # test-error-paths
 
-Unit: `test-error-paths` (wave 14, module `lcms-core/tests`). Source: `testbed/testcms2.c` `CheckBadProfiles`, `CheckErrReportingOnBadProfiles`, `CheckBadTransforms`, `CheckErrReportingOnBadTransforms`, `ErrorReportingFunction`. Spec: `port/analysis/testcms2-b.md` section 2 and section 7 item 12.
+Unit: `test-error-paths` (wave 14, module `lcms-core/tests`). Source: `testbed/testcms2.c` `CheckBadProfiles`, `CheckErrReportingOnBadProfiles`, `CheckBadTransforms`, `CheckErrReportingOnBadTransforms`, `ErrorReportingFunction`. Spec: `docs/port/analysis/testcms2-b.md` section 2 and section 7 item 12.
 
 ## Files
-- `lcms-rs/lcms-core/tests/error_paths.rs` (new): in-memory bad profiles, bad transforms, and a valid-transform control.
-- `lcms-rs/lcms-diff/tests/test_error_paths.rs` (new): differential tests against the C reference (no shim needed; the public C API is reachable).
-- `lcms-rs/lcms-std/tests/error_paths.rs` (new): file-name bad-profile cases through `lcms_std::io::open_profile_from_file`.
-- `port/progress/test-error-paths.md`: this report.
+- `lcms-core/tests/error_paths.rs` (new): in-memory bad profiles, bad transforms, and a valid-transform control.
+- `lcms-diff/tests/test_error_paths.rs` (new): differential tests against the C reference (no shim needed; the public C API is reachable).
+- `lcms-std/tests/error_paths.rs` (new): file-name bad-profile cases through `lcms_std::io::open_profile_from_file`.
+- `docs/port/progress/test-error-paths.md`: this report.
 
 No `STUB(test-error-paths)` markers existed in the tree and no `#[ignore]` tests carry that tag, so nothing was un-ignored. No library source was touched.
 

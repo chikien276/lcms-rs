@@ -1,12 +1,12 @@
 # Unit report: types-tag-registry
 
 ## Files touched
-- `lcms-rs/lcms-core/src/tagtypes/tags.rs`: replaced the `STUB(types-tag-registry)` shell with the implementation.
-- `lcms-rs/lcms-diff/c/shim_cmstypes.c`: appended a `types-tag-registry` section (`ref_tg_*` wrappers). Nothing else in the file was changed.
-- `lcms-rs/lcms-diff/tests/types_tag_registry.rs`: new differential test file.
-- `port/progress/types-tag-registry.md`: this report.
+- `lcms-core/src/tagtypes/tags.rs`: replaced the `STUB(types-tag-registry)` shell with the implementation.
+- `lcms-diff/c/shim_cmstypes.c`: appended a `types-tag-registry` section (`ref_tg_*` wrappers). Nothing else in the file was changed.
+- `lcms-diff/tests/types_tag_registry.rs`: new differential test file.
+- `docs/port/progress/types-tag-registry.md`: this report.
 
-No other unit's files were edited. `port/DIVERGENCES.md` was not changed because no DIVERGENCE was introduced.
+No other unit's files were edited. `docs/port/DIVERGENCES.md` was not changed because no DIVERGENCE was introduced.
 
 ## Functions ported (C names)
 - `SupportedTags` (66 descriptors, C order) -> `tags::SUPPORTED_TAGS` (a `static` array). Built from src/cmstypes.c by a script, with each row checked against its `nSupportedTypes` count. The DecideType assignment follows the C table.

@@ -1,5 +1,5 @@
 # gmt-gamut-check
-Files: lcms-rs/lcms-core/src/gmt/gamut.rs (GamutChain, sample = GamutSampler, create_gamut_check_pipeline = _cmsCreateGamutCheckPipeline), lcms-rs/lcms-diff/tests/gmt_gamut.rs (5 diff tests, bit-exact over the full CLUT grid via pipeline eval).
+Files: lcms-core/src/gmt/gamut.rs (GamutChain, sample = GamutSampler, create_gamut_check_pipeline = _cmsCreateGamutCheckPipeline), lcms-diff/tests/gmt_gamut.rs (5 diff tests, bit-exact over the full CLUT grid via pipeline eval).
 Results: 5/5 pass in release. Verified in a scratch copy because the live tree currently fails to build for other units: samp/detect.rs uses private lab_bytes/lab_from_bytes from samp/helpers.rs, and lcms-diff/c/shim_plugin_formatters.c uses _cmsTRANSFORM (no definition in scope).
 Fixed here: duplicate srgb_bytes in gmt_gamut.rs.
 Divergences: none (Transform borrowed instead of C handles; C's unchecked parallel arrays return None if too short). STUBs: none.

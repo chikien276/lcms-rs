@@ -3,10 +3,10 @@
 Source: `testbed/testcms2.c` (CheckMatrixSimplify, CheckTransformLineStride, CheckPlanarHalf2int8, CheckPlanarLabDoubleFrom16, CheckSE, distance, Check_sRGB_Rountrips, CheckCenteringOfLab, CheckIntToFloatTransform, CheckSaveLinearizationDevicelink).
 
 ## Files
-- `lcms-rs/lcms-core/tests/common/golden_xforms.rs` (new): the ten functions; `pub mod golden_xforms;` added to `common/mod.rs`.
-- `lcms-rs/lcms-core/tests/golden_xforms.rs` (new): 10 tests.
-- `lcms-rs/lcms-diff/c/shim_golden_xforms.c` (new): includes testcms2.c unmodified (non-static symbols renamed `lcms_ge_*`), exports `ge_*` wrappers, `ge_chdir`, `ge_above_rgb`, `ge_distance`.
-- `lcms-rs/lcms-diff/tests/testbed_golden_xforms.rs` (new): 10 differential tests.
+- `lcms-core/tests/common/golden_xforms.rs` (new): the ten functions; `pub mod golden_xforms;` added to `common/mod.rs`.
+- `lcms-core/tests/golden_xforms.rs` (new): 10 tests.
+- `lcms-diff/c/shim_golden_xforms.c` (new): includes testcms2.c unmodified (non-static symbols renamed `lcms_ge_*`), exports `ge_*` wrappers, `ge_chdir`, `ge_above_rgb`, `ge_distance`.
+- `lcms-diff/tests/testbed_golden_xforms.rs` (new): 10 differential tests.
 
 ## Results
 - `cargo test --release -p lcms-core --test golden_xforms`: 10 passed.

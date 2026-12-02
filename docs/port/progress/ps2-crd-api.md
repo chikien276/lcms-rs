@@ -1,6 +1,6 @@
 # ps2-crd-api
 
-Files: lcms-rs/lcms-core/src/ps2/mod.rs (replaces the stub root), lcms-rs/lcms-diff/c/shim_ps2.c (appended ref_GetPostScript{CRD,CSA,Resource}, profile kinds 13/14 = Lab->RGB/CMYK B2A), lcms-rs/lcms-diff/tests/ps2_crd_api.rs.
+Files: lcms-core/src/ps2/mod.rs (replaces the stub root), lcms-diff/c/shim_ps2.c (appended ref_GetPostScript{CRD,CSA,Resource}, profile kinds 13/14 = Lab->RGB/CMYK B2A), lcms-diff/tests/ps2_crd_api.rs.
 
 Ported (C names): WriteOutputLUT (write_output_lut), WriteNamedColorCRD (write_named_color_crd), GenerateCRD (generate_crd), cmsGetPostScriptColorResource (get_postscript_color_resource, takes an IoHandler), cmsGetPostScriptCRD (get_postscript_crd), cmsGetPostScriptCSA (get_postscript_csa). Buffer API: `Option<&mut [u8]>`; None = NULL handler (size only), Some = memory handler with truncation. Return value 0 on failure as in C.
 

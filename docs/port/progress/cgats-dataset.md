@@ -1,10 +1,10 @@
 # cgats-dataset
 
 ## Files
-- `lcms-rs/lcms-core/src/cgats/data.rs` (was a STUB module): dataset layer, plus unit tests (13).
-- `lcms-rs/lcms-diff/tests/cgats_dataset.rs` (new): differential tests against the C library.
-- `lcms-rs/lcms-diff/c/shim_cgats.c`: appended `ref_satob` (static `satob`), `ref_enum_df`, `ref_enum_props`, `ref_enum_multi` (flat list copies), and `ref_ds_info` (table state).
-- `port/DIVERGENCES.md`: appended section `cgats-dataset`.
+- `lcms-core/src/cgats/data.rs` (was a STUB module): dataset layer, plus unit tests (13).
+- `lcms-diff/tests/cgats_dataset.rs` (new): differential tests against the C library.
+- `lcms-diff/c/shim_cgats.c`: appended `ref_satob` (static `satob`), `ref_enum_df`, `ref_enum_props`, `ref_enum_multi` (flat list copies), and `ref_ds_info` (table state).
+- `docs/port/DIVERGENCES.md`: appended section `cgats-dataset`.
 - `lcms-core/src/cgats/mod.rs` and `types.rs` are unchanged (the `data` module was already declared).
 
 ## Functions ported (C names -> Rust)

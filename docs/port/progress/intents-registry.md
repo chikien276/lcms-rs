@@ -1,14 +1,14 @@
 # intents-registry
 
-Unit: `intents-registry` (wave 4, module `lcms_core::intents::registry`). Source: `src/cmscnvrt.c` (lines 82-163, 492-506, 672-690, 724-728, 1178-1246). Spec: `port/analysis/cmscnvrt.md` (units A, section 2 rows).
+Unit: `intents-registry` (wave 4, module `lcms_core::intents::registry`). Source: `src/cmscnvrt.c` (lines 82-163, 492-506, 672-690, 724-728, 1178-1246). Spec: `docs/port/analysis/cmscnvrt.md` (units A, section 2 rows).
 
 ## Files
-- `lcms-rs/lcms-core/src/intents/registry.rs`: implemented (STUB removed), with 7 unit tests.
-- `lcms-rs/lcms-diff/c/shim_cnvrt.c` (new): replaces `src/cmscnvrt.c` in the build. Exports `ref_search_intent`, `ref_translate_non_icc_intents`, `ref_color_space_is_compatible`, `ref_is_cmyk_devicelink`.
-- `lcms-rs/lcms-diff/src/ffi.rs`: decls for `cmsGetSupportedIntentsTHR`, `cmsCreateProfilePlaceholder`, `cmsSetDeviceClass`, `cmsSetColorSpace` and the four `ref_*` shims.
-- `lcms-rs/lcms-diff/tests/intents_registry.rs` (new): 8 differential tests.
-- `lcms-rs/lcms-core/tests/registry.rs`: un-ignored `print_supported_intents_matches_default_table`.
-- `lcms-rs/lcms-diff/tests/testbed_registry.rs`: un-ignored `rust_supported_intents_match_c`.
+- `lcms-core/src/intents/registry.rs`: implemented (STUB removed), with 7 unit tests.
+- `lcms-diff/c/shim_cnvrt.c` (new): replaces `src/cmscnvrt.c` in the build. Exports `ref_search_intent`, `ref_translate_non_icc_intents`, `ref_color_space_is_compatible`, `ref_is_cmyk_devicelink`.
+- `lcms-diff/src/ffi.rs`: decls for `cmsGetSupportedIntentsTHR`, `cmsCreateProfilePlaceholder`, `cmsSetDeviceClass`, `cmsSetColorSpace` and the four `ref_*` shims.
+- `lcms-diff/tests/intents_registry.rs` (new): 8 differential tests.
+- `lcms-core/tests/registry.rs`: un-ignored `print_supported_intents_matches_default_table`.
+- `lcms-diff/tests/testbed_registry.rs`: un-ignored `rust_supported_intents_match_c`.
 
 ## Functions ported (C -> Rust)
 | C | Rust |

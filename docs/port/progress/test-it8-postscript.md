@@ -1,6 +1,6 @@
 # test-it8-postscript
 
-Files: lcms-rs/lcms-core/tests/it8_postscript.rs, lcms-rs/lcms-diff/tests/testbed_it8_postscript.rs.
+Files: lcms-core/tests/it8_postscript.rs, lcms-diff/tests/testbed_it8_postscript.rs.
 
 Ported: CheckCGATS, CheckCGATS2, CheckCGATS_Overflow, CheckBadCGATS, GenerateCSA, GenerateCRD, CheckPostScript (5 core tests).
 Disk files replaced by byte vectors; aRGBlcms2/graylcms2 come from the in-memory builders (create_test_profiles_opt).

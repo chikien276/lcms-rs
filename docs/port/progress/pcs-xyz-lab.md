@@ -1,5 +1,5 @@
 # pcs-xyz-lab
-Files: lcms-rs/lcms-core/src/pcs/lab.rs; lcms-rs/lcms-diff/tests/pcs_lab.rs.
+Files: lcms-core/src/pcs/lab.rs; lcms-diff/tests/pcs_lab.rs.
 Ported (C names): cmsXYZ2xyY, cmsxyY2XYZ, f, f_1, cmsXYZ2Lab, cmsLab2XYZ, L2/ab2 float/Fix V2/V4, Clamp_* V2/V4,
 cmsLabEncoded2Float(V2), cmsFloat2LabEncoded(V2), XYZ2Fix, cmsFloat2XYZEncoded, XYZ2float, cmsXYZEncoded2Float.
 Rust API: xyz_to_xyy, xyy_to_xyz, xyz_to_lab(Option<&white>,..), lab_to_xyz, lab_encoded_to_float(_v2), float_to_lab_encoded(_v2), float_to_xyz_encoded, xyz_encoded_to_float.

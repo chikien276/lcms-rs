@@ -1,6 +1,6 @@
 # ps2-gamma-clut
 
-Files: lcms-rs/lcms-core/src/ps2/clut.rs (replaces the stub), lcms-rs/lcms-diff/c/shim_ps2.c (appended ref_pipeline_build, ref_pipeline_free, ref_WriteCLUT, ref_EmitCIEBasedDEF), lcms-rs/lcms-diff/tests/ps2_gamma_clut.rs, port/DIVERGENCES.md (appended).
+Files: lcms-core/src/ps2/clut.rs (replaces the stub), lcms-diff/c/shim_ps2.c (appended ref_pipeline_build, ref_pipeline_free, ref_WriteCLUT, ref_EmitCIEBasedDEF), lcms-diff/tests/ps2_gamma_clut.rs, docs/port/DIVERGENCES.md (appended).
 
 Ported (C names): Emit1Gamma (emit_1_gamma), GammaTableEquals, EmitNGamma (emit_n_gamma, takes &[ToneCurve]; C's NULL-curve early return has no equivalent), OutputValueSampler (PsSampler::sample), WriteCLUT (write_clut, takes &Stage, sweeps a clone with SAMPLER_INSPECT), EmitCIEBasedDEF (emit_cie_based_def over &Pipeline, emit_cie_based_def_stages over &[Stage]; returns Result, Err where C returns 0 or would dereference NULL).
 

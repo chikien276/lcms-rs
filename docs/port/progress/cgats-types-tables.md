@@ -1,9 +1,9 @@
 # cgats-types-tables
 
 Files:
-- `lcms-rs/lcms-core/src/cgats/types.rs` (STUB replaced; was a one-line marker)
-- `lcms-rs/lcms-diff/tests/cgats_types.rs` (new, differential tests)
-- `lcms-rs/lcms-diff/c/shim_cgats.c` (appended 3 exports: `ref_cgats_table_len`, `ref_cgats_table_entry`, `ref_BinSrchKey`; the existing content is unchanged)
+- `lcms-core/src/cgats/types.rs` (STUB replaced; was a one-line marker)
+- `lcms-diff/tests/cgats_types.rs` (new, differential tests)
+- `lcms-diff/c/shim_cgats.c` (appended 3 exports: `ref_cgats_table_len`, `ref_cgats_table_entry`, `ref_BinSrchKey`; the existing content is unchanged)
 
 Ported (C names):
 - Types: `SYMBOL` -> `Symbol` (repr i32, C values), `WRITEMODE` -> `WriteMode`, `KEYVALUE` -> `KeyVal`, `TABLE` -> `Table`, `KEYWORD` -> `Keyword`, `PROPERTY` -> `Property`, `FILECTX` -> `FileCtx`, `cmsIT8` -> `It8` (+ `Default` = the raw `cmsIT8Alloc` field state), `InputSource`/`ByteStream` (new trait replacing `FILE*`).
@@ -29,7 +29,7 @@ Tests:
 
 FIDELITY: none. The unit has no floating-point arithmetic.
 
-DIVERGENCE: none introduced. `port/DIVERGENCES.md` is unchanged.
+DIVERGENCE: none introduced. `docs/port/DIVERGENCES.md` is unchanged.
 
 Design notes (not divergences; behaviour is identical):
 - Strings are `Vec<u8>`, not `String`, because C strings are bytes and the truncation rules (for example the 1023-byte SheetType) count bytes.
@@ -43,7 +43,7 @@ STUBs: none created. The `STUB(cgats-types-tables)` marker in `types.rs` is reso
 
 Open issues / notes for downstream units:
 - `bin_srch_key` takes the table as an argument. The lexer should call `bin_srch_key(&it8.id, keyword_table(it8.is_cube))`.
-- `AGENTS.md` does not exist in the repository, though the global CLAUDE.md asks for it to be read first. `port/PLAN.md` records the same gap.
+- `AGENTS.md` does not exist in the repository, though the global CLAUDE.md asks for it to be read first. `docs/port/PLAN.md` records the same gap.
 - The scratchpad directory had a stray compiled file named `gen` (not a project file). I removed it with `rm -f` so a scratch directory could take its name. Nothing in the repository was affected.
 
 ## Review

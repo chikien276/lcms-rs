@@ -1,6 +1,6 @@
 # core-cfmt
 
-Files: `lcms-rs/lcms-core/src/cfmt.rs`, `lcms-rs/lcms-core/tests/golden/cfmt_printf.txt` (C-captured, 6400 lines).
+Files: `lcms-core/src/cfmt.rs`, `lcms-core/tests/golden/cfmt_printf.txt` (C-captured, 6400 lines).
 
 API (no C function names; replaces vsnprintf): `Spec`, `DblFormat::{parse, default_format, format(v, n)}` (user DoubleFormatter
 validation: exactly one e/E/f/F/g/G conversion, `%%` allowed, prefix/suffix text kept; `%s %n %d %a *` etc. rejected ->
@@ -25,4 +25,4 @@ Open: add proptest differential in lcms-diff once harness exists; `_cmsIOPrintf`
 Reviewed cfmt.rs line by line (layout rules for %e/%f/%g, flags, width, int conversions, DblFormat validation). 7 tests re-run and pass. No unsafe, alloc/core only. No defects found; no changes made. Notes: wasm32 not checked (target missing); non-finite output follows glibc, not macOS libc (acceptable, documented).
 
 ## Differential follow-up
-lcms-diff/tests added (see port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.
+lcms-diff/tests added (see docs/port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.

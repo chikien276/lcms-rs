@@ -1,8 +1,8 @@
 # test-pipeline-chains
 
 Files:
-- lcms-rs/lcms-core/tests/pipeline_chains.rs (15 tests, all pass in release)
-- lcms-rs/lcms-diff/tests/pipeline_chains.rs (6 differential tests, all pass in release)
+- lcms-core/tests/pipeline_chains.rs (15 tests, all pass in release)
+- lcms-diff/tests/pipeline_chains.rs (6 differential tests, all pass in release)
 
 Ported (testbed/testcms2.c 3401-3593):
 Check4StageLUT, Check4Stage16LUT, Check5StageLUT, Check5Stage16LUT, Check6StageLUT, Check6Stage16LUT,
@@ -53,7 +53,7 @@ Results: `cargo test --release -p lcms-core --test pipeline_chains` 15/15 pass.
 ## Open issues
 
 - None for this unit.
-- Stray file `lcms-rs/lcms-core/tests/lut_blocks.rs-E` exists in the tree. It belongs to another unit and was not touched.
+- Stray file `lcms-core/tests/lut_blocks.rs-E` exists in the tree. It belongs to another unit and was not touched.
 
 ## Review
 

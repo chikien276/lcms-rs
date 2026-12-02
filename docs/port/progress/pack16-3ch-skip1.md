@@ -1,14 +1,14 @@
 # pack16-3ch-skip1 report
 
 Files touched:
-- lcms-rs/lcms-core/src/pack/pack16_3ch_skip1.rs (new, owned by this unit)
-- lcms-rs/lcms-core/src/pack/mod.rs (added `pub mod pack16_3ch_skip1;`)
-- lcms-rs/lcms-diff/c/shim_pack.c (appended 12 `REF_PACK(...)` wrappers in a labelled block)
-- lcms-rs/lcms-diff/tests/pack16_3ch_skip1.rs (new)
-- port/DIVERGENCES.md (appended section `pack16-3ch-skip1`)
-- port/progress/pack16-3ch-skip1.md (this report)
+- lcms-core/src/pack/pack16_3ch_skip1.rs (new, owned by this unit)
+- lcms-core/src/pack/mod.rs (added `pub mod pack16_3ch_skip1;`)
+- lcms-diff/c/shim_pack.c (appended 12 `REF_PACK(...)` wrappers in a labelled block)
+- lcms-diff/tests/pack16_3ch_skip1.rs (new)
+- docs/port/DIVERGENCES.md (appended section `pack16-3ch-skip1`)
+- docs/port/progress/pack16-3ch-skip1.md (this report)
 
-Module placement: `port/units.json` lists `lcms_core::pack::pack16_fixed` for this unit. That file belongs to `pack16-4ch-6ch-lab`, so the code went into its own module `pack16_3ch_skip1`, registered in `pack/mod.rs`.
+Module placement: `docs/port/units.json` lists `lcms_core::pack::pack16_fixed` for this unit. That file belongs to `pack16-4ch-6ch-lab`, so the code went into its own module `pack16_3ch_skip1`, registered in `pack/mod.rs`.
 
 Functions ported (src/cmspack.c), all 12:
 - Byte packers: `Pack3BytesAndSkip1`, `Pack3BytesAndSkip1Optimized`, `Pack3BytesAndSkip1SwapFirst`, `Pack3BytesAndSkip1SwapFirstOptimized`, `Pack3BytesAndSkip1Swap`, `Pack3BytesAndSkip1SwapOptimized`, `Pack3BytesAndSkip1SwapSwapFirst`, `Pack3BytesAndSkip1SwapSwapFirstOptimized` -> `pack3_bytes_and_skip1*` (Rust names are snake_case versions of these).
@@ -26,7 +26,7 @@ Tests:
 
 Fidelity: integer and byte-only. No float arithmetic, no tolerance. `FROM_16_TO_8` comes from `crate::fixed`.
 
-DIVERGENCE(pack16-3ch-skip1): out-of-range stores are dropped instead of written past the end of `buf` (C is UB there). The return position still advances. Recorded in port/DIVERGENCES.md. Differential tests always pass a full pixel.
+DIVERGENCE(pack16-3ch-skip1): out-of-range stores are dropped instead of written past the end of `buf` (C is UB there). The return position still advances. Recorded in docs/port/DIVERGENCES.md. Differential tests always pass a full pixel.
 
 STUBs: none existed for this unit (grep found no `STUB(pack16-3ch-skip1)` markers). None created or resolved.
 

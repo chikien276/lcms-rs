@@ -2,7 +2,7 @@
 
 > **DECISION 2026-11-30 (user): GPL-3.0 plugins are EXCLUDED.** `plugins/fast_float` and `plugins/threaded` are GPL-3.0; the Rust port is MIT-only and must not port, translate, or consult their code. All `ff*`, `threaded-*` and `test-fastfloat-diff` units are marked `"excluded"` in `units.json`. `lcms-diff` compiles only `src/*.c` (no `plugins/`). Any later SIMD/threading work must be designed clean-room from the MIT core, not from the plugin sources. Disregard plugin-related text elsewhere in this plan.
 
-Status: architecture baseline for the coding stages. The plan is based on 42 analysis specs in `port/analysis/*.md`. The unit list is in `port/units.json`, generated with validation: unique ids, every dependency resolves, no cycles, waves = longest dependency path.
+Status: architecture baseline for the coding stages. The plan is based on 42 analysis specs in `docs/port/analysis/*.md`. The unit list is in `docs/port/units.json`, generated with validation: unique ids, every dependency resolves, no cycles, waves = longest dependency path.
 
 Note: the global instruction to read `AGENTS.md` first could not be followed, because there is no `AGENTS.md` in this repository.
 
@@ -473,7 +473,7 @@ pub trait Scheduler: Send + Sync {
 - **Fix** undefined behaviour and memory-safety bugs: out-of-bounds reads, uninitialised reads, NULL dereferences, infinite tag-link cycles, `channels+extra > 16` overflows.
   - Pick the closest well-defined behaviour, e.g. clamp the index or return `Err`/`None`.
   - Mark the code `// DIVERGENCE(Dn): ...`.
-  - List the divergence in `port/DIVERGENCES.md`. The first unit that hits one creates the file.
+  - List the divergence in `docs/port/DIVERGENCES.md`. The first unit that hits one creates the file.
 - The analysis spec of each unit names the quirks. When it says "replicate", replicate.
 
 ### 4.3 no_std rules
@@ -543,7 +543,7 @@ Tests that hit a stub are `#[ignore = "STUB(owner)"]` until then. The orchestrat
   - On x86-64 add `-msse2 -mfpmath=sse`.
   - `CMS_DONT_USE_FAST_FLOOR`, `CMS_NO_HALF_SUPPORT` and `CMS_USE_BIG_ENDIAN` are left undefined.
 - `ref_libm.h` `#define`s `pow`, `exp`, `log`, `log10`, `sqrt`, `cbrt`, `sin`, `cos`, `atan`, `atan2`, `floor`, `ceil`, `fabs`, `powf`, `floorf` and `ceilf` to `lcmsref_*` symbols. `lcms-diff` exports those from Rust as `#[no_mangle] extern "C"` functions that call the same `libm` crate (D1).
-- Static C functions are reached through shim translation units (`lcms-diff/c/shim_pack.c` and similar) that `#include "../../src/cmspack.c"` and export `ref_Unroll4Bytes` etc. No C source is edited.
+- Static C functions are reached through shim translation units (`lcms-diff/c/shim_pack.c` and similar) that `#include "../../littlecms/src/cmspack.c"` and export `ref_Unroll4Bytes` etc. No C source is edited.
 - The C side gets a fixed clock: the shim overrides `time()` via `-Dtime=lcmsref_time`. Profile dates and IDs are therefore deterministic, and saved profiles compare byte for byte.
 - Helpers: `assert_bits_eq!(rust, c)` reports the first mismatching index with hex dumps; `assert_ulps!(a, b, n)` exists for documented `FIDELITY` exceptions only; `fmt_strategy()` covers all `TYPE_*` constants; `pixels_strategy(fmt, n)`.
 - How to run:
@@ -633,7 +633,7 @@ Each handler unit fills in its own rows. The registry unit's tests assert the fi
 
 ### 6.1 Plugins (not ported)
 
-The GPL-3.0 `fast_float` and `threaded` plugins are not part of the port (see the DECISION note at the top). Native multithreading in `lcms-std` is a clean-room design (`port/progress/scheduler-cleanroom.md`). Any future SIMD or fast paths are designed from the MIT core only.
+The GPL-3.0 `fast_float` and `threaded` plugins are not part of the port (see the DECISION note at the top). Native multithreading in `lcms-std` is a clean-room design (`docs/port/progress/scheduler-cleanroom.md`). Any future SIMD or fast paths are designed from the MIT core only.
 
 ### 6.3 Utils and samples
 
@@ -683,7 +683,7 @@ Fuzzing runs with `overflow-checks` and `debug-assertions` on. Any panic counts 
 | cmsxform.c | `_cmsTransform2toTransformAdaptor` and the `OldXform` legacy plugin path | only the v2 transform plugin is supported |
 | cmsio0.c | `UsrMutex` | per-profile mutex no longer needed (see D4) |
 | cmssm.c | `#if 0` VRML dump | disabled code |
-| utils/jpgicc, utils/tificc, tifdiff, utils-image helpers | all functions in `port/analysis/utils-image.md` | tools dropped (6.3) |
+| utils/jpgicc, utils/tificc, tifdiff, utils-image helpers | all functions in `docs/port/analysis/utils-image.md` | tools dropped (6.3) |
 | utils/samples | `itufax` (`ITU2Lab`, `Lab2ITU`, `main`, samplers), `mkcmy` (`Forward`, `Reverse`, `InitCargo`, `FreeCargo`, `main`), `mkgrayer` (`Forward`, `main`), `icctrans.c` | lcms1 API or MATLAB-only |
 | testbed | debug memory plug-in (`DebugMalloc`, `DebugFree`, `DebugRealloc`, ...), `CheckAllocContext` body, `CheckMutexPlugin` body | memory and mutex plugins removed |
 

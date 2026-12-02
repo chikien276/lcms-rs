@@ -1,6 +1,6 @@
 # types-scalars-1
 
-Files: lcms-rs/lcms-core/src/tagtypes/scalars.rs (replaces the STUB header; types-scalars-2 shares this file's module name but writes `scalars2.rs`), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended `types-scalars-1` section after the types-core section), lcms-rs/lcms-diff/tests/types_scalars_1.rs (new), port/DIVERGENCES.md (section types-scalars-1, appended).
+Files: lcms-core/src/tagtypes/scalars.rs (replaces the STUB header; types-scalars-2 shares this file's module name but writes `scalars2.rs`), lcms-diff/c/shim_cmstypes.c (appended `types-scalars-1` section after the types-core section), lcms-diff/tests/types_scalars_1.rs (new), docs/port/DIVERGENCES.md (section types-scalars-1, appended).
 
 Functions ported (C names, all in src/cmstypes.c):
 - `Type_XYZ_Read`, `Type_XYZ_Write`, `Type_XYZ_Dup` (`Free` = Drop), `DecideXYZtype` -> `XyzHandler`, `decide_xyz`
@@ -18,7 +18,7 @@ Fidelity (replicated from C):
 - Dup on arrays copies `n_items` items. Dup of XYZ, chromaticity and colorant order ignores n, as in C.
 - Read failures leave the stream position where C leaves it (XYZ reads 12 bytes at once, chromaticity reads per field, arrays read per item). The diff tests compare the position on failure.
 
-DIVERGENCE(types-scalars-1) (documented in port/DIVERGENCES.md):
+DIVERGENCE(types-scalars-1) (documented in docs/port/DIVERGENCES.md):
 1. Colorant order values with fewer than 16 entries: write and dup return `Err(Range)`. C reads past the array.
 2. Array writes and dups with `n_items` larger than the vector: `Err(Range)`. C reads past the array.
 

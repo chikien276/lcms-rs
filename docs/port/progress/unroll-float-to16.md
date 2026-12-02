@@ -1,9 +1,9 @@
 # unroll-float-to16 report
 
 ## Files
-- `lcms-rs/lcms-core/src/pack/unroll_f2_16.rs`: replaced the STUB body.
-- `lcms-rs/lcms-diff/c/shim_pack.c`: appended `ref_run_unroll_f2_16(which, fmt, w, accum, stride)` (zeroed `_cmsTRANSFORM`, InputFormat set).
-- `lcms-rs/lcms-diff/tests/unroll_f2_16.rs`: new differential tests.
+- `lcms-core/src/pack/unroll_f2_16.rs`: replaced the STUB body.
+- `lcms-diff/c/shim_pack.c`: appended `ref_run_unroll_f2_16(which, fmt, w, accum, stride)` (zeroed `_cmsTRANSFORM`, InputFormat set).
+- `lcms-diff/tests/unroll_f2_16.rs`: new differential tests.
 - No changes to `pack/mod.rs` (already declares the module).
 
 ## Functions ported (7)

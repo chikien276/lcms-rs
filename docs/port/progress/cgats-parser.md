@@ -1,11 +1,11 @@
 # cgats-parser
 
 ## Files
-- `lcms-rs/lcms-core/src/cgats/parse.rs` (was a STUB): the parser, plus 4 unit tests.
-- `lcms-rs/lcms-core/src/cgats/data.rs`: removed the `cook_pointers` stub (moved to parse.rs).
-- `lcms-rs/lcms-diff/c/shim_cgats.c`: appended `ref_IsMyBlock`, `ref_parse_dump`, `ref_parse_free`.
-- `lcms-rs/lcms-diff/tests/cgats_parser.rs` (new), `tests/cgats_dataset.rs` (un-ignored `set_by_name_on_fresh_table_matches_c`).
-- `port/DIVERGENCES.md`: appended `cgats-parser`.
+- `lcms-core/src/cgats/parse.rs` (was a STUB): the parser, plus 4 unit tests.
+- `lcms-core/src/cgats/data.rs`: removed the `cook_pointers` stub (moved to parse.rs).
+- `lcms-diff/c/shim_cgats.c`: appended `ref_IsMyBlock`, `ref_parse_dump`, `ref_parse_free`.
+- `lcms-diff/tests/cgats_parser.rs` (new), `tests/cgats_dataset.rs` (un-ignored `set_by_name_on_fresh_table_matches_c`).
+- `docs/port/DIVERGENCES.md`: appended `cgats-parser`.
 
 ## Functions ported (C -> Rust)
 `DataFormatSection` -> `It8::data_format_section`, `DataSection` -> `data_section`, `HeaderSection` -> `header_section` (WRITE_PAIR splitting by index arithmetic, `strict-cgats` feature honoured), `ReadType` -> `read_type`, `ParseIT8` -> `pub parse_it8(nosheet)`, `CookPointers` -> `pub(crate) cook_pointers`, `IsMyBlock` -> `pub fn is_my_block(&[u8]) -> i32`, `cmsIT8LoadFromMem` -> `It8::load_from_mem(ctx, &[u8]) -> Result<It8>` and `load_from_mem_with(ctx, data, Option<Box<dyn IncludeResolver>>)`. `IsMyFile` is file I/O (lcms-std, std-file-io); it only needs `is_my_block`.

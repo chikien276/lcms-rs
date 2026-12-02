@@ -1,10 +1,10 @@
 # pseq-dict
 
 ## Files
-- lcms-rs/lcms-core/src/named/seq.rs (STUB header replaced; `Seq::alloc`, `free`, `dup`; unit tests)
-- lcms-rs/lcms-core/src/named/dict.rs (STUB header replaced; `Dict::alloc`, `free`, `add_entry`, `dup`, `iter`, `len`, `is_empty`; unit tests)
-- lcms-rs/lcms-core/src/named/mod.rs (one shell change, see Notes: `DictEntry` name and value are `Vec<WChar>`, not `String`. Another unit edited the same file concurrently, the NamedColor fields. Both edits are present.)
-- lcms-rs/lcms-diff/tests/pseq_dict.rs (new; differential tests against the C `cmsSEQ` and `cmsDICT` API)
+- lcms-core/src/named/seq.rs (STUB header replaced; `Seq::alloc`, `free`, `dup`; unit tests)
+- lcms-core/src/named/dict.rs (STUB header replaced; `Dict::alloc`, `free`, `add_entry`, `dup`, `iter`, `len`, `is_empty`; unit tests)
+- lcms-core/src/named/mod.rs (one shell change, see Notes: `DictEntry` name and value are `Vec<WChar>`, not `String`. Another unit edited the same file concurrently, the NamedColor fields. Both edits are present.)
+- lcms-diff/tests/pseq_dict.rs (new; differential tests against the C `cmsSEQ` and `cmsDICT` API)
 
 ## C functions ported
 | C | Rust |
@@ -25,7 +25,7 @@
 - `name` and `value` are read up to their first NUL, like `DupWcs` (`mywcslen + 1` chars). `value: None` is NULL, and `Some(&[])` is a stored empty value. Display MLUs go through `Mlu::dup`, so an absent or empty MLU is stored as `None`.
 
 ## Spec correction
-- `port/analysis/cmsnamed.md` section 4.4 says a Seq dup with n == 0 "treat as success with empty vec". The C source says otherwise. `cmsDupProfileSequenceDescription` calls `_cmsCalloc(n = 0, ...)`, and `_cmsCallocDefaultFn` (cmserr.c) returns NULL when `Total == 0`, so the dup fails and returns NULL. `Seq::dup` returns None for an empty `seq`, as C does. The differential test `seq_dup_with_zero_descriptors_fails_in_both` confirms this (it sets the C `n` field to 0 directly).
+- `docs/port/analysis/cmsnamed.md` section 4.4 says a Seq dup with n == 0 "treat as success with empty vec". The C source says otherwise. `cmsDupProfileSequenceDescription` calls `_cmsCalloc(n = 0, ...)`, and `_cmsCallocDefaultFn` (cmserr.c) returns NULL when `Total == 0`, so the dup fails and returns NULL. `Seq::dup` returns None for an empty `seq`, as C does. The differential test `seq_dup_with_zero_descriptors_fails_in_both` confirms this (it sets the C `n` field to 0 directly).
 
 ## FIDELITY / DIVERGENCE notes
 - No DIVERGENCE(pseq-dict) entries. No undefined behaviour is fixed in these functions: the C asserts (`_cmsAssert(Name != NULL)`, `dict != NULL`) become required `&[WChar]` arguments and a non-optional `&Dict`.

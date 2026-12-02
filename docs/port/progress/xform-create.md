@@ -1,6 +1,6 @@
 # xform-create
 
-Files: lcms-rs/lcms-core/src/xform/create.rs (bodies), lcms-rs/lcms-core/tests/profile_io.rs (two tests un-ignored), lcms-rs/lcms-diff/tests/xform_create.rs (new).
+Files: lcms-core/src/xform/create.rs (bodies), lcms-core/tests/profile_io.rs (two tests un-ignored), lcms-diff/tests/xform_create.rs (new).
 
 Ported (C): cmsCreateExtendedTransform (`Transform::new_extended`), cmsCreateMultiprofileTransform(THR) (`new_multiprofile`), cmsCreateTransform(THR) (`new`), cmsCreateProofingTransform(THR) (`new_proofing`). Step order and flag mutation follow C exactly (NULLTRANSFORM early return, GAMUTCHECK clear/range check, NOCACHE for float, colour space checks, linear-RGB NOOPTIMIZE, link, channel check, alloc, white points, gamut pipeline, colorants, sequence, cache seed).
 

@@ -1,7 +1,7 @@
 # gmt-math-detect
 
-Files: lcms-rs/lcms-core/src/gmt/detect.rs, lcms-rs/lcms-core/src/xform/create.rs (stub replaced by import),
-lcms-rs/lcms-diff/tests/gmt_detect.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/gmt/detect.rs, lcms-core/src/xform/create.rs (stub replaced by import),
+lcms-diff/tests/gmt_detect.rs, docs/port/DIVERGENCES.md.
 
 Ported: cmsDesaturateLab (desaturate_lab), cmsDetectRGBProfileGamma (detect_rgb_profile_gamma),
 cmsDetectTAC (detect_tac), EstimateTAC (estimate_tac), cmsTACestimator (TacEstimator).

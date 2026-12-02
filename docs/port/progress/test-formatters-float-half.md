@@ -3,9 +3,9 @@
 C: `testbed/testcms2.c` 4164-4375.
 
 ## Files
-- `lcms-rs/lcms-core/tests/formatters_float_half.rs`: `check_single_formatter_float`, tests `formatters_float` (CheckFormattersFloat), `formatters_half` (CheckFormattersHalf), `change_buffer_format` (CheckOneRGB, CheckOneRGB_double, CheckChangeBufferFormat).
-- `lcms-rs/lcms-core/tests/formatters_float_formats.rs`: the 27-entry type list (order and duplicates kept), shared with the diff test.
-- `lcms-rs/lcms-diff/tests/testbed_formatters_float_half.rs`, `lcms-rs/lcms-diff/c/shim_formatters_float.c` (C `_cmsGetFormatter` float pack/unpack pair).
+- `lcms-core/tests/formatters_float_half.rs`: `check_single_formatter_float`, tests `formatters_float` (CheckFormattersFloat), `formatters_half` (CheckFormattersHalf), `change_buffer_format` (CheckOneRGB, CheckOneRGB_double, CheckChangeBufferFormat).
+- `lcms-core/tests/formatters_float_formats.rs`: the 27-entry type list (order and duplicates kept), shared with the diff test.
+- `lcms-diff/tests/testbed_formatters_float_half.rs`, `lcms-diff/c/shim_formatters_float.c` (C `_cmsGetFormatter` float pack/unpack pair).
 
 ## Tests
 - core: formatters_float, formatters_half pass; change_buffer_format ignored.

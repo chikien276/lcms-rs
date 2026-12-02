@@ -1,10 +1,10 @@
 # namedcolor-list
 
 ## Files
-- lcms-rs/lcms-core/src/named/ncl.rs (STUB header replaced; `impl NamedColorList` plus unit tests)
-- lcms-rs/lcms-core/src/named/mod.rs (field types only: `NamedColor::name`, `NamedColorList::prefix`, `NamedColorList::suffix` changed from `String` to `Vec<u8>`; see Signature notes)
-- lcms-rs/lcms-diff/tests/namedcolor_list.rs (new; differential tests against the C `cmsNAMEDCOLORLIST` API)
-- port/DIVERGENCES.md (appended section `namedcolor-list`)
+- lcms-core/src/named/ncl.rs (STUB header replaced; `impl NamedColorList` plus unit tests)
+- lcms-core/src/named/mod.rs (field types only: `NamedColor::name`, `NamedColorList::prefix`, `NamedColorList::suffix` changed from `String` to `Vec<u8>`; see Signature notes)
+- lcms-diff/tests/namedcolor_list.rs (new; differential tests against the C `cmsNAMEDCOLORLIST` API)
+- docs/port/DIVERGENCES.md (appended section `namedcolor-list`)
 
 ## C functions ported
 | C | Rust |

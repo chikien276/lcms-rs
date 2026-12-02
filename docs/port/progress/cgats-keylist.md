@@ -1,5 +1,5 @@
 # cgats-keylist
-Files: lcms-rs/lcms-core/src/cgats/keylist.rs (was STUB), lcms-rs/lcms-core/src/cgats/types.rs (KeyVal gains `next_subkey`), lcms-rs/lcms-diff/tests/cgats_keylist.rs (new), lcms-rs/lcms-diff/c/shim_cgats.c (appended ref_kl_* helpers), port/DIVERGENCES.md.
+Files: lcms-core/src/cgats/keylist.rs (was STUB), lcms-core/src/cgats/types.rs (KeyVal gains `next_subkey`), lcms-diff/tests/cgats_keylist.rs (new), lcms-diff/c/shim_cgats.c (appended ref_kl_* helpers), docs/port/DIVERGENCES.md.
 Ported: IsAvailableOnList -> is_available_on_list, AddToList -> add_to_list, AddAvailableProperty -> add_available_property, AddAvailableSampleID -> add_available_sample_id.
 Tests: 4 unit tests; 2 diff tests (20k random op sequences over 2 lists comparing results, LastPtr and the full list with NextSubkey links; directed quirk case). All pass.
 DIVERGENCE: see DIVERGENCES.md (next_subkey field; duplicate-key error returned rather than SynError'd).

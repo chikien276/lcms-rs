@@ -1,6 +1,6 @@
 # opt-linearize
 
-Files: lcms-rs/lcms-core/src/opt/linearize.rs (new body), lcms-rs/lcms-core/src/opt/mod.rs (STUB(opt-linearize) forwarder now calls linearize::optimize_by_computing_linearization), lcms-rs/lcms-diff/c/shim_opt.c (appended ref_linearize), lcms-rs/lcms-diff/tests/opt_linearize.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/opt/linearize.rs (new body), lcms-core/src/opt/mod.rs (STUB(opt-linearize) forwarder now calls linearize::optimize_by_computing_linearization), lcms-diff/c/shim_opt.c (appended ref_linearize), lcms-diff/tests/opt_linearize.rs, docs/port/DIVERGENCES.md.
 
 Ported: OptimizeByComputingLinearization (reuses is_degenerated, slope_limiting, xform_sampler16, fix_white_misalignment, Prelin8, Prelin16).
 

@@ -21,7 +21,7 @@
 - cargo clippy --workspace: warnings only (style lints), no errors
 - wasm32 no_std build of lcms-core: ok
 - STUB( markers: see count in final report; all owners are wave >= 9 (or pending generic module-root markers pcs-*/io1-*/gmt-*/utils-*); none owned by waves <= 8
-- DIVERGENCE markers: every unit id in source has an entry in port/DIVERGENCES.md
+- DIVERGENCE markers: every unit id in source has an entry in docs/port/DIVERGENCES.md
 
 ## Fixes made
 None needed.

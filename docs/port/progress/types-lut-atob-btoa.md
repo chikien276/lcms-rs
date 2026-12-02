@@ -1,6 +1,6 @@
 # types-lut-atob-btoa
 
-Files: lcms-rs/lcms-core/src/tagtypes/lutv4.rs (appended), lcms-rs/lcms-core/src/tagtypes/registry.rs (rows 18, 19 filled), lcms-rs/lcms-diff/c/shim_cmstypes.c (appended `ref_ab_read`, `ref_ab_write`), lcms-rs/lcms-diff/tests/types_lut_atob_btoa.rs.
+Files: lcms-core/src/tagtypes/lutv4.rs (appended), lcms-core/src/tagtypes/registry.rs (rows 18, 19 filled), lcms-diff/c/shim_cmstypes.c (appended `ref_ab_read`, `ref_ab_write`), lcms-diff/tests/types_lut_atob_btoa.rs.
 
 Ported (C names): Type_LUTA2B_Read/Write/Dup/Free -> `type_lut_a2b_read/write`, `type_lut_ab_dup`, `LutA2BHandler` (Free is Drop); Type_LUTB2A_* -> `type_lut_b2a_read/write`, `LutB2AHandler`. Pattern matching uses `Pipeline::check_and_retrieve`. Quirks replicated: A2B read validates channel counts after the directory, B2A before the padding; A2B write accepts an empty pipeline (all-zero directory), B2A write rejects it; channel limit is `>= 16`.
 

@@ -1,13 +1,13 @@
 # diff-harness report
 
 ## Files
-lcms-rs/lcms-diff/{Cargo.toml (build.rs, cc build-dep, proptest as normal dep), build.rs, c/ref_libm.h, c/shim_pack.c, c/shim_intrp.c, src/{lib,libm_export,ffi,cmp,strat}.rs, tests/smoke.rs}
+lcms-diff/{Cargo.toml (build.rs, cc build-dep, proptest as normal dep), build.rs, c/ref_libm.h, c/shim_pack.c, c/shim_intrp.c, src/{lib,libm_export,ffi,cmp,strat}.rs, tests/smoke.rs}
 
 ## What it does
 - build.rs: cc-compiles src/*.c only (no plugins): -O2 -std=c99 -ffp-contract=off -fno-fast-math -fno-strict-aliasing -DCMS_NO_REGISTER_KEYWORD, `-include c/ref_libm.h`; -msse2 -mfpmath=sse only on x86_64. FAST_FLOOR/NO_HALF/BIG_ENDIAN undefined.
 - ref_libm.h: routes pow exp log log10 sqrt cbrt sin cos atan atan2 floor ceil fabs powf floorf ceilf and time() to lcmsref_*. Rust exports (libm crate) with per-function call counters (`call_count(name)`, `reset_counters()`).
 - Fixed clock: `lcmsref_time`, default 1_700_000_000 (`set_fixed_time`). Profile creation dates and saved profiles are deterministic.
-- Shim convention: any c/shim_<x>.c that `#include "../../../src/cmsX.c"` REPLACES cmsX.c in the build (build.rs parses the include) and may export `ref_*` wrappers of statics. Provided: shim_pack.c (ref_UnrollChunkyBytes), shim_intrp.c (ref_LinLerp1D, ref_Eval1Input). Later units add shims/decls in ffi.rs.
+- Shim convention: any c/shim_<x>.c that `#include "../../littlecms/src/cmsX.c"` REPLACES cmsX.c in the build (build.rs parses the include) and may export `ref_*` wrappers of statics. Provided: shim_pack.c (ref_UnrollChunkyBytes), shim_intrp.c (ref_LinLerp1D, ref_Eval1Input). Later units add shims/decls in ffi.rs.
 - ffi.rs: hand-written decls (sRGB profile, save to mem, MD5 ID, tone curves, shim exports) + `save_profile_to_vec`.
 - cmp.rs: bits_eq / first_mismatch / hex_window / ulp_diff / bytes_eq, macros `assert_bits_eq!`, `assert_ulps!`.
 - strat.rs: fmt_strategy (composed from bit layout, independent of TYPE_* consts which core-pixel-format has not filled yet), named_formats, pixel_size, pixels_strategy, float_pixels_strategy, edge_f32/edge_u16.

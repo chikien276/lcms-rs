@@ -1,14 +1,14 @@
 # test-registry-fixtures report
 
-Unit: `test-registry-fixtures` (wave 3, module `lcms-core/tests`). Source: `testbed/testcms2.c` `main()` and `PrintSupportedIntents`. Spec: `port/analysis/testcms2-c.md` (section 2, `main` and `PrintSupportedIntents` rows; section 6, T1). Depends on `test-harness` (done).
+Unit: `test-registry-fixtures` (wave 3, module `lcms-core/tests`). Source: `testbed/testcms2.c` `main()` and `PrintSupportedIntents`. Spec: `docs/port/analysis/testcms2-c.md` (section 2, `main` and `PrintSupportedIntents` rows; section 6, T1). Depends on `test-harness` (done).
 
 ## Files
-- `lcms-rs/lcms-core/tests/common/registry.rs` (new): the ordered table `CHECKS` (167 rows, C order), `CheckSpec`, `Group`, `Kind`, `Options` and `parse_args` (argc rules of `main`), `should_run`, `DEFAULT_INTENTS`, `format_supported_intents`, `print_supported_intents`, `LCMS_VERSION`.
-- `lcms-rs/lcms-core/tests/common/mod.rs`: one line, `pub mod registry;` (test-harness file, mod line only).
-- `lcms-rs/lcms-core/tests/registry.rs` (new): 13 tests (12 run, 1 ignored on a STUB).
-- `lcms-rs/lcms-core/src/intents/registry.rs`: added the signature `supported_intents(&Context) -> Vec<(u32, String)>` with `todo!("STUB(intents-registry)")`, per PLAN 4.6, so PrintSupportedIntents compiles against its final signature.
-- `lcms-rs/lcms-diff/src/ffi.rs`: decls for `cmsGetEncodedCMMversion` and `cmsGetSupportedIntents`.
-- `lcms-rs/lcms-diff/tests/testbed_registry.rs` (new): 6 differential tests (5 run, 1 ignored on a STUB).
+- `lcms-core/tests/common/registry.rs` (new): the ordered table `CHECKS` (167 rows, C order), `CheckSpec`, `Group`, `Kind`, `Options` and `parse_args` (argc rules of `main`), `should_run`, `DEFAULT_INTENTS`, `format_supported_intents`, `print_supported_intents`, `LCMS_VERSION`.
+- `lcms-core/tests/common/mod.rs`: one line, `pub mod registry;` (test-harness file, mod line only).
+- `lcms-core/tests/registry.rs` (new): 13 tests (12 run, 1 ignored on a STUB).
+- `lcms-core/src/intents/registry.rs`: added the signature `supported_intents(&Context) -> Vec<(u32, String)>` with `todo!("STUB(intents-registry)")`, per PLAN 4.6, so PrintSupportedIntents compiles against its final signature.
+- `lcms-diff/src/ffi.rs`: decls for `cmsGetEncodedCMMversion` and `cmsGetSupportedIntents`.
+- `lcms-diff/tests/testbed_registry.rs` (new): 6 differential tests (5 run, 1 ignored on a STUB).
 
 ## Functions ported (C -> Rust)
 - `main` (registry part) -> `common::registry::CHECKS` table plus `Options`/`parse_args`/`should_run`. Counts: 8 base rows (`CheckBaseTypes` ... `CreateTestProfiles`), 142 core rows (6 exhaustive), 17 plugin rows. Total 167. Setup rows (`CreateTestProfiles`, `CreateNamedColorProfile`) are marked `Kind::Setup`.

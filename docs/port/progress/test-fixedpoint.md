@@ -1,12 +1,12 @@
 # test-fixedpoint
 
 Unit: `test-fixedpoint` (wave 3, module `lcms-core/tests`). C source: `testbed/testcms2.c` lines 792-825 and 891-994.
-Spec: `port/analysis/testcms2-a.md` sections 2, 4.1, 4.2, 7.
+Spec: `docs/port/analysis/testcms2-a.md` sections 2, 4.1, 4.2, 7.
 
 ## Files
-- `lcms-rs/lcms-core/tests/fixedpoint.rs` (new): Rust port of the 7 checks, `mod common;` harness.
-- `lcms-rs/lcms-diff/tests/testbed_fixedpoint.rs` (new): differential tests against the C reference.
-- `port/progress/test-fixedpoint.md` (this report).
+- `lcms-core/tests/fixedpoint.rs` (new): Rust port of the 7 checks, `mod common;` harness.
+- `lcms-diff/tests/testbed_fixedpoint.rs` (new): differential tests against the C reference.
+- `docs/port/progress/test-fixedpoint.md` (this report).
 No library source, no shim, no STUB and no DIVERGENCE was touched or added.
 
 ## Functions ported (C -> Rust tests)

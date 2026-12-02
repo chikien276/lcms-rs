@@ -1,6 +1,6 @@
 # virt-transform2devicelink
 
-Files: lcms-rs/lcms-core/src/virt/devicelink.rs (STUB replaced), lcms-rs/lcms-diff/tests/virt_transform2devicelink.rs.
+Files: lcms-core/src/virt/devicelink.rs (STUB replaced), lcms-diff/tests/virt_transform2devicelink.rs.
 
 Ported (C names): FixColorSpaces, CreateNamedColorDevicelink, cmsAllowedLUT / AllowedLUTTypes, CheckOne, FindCombination, cmsTransform2DeviceLink.
 Rust API: `transform_to_device_link(&mut Transform, version, flags)` and `_with_clock`; `fix_color_spaces`, `find_combination`, `check_one`, `ALLOWED_LUT_TYPES`.

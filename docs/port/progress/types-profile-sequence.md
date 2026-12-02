@@ -1,11 +1,11 @@
 # types-profile-sequence
 
 ## Files
-- lcms-rs/lcms-core/src/tagtypes/pseq.rs (STUB header replaced; handlers, readers and writers; 9 unit tests)
-- lcms-rs/lcms-core/src/tagtypes/registry.rs (two rows added at index 14 `pseq` and 28 `psid`, plus one `use` line)
-- lcms-rs/lcms-diff/c/shim_cmstypes.c (section `types-profile-sequence` appended: `ref_ps_read`, `ref_ps_build_write`)
-- lcms-rs/lcms-diff/tests/types_profile_sequence.rs (new; 8 differential tests)
-- lcms-rs/lcms-diff/tests/types_registry.rs (cross-unit: `PENDING_SIGS` loses PROFILE_SEQUENCE_DESC and PROFILE_SEQUENCE_ID, count 36 - 9 becomes 36 - 7, as that file's rule requires)
+- lcms-core/src/tagtypes/pseq.rs (STUB header replaced; handlers, readers and writers; 9 unit tests)
+- lcms-core/src/tagtypes/registry.rs (two rows added at index 14 `pseq` and 28 `psid`, plus one `use` line)
+- lcms-diff/c/shim_cmstypes.c (section `types-profile-sequence` appended: `ref_ps_read`, `ref_ps_build_write`)
+- lcms-diff/tests/types_profile_sequence.rs (new; 8 differential tests)
+- lcms-diff/tests/types_registry.rs (cross-unit: `PENDING_SIGS` loses PROFILE_SEQUENCE_DESC and PROFILE_SEQUENCE_ID, count 36 - 9 becomes 36 - 7, as that file's rule requires)
 
 ## C functions ported
 | C | Rust |
@@ -42,7 +42,7 @@ Handlers: `ProfileSequenceDescHandler` (`pseq`), `ProfileSequenceIdHandler` (`ps
 - Not run: `PROPTEST_CASES` above the default; the nightly `--include-ignored` set (none for this unit).
 
 ## FIDELITY / DIVERGENCE notes
-- No DIVERGENCE(types-profile-sequence) entries. No undefined behaviour in these functions needed fixing. `port/DIVERGENCES.md` is unchanged by this unit.
+- No DIVERGENCE(types-profile-sequence) entries. No undefined behaviour in these functions needed fixing. `docs/port/DIVERGENCES.md` is unchanged by this unit.
 - Quirks replicated, confirmed against the C build by the differential tests:
   1. A v2 `desc` value is padded by the writer to a 4-byte multiple (`SaveDescription` -> `Type_Text_Description_Write`), but `Type_Text_Description_Read` does not consume the padding. A pseq record with a v2 `desc` manufacturer whose length needs padding therefore misreads the model value. Round trips of such pseq tags fail in C too. The unit test uses one-character texts (aligned) for v2.
   2. A `text` embedded value reads `SizeOfTag` bytes, not just its text. The size passed on is the one that stands at that point in the record (`SizeOfTag` is not reduced by embedded values).

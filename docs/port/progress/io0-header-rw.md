@@ -1,5 +1,5 @@
 # io0-header-rw
-Files: lcms-rs/lcms-core/src/profile/header.rs (new body), profile/mod.rs (open_mem/open_io moved to header.rs), lcms-rs/lcms-diff/c/shim_io0_version.c (appended wrappers: ref_compatible_types, ref_push_tag_slot, ref_write_header), lcms-rs/lcms-diff/tests/io0_header_rw.rs, port/DIVERGENCES.md.
+Files: lcms-core/src/profile/header.rs (new body), profile/mod.rs (open_mem/open_io moved to header.rs), lcms-diff/c/shim_io0_version.c (appended wrappers: ref_compatible_types, ref_push_tag_slot, ref_write_header), lcms-diff/tests/io0_header_rw.rs, docs/port/DIVERGENCES.md.
 Ported: _cmsReadHeader (read_header), _cmsWriteHeader (write_header), CompatibleTypes (compatible_types), cmsOpenProfileFromMem(THR) (Profile::open_mem), cmsOpenProfileFromIOhandler(2)THR (Profile::open_io).
 Tests: 11 unit tests (header.rs), 8 diff tests (3 proptests x 20000 cases: structured, mutated, random bytes; edge cases; IO-handler variants; write_header byte-exact over random fields/slots; CompatibleTypes over all pairs of ~60 signatures). All pass in release. Workspace and wasm32 no_std builds OK.
 Hidden test hooks (pub, doc(hidden)): compatible_tag_sigs, Profile::push_raw_tag_slot, raw_tag_link, write_header_to.

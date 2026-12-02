@@ -1,11 +1,11 @@
 # types-curves
 
 Files touched:
-- lcms-rs/lcms-core/src/tagtypes/curves.rs (replaces the STUB(types-curves) file)
-- lcms-rs/lcms-diff/c/shim_cmstypes.c (appended section `types-curves`; the file still replaces src/cmstypes.c)
-- lcms-rs/lcms-diff/tests/types_curves.rs (new)
-- port/DIVERGENCES.md (appended section `types-curves`)
-- port/progress/types-curves.md (this file)
+- lcms-core/src/tagtypes/curves.rs (replaces the STUB(types-curves) file)
+- lcms-diff/c/shim_cmstypes.c (appended section `types-curves`; the file still replaces src/cmstypes.c)
+- lcms-diff/tests/types_curves.rs (new)
+- docs/port/DIVERGENCES.md (appended section `types-curves`)
+- docs/port/progress/types-curves.md (this file)
 
 Functions ported (C names, src/cmstypes.c):
 - Type_Curve_Read -> `read_curve`; Type_Curve_Write -> `write_curve`; Type_Curve_Dup/Free -> `CurveHandler::dup` (Clone) and Drop

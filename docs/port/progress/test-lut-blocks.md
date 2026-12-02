@@ -1,6 +1,6 @@
 # test-lut-blocks
 
-Files: lcms-rs/lcms-core/tests/lut_blocks.rs (11 tests), lcms-rs/lcms-diff/tests/lut_blocks.rs (5 diff tests).
+Files: lcms-core/tests/lut_blocks.rs (11 tests), lcms-diff/tests/lut_blocks.rs (5 diff tests).
 Ported (testcms2.c 3155-3411): CheckLUTcreation, AddIdentityMatrix, AddIdentityCLUTfloat, AddIdentityCLUT16, Add3GammaCurves,
 CheckFloatLUT, Check16LUT, CheckStagesLUT, CheckFullLUT, Check1StageLUT, Check2StageLUT, Check2Stage16LUT, Check3StageLUT, Check3Stage16LUT.
 Check4StageLUT belongs to test-pipeline-chains. No STUBs, no DIVERGENCEs.

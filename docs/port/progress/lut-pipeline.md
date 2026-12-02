@@ -1,6 +1,6 @@
 # lut-pipeline
 
-Files: lcms-rs/lcms-core/src/lut/pipeline.rs (implemented), lcms-rs/lcms-diff/tests/lut_pipeline.rs (new).
+Files: lcms-core/src/lut/pipeline.rs (implemented), lcms-diff/tests/lut_pipeline.rs (new).
 
 Ported (cmslut.c): BlessLUT, _LUTeval16, _LUTevalFloat, cmsPipelineAlloc, cmsGetPipelineContextID (dropped, D11), InputChannels/OutputChannels, cmsPipelineFree (Drop), Eval16, EvalFloat, Dup, InsertStage, UnlinkStage, Cat, SetSaveAs8bitsFlag, GetPtrToFirst/LastStage, StageCount, _cmsPipelineSetOptimizationParameters (set_optimized), CheckAndRetreiveStages (delegates to stage.rs).
 New API: Pipeline::{dup, input_channels, output_channels, stage_count, first_stage, last_stage, set_save_as_8bits, save_as_8bits}.

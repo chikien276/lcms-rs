@@ -1,6 +1,6 @@
 # pack-from-float-generic report
 
-Files: lcms-rs/lcms-core/src/pack/from_float.rs (replaced STUB), lcms-rs/lcms-diff/c/shim_pack.c (appended ref_Pack*FromFloat), lcms-rs/lcms-diff/tests/pack_from_float_generic.rs (new), port/DIVERGENCES.md (entry).
+Files: lcms-core/src/pack/from_float.rs (replaced STUB), lcms-diff/c/shim_pack.c (appended ref_Pack*FromFloat), lcms-diff/tests/pack_from_float_generic.rs (new), docs/port/DIVERGENCES.md (entry).
 
 Ported: PackBytesFromFloat, PackWordsFromFloat, PackFloatsFromFloat, PackDoublesFromFloat (one shared generic body; f64 arithmetic, per-variant stride divisor, rotate quirk for SwapFirst with Extra == 0).
 

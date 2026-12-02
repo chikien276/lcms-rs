@@ -1,6 +1,6 @@
 # test-interp-nd
 
-Files: lcms-rs/lcms-core/tests/interp_nd.rs, lcms-rs/lcms-diff/tests/testbed_interp_nd.rs.
+Files: lcms-core/tests/interp_nd.rs, lcms-diff/tests/testbed_interp_nd.rs.
 
 Ported (C testbed names): Fn8D1/2/3, Sampler3D..8D (one `sampler_nd`), CheckOne3D..8D (`check_one`),
 Check3Dinterp, Check3DinterpGranular, Check4Dinterp, Check4DinterpGranular, Check5D..8DinterpGranular,

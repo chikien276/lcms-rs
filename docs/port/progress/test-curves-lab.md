@@ -1,12 +1,12 @@
 # test-curves-lab
 
-Source: testbed/testcms2.c 6076-6395. Spec: port/analysis/testcms2-b.md (T9).
+Source: testbed/testcms2.c 6076-6395. Spec: docs/port/analysis/testcms2-b.md (T9).
 
 ## Files
-- lcms-rs/lcms-core/tests/common/curves_lab.rs (new; `pub mod curves_lab;` added to common/mod.rs)
-- lcms-rs/lcms-core/tests/curves_lab.rs (new, 4 tests)
-- lcms-rs/lcms-diff/c/shim_curves_lab.c (new; includes testcms2.c unmodified, symbols renamed lcms_cl_*)
-- lcms-rs/lcms-diff/tests/testbed_curves_lab.rs (new, 5 tests)
+- lcms-core/tests/common/curves_lab.rs (new; `pub mod curves_lab;` added to common/mod.rs)
+- lcms-core/tests/curves_lab.rs (new, 4 tests)
+- lcms-diff/c/shim_curves_lab.c (new; includes testcms2.c unmodified, symbols renamed lcms_cl_*)
+- lcms-diff/tests/testbed_curves_lab.rs (new, 5 tests)
 
 ## Ported
 CheckCurvesOnlyTransforms, CheckOneLab, CheckSeveralLab, OneTrivialLab, CheckFloatLabTransforms,

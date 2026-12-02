@@ -1,6 +1,6 @@
 # icc-link report
 
-Files: lcms-rs/lcms-core/src/intents/link.rs (new body), lcms-rs/lcms-diff/tests/icc_link.rs.
+Files: lcms-core/src/intents/link.rs (new body), lcms-diff/tests/icc_link.rs.
 
 Ported: DefaultICCintents (`default_icc_intents`), _cmsDefaultICCintents (`cms_default_icc_intents`, `DefaultIccLinker`),
 _cmsLinkProfiles (`link_profiles`: BPC rules on a private copy of the BPC array, SearchIntent dispatch, plug-in or built-in).

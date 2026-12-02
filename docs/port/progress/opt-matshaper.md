@@ -1,6 +1,6 @@
 # opt-matshaper
 
-Files: lcms-core/src/opt/matshaper.rs (new body), lcms-core/src/opt/mod.rs (STUB removed, DEFAULT_OPTIMIZATIONS points at matshaper::optimize_matrix_shaper, ignore removed), lcms-diff/c/shim_opt.c (ref_matshaper appended), lcms-diff/tests/opt_matshaper.rs (new), lcms-diff/tests/opt_registry.rs (un-ignored clip_chain test), port/DIVERGENCES.md.
+Files: lcms-core/src/opt/matshaper.rs (new body), lcms-core/src/opt/mod.rs (STUB removed, DEFAULT_OPTIMIZATIONS points at matshaper::optimize_matrix_shaper, ignore removed), lcms-diff/c/shim_opt.c (ref_matshaper appended), lcms-diff/tests/opt_matshaper.rs (new), lcms-diff/tests/opt_registry.rs (un-ignored clip_chain test), docs/port/DIVERGENCES.md.
 
 Ported: FreeMatShaper/DupMatShaper (Drop/Clone with Arc tables), MatShaperEval16, FillFirstShaper, FillSecondShaper, SetMatShaper, OptimizeMatrixShaper.
 

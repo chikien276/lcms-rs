@@ -1,7 +1,7 @@
 # core-pixel-format report
 
 ## Files
-- `lcms-rs/lcms-core/src/format.rs`: edited in place. The `PixelFormat` newtype, the `Formatter`/`TransformInfo`/`Stride` plumbing from infra-workspace are unchanged. The tests module is replaced.
+- `lcms-core/src/format.rs`: edited in place. The `PixelFormat` newtype, the `Formatter`/`TransformInfo`/`Stride` plumbing from infra-workspace are unchanged. The tests module is replaced.
 - No other files touched. `types.rs`, `lib.rs` and the C sources are unchanged.
 
 ## C items ported
@@ -43,4 +43,4 @@
 - No fixes needed. Verdict: pass.
 
 ## Differential follow-up
-lcms-diff/tests added (see port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.
+lcms-diff/tests added (see docs/port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.

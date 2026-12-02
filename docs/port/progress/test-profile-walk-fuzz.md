@@ -1,7 +1,7 @@
 # test-profile-walk-fuzz
 
-Files: lcms-rs/lcms-core/src/walk.rs (new, `pub mod walk` #[doc(hidden)] in lib.rs), lcms-rs/lcms-core/tests/walk.rs,
-lcms-rs/lcms-diff/tests/walk_fuzz.rs, lcms-rs/fuzz/Cargo.toml and fuzz/fuzz_targets/{profile_all, profile_roundtrip,
+Files: lcms-core/src/walk.rs (new, `pub mod walk` #[doc(hidden)] in lib.rs), lcms-core/tests/walk.rs,
+lcms-diff/tests/walk_fuzz.rs, fuzz/Cargo.toml and fuzz/fuzz_targets/{profile_all, profile_roundtrip,
 transform_build, pipeline_eval, tag_types, cgats_parse, postscript, cube_parse, it8_roundtrip}.rs.
 
 Ported (fuzzers.c): ReadAllTags, ReadAllRAWTags, FetchInfo, FetchAllInfos, ReadAllLUTS, GenerateCSA, GenerateCRD,

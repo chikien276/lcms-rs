@@ -1,9 +1,9 @@
 # registry-backfill-wave6
 
 ## Files touched
-- lcms-rs/lcms-core/src/tagtypes/registry.rs: 27 rows filled in SUPPORTED_TAG_TYPES (C order, incl. Corbis row 26 and Monaco row 27 via AliasHandler); the `table_rows_follow_c_order` unit test now checks a subsequence of C order.
-- lcms-rs/lcms-diff/tests/types_registry.rs: `builtin_table_is_complete` (ignored) replaced by `registered_rows_are_complete_and_ordered` (with a PENDING_SIGS list) and `every_registered_type_round_trips_like_c`.
-- lcms-rs/lcms-diff/c/shim_cmstypes.c: appended `ref_treg_roundtrip` (uses `_cmsGetTagTypeHandler`).
+- lcms-core/src/tagtypes/registry.rs: 27 rows filled in SUPPORTED_TAG_TYPES (C order, incl. Corbis row 26 and Monaco row 27 via AliasHandler); the `table_rows_follow_c_order` unit test now checks a subsequence of C order.
+- lcms-diff/tests/types_registry.rs: `builtin_table_is_complete` (ignored) replaced by `registered_rows_are_complete_and_ordered` (with a PENDING_SIGS list) and `every_registered_type_round_trips_like_c`.
+- lcms-diff/c/shim_cmstypes.c: appended `ref_treg_roundtrip` (uses `_cmsGetTagTypeHandler`).
 
 ## Rows registered (27 of 36)
 0,1,2,3,4,5,6,7,8,11,12,13,15,16,17,20,21,23,24,25,26,27,30,32,33,34,35.

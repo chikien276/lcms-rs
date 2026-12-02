@@ -1,7 +1,7 @@
 # test-plugin-opt-intent-xform
 
-Files: lcms-rs/lcms-core/tests/common/plugin_opt_intent_xform.rs (plug-ins), lcms-rs/lcms-core/tests/plugin_opt_intent_xform.rs (8 tests),
-lcms-rs/lcms-diff/c/shim_plugin_opt_intent_xform.c, lcms-rs/lcms-diff/tests/testbed_plugin_opt_intent_xform.rs (5 diff tests),
+Files: lcms-core/tests/common/plugin_opt_intent_xform.rs (plug-ins), lcms-core/tests/plugin_opt_intent_xform.rs (8 tests),
+lcms-diff/c/shim_plugin_opt_intent_xform.c, lcms-diff/tests/testbed_plugin_opt_intent_xform.rs (5 diff tests),
 `pub mod plugin_opt_intent_xform` in tests/common/mod.rs.
 
 Ported (testbed/testplugin.c): FastEvaluateCurves, MyOptimize, CheckOptimizationPlugin, MyNewIntent, CheckIntentPlugin,

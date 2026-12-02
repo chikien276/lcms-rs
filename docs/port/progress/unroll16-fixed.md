@@ -1,11 +1,11 @@
 # unroll16-fixed report
 
 ## Files
-- `lcms-rs/lcms-core/src/pack/unroll16.rs`: replaced the STUB marker with the 31 fixed-layout unrollers and 7 unit tests.
-- `lcms-rs/lcms-diff/c/shim_pack.c`: appended `REF_UNROLL_FIXED(...)` wrappers, one `ref_<Name>` per C function. No existing lines changed.
-- `lcms-rs/lcms-diff/tests/unroll16_fixed.rs`: new differential test file (4 tests).
-- `port/DIVERGENCES.md`: appended an `unroll16-fixed` section (1 entry).
-- `port/progress/unroll16-fixed.md`: this report.
+- `lcms-core/src/pack/unroll16.rs`: replaced the STUB marker with the 31 fixed-layout unrollers and 7 unit tests.
+- `lcms-diff/c/shim_pack.c`: appended `REF_UNROLL_FIXED(...)` wrappers, one `ref_<Name>` per C function. No existing lines changed.
+- `lcms-diff/tests/unroll16_fixed.rs`: new differential test file (4 tests).
+- `docs/port/DIVERGENCES.md`: appended an `unroll16-fixed` section (1 entry).
+- `docs/port/progress/unroll16-fixed.md`: this report.
 - Not touched: `pack/mod.rs` (already declares `pub mod unroll16;`), the C sources, `units.json`, `PLAN.md`.
 
 ## C functions ported (src/cmspack.c, 31 total, matching units.json)
@@ -41,7 +41,7 @@
 
 ## FIDELITY / DIVERGENCE
 - FIDELITY: none. All outputs are bit-exact against C on every input tested.
-- DIVERGENCE(unroll16-fixed) D10 (documented in `port/DIVERGENCES.md`): a read past the end of `buf` returns 0 for the missing bytes.
+- DIVERGENCE(unroll16-fixed) D10 (documented in `docs/port/DIVERGENCES.md`): a read past the end of `buf` returns 0 for the missing bytes.
   C reads out of bounds there (UB). Rust never panics. For full pixels the output is identical, and the diff tests always pass full pixels.
 
 ## STUBs

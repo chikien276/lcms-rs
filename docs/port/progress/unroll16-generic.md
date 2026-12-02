@@ -1,5 +1,5 @@
 # unroll16-generic report
-Files: lcms-rs/lcms-core/src/pack/unroll16_generic.rs (impl + 4 unit tests), lcms-rs/lcms-diff/tests/unroll16_generic.rs (new), lcms-rs/lcms-diff/c/shim_pack.c (appended `ref_unroll16_generic`), port/DIVERGENCES.md (appended).
+Files: lcms-core/src/pack/unroll16_generic.rs (impl + 4 unit tests), lcms-diff/tests/unroll16_generic.rs (new), lcms-diff/c/shim_pack.c (appended `ref_unroll16_generic`), docs/port/DIVERGENCES.md (appended).
 Ported: UnrollChunkyBytes, UnrollPlanarBytes, UnrollAnyWords, UnrollAnyWordsPremul, UnrollPlanarWords, UnrollPlanarWordsPremul (`unroll_*` snake_case, `Unroll16` signature, `pos` = byte offset).
 Tests: 6 proptest differential tests (1e5 cases each, random format words nChan 1..15, Extra 0..7, all swap/flavor/endian/premul flags, random buffers and strides) all pass bit-exact; 4 unit tests pass.
 Fidelity: quirks kept (reverse before unpremul in byte unrollers, after in word ones; alpha_factor 0 leaves v; SwapFirst rotation only in chunky bytes / AnyWords, not premul; planar words only DoSwap skips extras; planar premul alpha index nChan*Stride/2).

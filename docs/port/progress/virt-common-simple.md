@@ -1,12 +1,12 @@
 # virt-common-simple report
 
-Files touched (all under lcms-rs/ unless noted):
+Files touched (all under the repository root unless noted):
 - lcms-core/src/virt/common.rs (new): set_text_tags, set_seq_desc_tag, is_pcs; 4 unit tests.
 - lcms-core/src/virt/simple.rs (new): gray, linearization devicelink, Lab v2, Lab v4, XYZ, NULL creators, each with a clock-less and a `_with_clock` variant; 12 unit tests.
 - lcms-core/src/virt/mod.rs: STUB(virt-common-simple) module-root marker replaced with a doc line; added `pub mod common;` and `pub mod simple;` (other pub mod lines untouched).
 - lcms-diff/c/shim_virt.c (new): replaces src/cmsvirt.c in the build; exports ref_SetTextTags, ref_SetSeqDescTag, ref_IsPCS. Only one shim may include cmsvirt.c, so later virt units add wrappers here.
 - lcms-diff/tests/virt_common_simple.rs (new): 14 differential tests.
-- port/DIVERGENCES.md: appended a `virt-common-simple` section (one entry).
+- docs/port/DIVERGENCES.md: appended a `virt-common-simple` section (one entry).
 
 Functions ported (C names):
 - SetTextTags -> common::set_text_tags
@@ -33,7 +33,7 @@ Tests:
 
 FIDELITY/DIVERGENCE notes:
 - DIVERGENCE(virt-common-simple): linearization with a curve array shorter than nChannels. C reads out of bounds; Rust returns Err(Range). Longer arrays: first nChannels used, as in C.
-- QUIRK replicated (not a divergence), and a correction to the analysis spec (port/analysis/cmsvirt.md section 2 says SetSeqDescTag writes Manufacturer "Little CMS" and Model=arg). In C, cmsAllocProfileSequenceDescription leaves Manufacturer/Model/Description NULL, and cmsMLUsetASCII(NULL, ...) returns FALSE without writing. So C writes empty manufacturer and model MLUs, and the model argument is ignored. Rust matches the bytes (diff-tested).
+- QUIRK replicated (not a divergence), and a correction to the analysis spec (docs/port/analysis/cmsvirt.md section 2 says SetSeqDescTag writes Manufacturer "Little CMS" and Model=arg). In C, cmsAllocProfileSequenceDescription leaves Manufacturer/Model/Description NULL, and cmsMLUsetASCII(NULL, ...) returns FALSE without writing. So C writes empty manufacturer and model MLUs, and the model argument is ignored. Rust matches the bytes (diff-tested).
 - Clock-less constructors use the zero date (existing DIVERGENCE(io0-profile-struct)); nothing new.
 - No FIDELITY tolerances: all comparisons are byte-exact.
 

@@ -1,10 +1,10 @@
 # io1-profile-sequence
 
 ## Files
-- lcms-rs/lcms-core/src/iccio/seq.rs (STUB header replaced; 4 C functions ported; 11 unit tests)
-- lcms-rs/lcms-diff/tests/io1_profile_sequence.rs (new; 7 differential tests, 2000/2000/2000 proptest cases)
-- port/progress/io1-profile-sequence.md (this report)
-- port/DIVERGENCES.md: unchanged (no divergence introduced)
+- lcms-core/src/iccio/seq.rs (STUB header replaced; 4 C functions ported; 11 unit tests)
+- lcms-diff/tests/io1_profile_sequence.rs (new; 7 differential tests, 2000/2000/2000 proptest cases)
+- docs/port/progress/io1-profile-sequence.md (this report)
+- docs/port/DIVERGENCES.md: unchanged (no divergence introduced)
 
 ## C functions ported
 | C | Rust |

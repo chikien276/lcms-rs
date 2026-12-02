@@ -1,6 +1,6 @@
 # black-preserve-k-plane
 
-Files: lcms-rs/lcms-core/src/intents/kplane.rs (PreserveKPlaneParams -> struct, BlackPreservingSampler -> black_preserving_sample, BlackPreservingKPlaneIntents -> black_preserving_k_plane_intents + KPlaneLinker); wired in intents/link.rs (BuiltinLink::KPlane). DefaultIntents table already lives in registry.rs.
+Files: lcms-core/src/intents/kplane.rs (PreserveKPlaneParams -> struct, BlackPreservingSampler -> black_preserving_sample, BlackPreservingKPlaneIntents -> black_preserving_k_plane_intents + KPlaneLinker); wired in intents/link.rs (BuiltinLink::KPlane). DefaultIntents table already lives in registry.rs.
 Tests: lcms-diff/tests/intents_kplane.rs (3 tests, pass in release): intents 13..15 vs C through _cmsLinkProfiles; stage structure + eval16 on grid, pure-K ray, random points; 0..3 trailing CMYK devicelinks; fallbacks.
 FIDELITY: f32/f64 mix kept as in C; sampler return ignored as in C; debug ColorimetricLab/BlackPreservingLab/MaxError retained. Reverse-eval hint copied (C aliases Outf).
 DIVERGENCE: none. STUBs resolved: STUB(black-preserve-k-plane) in link.rs and kplane.rs.

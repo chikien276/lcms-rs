@@ -4,12 +4,12 @@ Unit: the CGATS (IT8) part of `utils/transicc/transicc.c`: `GetIT8Val`, `TakeCGA
 `PutCGATSValues`, `SetOutputDataFormat`. Module `lcms_std::cli::transicc::cgats`. Depends on transicc-core-print (done).
 
 ## Files touched
-- `lcms-rs/lcms-std/src/cli/transicc/cgats.rs` (new): the five ported functions, `CgatsOpts`, `CgatsState`, unit tests (8).
-- `lcms-rs/lcms-std/src/cli/transicc.rs`: one line added, `pub mod cgats;`. Nothing else in that file changed.
-- `lcms-rs/lcms-diff/c/shim_transicc_cgats.c` (new): includes `utils/common/vprf.c`, `xgetopt.c` and `transicc.c` in one TU. Every non-static symbol is renamed `tcg_*`, so it does not clash with the `tpr_` or `ref_` shims.
-- `lcms-rs/lcms-diff/tests/transicc_cgats.rs` (new): differential tests (8).
-- `port/DIVERGENCES.md`: section `## transicc-core-cgats` appended.
-- `port/progress/transicc-core-cgats.md`: this report.
+- `lcms-std/src/cli/transicc/cgats.rs` (new): the five ported functions, `CgatsOpts`, `CgatsState`, unit tests (8).
+- `lcms-std/src/cli/transicc.rs`: one line added, `pub mod cgats;`. Nothing else in that file changed.
+- `lcms-diff/c/shim_transicc_cgats.c` (new): includes `utils/common/vprf.c`, `xgetopt.c` and `transicc.c` in one TU. Every non-static symbol is renamed `tcg_*`, so it does not clash with the `tpr_` or `ref_` shims.
+- `lcms-diff/tests/transicc_cgats.rs` (new): differential tests (8).
+- `docs/port/DIVERGENCES.md`: section `## transicc-core-cgats` appended.
+- `docs/port/progress/transicc-core-cgats.md`: this report.
 
 No other unit's files were edited. No git command was run.
 

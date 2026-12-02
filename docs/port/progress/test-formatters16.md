@@ -3,9 +3,9 @@
 Unit: `test-formatters16` (module `lcms-core/tests`). C: `testbed/testcms2.c` 3905-4160.
 
 ## Files
-- `lcms-rs/lcms-core/tests/formatters16.rs`: `check_single_formatter16` + test `formatters16`.
-- `lcms-rs/lcms-core/tests/formatters16_types.rs`: the 161-entry `C(...)` table (`FORMATS_16`, order and duplicates kept), shared with the diff test.
-- `lcms-rs/lcms-diff/tests/testbed_formatters16.rs`, `lcms-rs/lcms-diff/c/shim_formatters16.c` (drives C `_cmsGetFormatter` pack/unpack pair).
+- `lcms-core/tests/formatters16.rs`: `check_single_formatter16` + test `formatters16`.
+- `lcms-core/tests/formatters16_types.rs`: the 161-entry `C(...)` table (`FORMATS_16`, order and duplicates kept), shared with the diff test.
+- `lcms-diff/tests/testbed_formatters16.rs`, `lcms-diff/c/shim_formatters16.c` (drives C `_cmsGetFormatter` pack/unpack pair).
 
 ## Functions ported
 `CheckSingleFormatter16`, `CheckFormatters16` (stops at first failure like `FormatterFailed`). The stride-1 "debug replay" is dropped (no effect on result).

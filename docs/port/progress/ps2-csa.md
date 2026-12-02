@@ -1,6 +1,6 @@
 # ps2-csa
 
-Files: lcms-rs/lcms-core/src/ps2/csa.rs (replaces the stub), lcms-rs/lcms-diff/c/shim_ps2.c (appended ref_GenerateCSA, ref_ExtractGray2Y, ref_make_profile), lcms-rs/lcms-diff/tests/ps2_csa.rs.
+Files: lcms-core/src/ps2/csa.rs (replaces the stub), lcms-diff/c/shim_ps2.c (appended ref_GenerateCSA, ref_ExtractGray2Y, ref_make_profile), lcms-diff/tests/ps2_csa.rs.
 
 Ported (C names): ExtractGray2Y (extract_gray2y), WriteInputLUT (write_input_lut), GetPtrToMatrix (get_ptr_to_matrix, Option), WriteInputMatrixShaper (write_input_matrix_shaper), WriteNamedColorCSA (write_named_color_csa), GenerateCSA (generate_csa(w, profile, intent, flags) -> Result<()>; C's return value is UsedSpace, which the caller reads from its IO handler; Err where C returns 0).
 

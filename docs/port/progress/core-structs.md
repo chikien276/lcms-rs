@@ -1,7 +1,7 @@
 # core-structs report
 
 ## Files
-- `lcms-rs/lcms-core/src/types.rs` (filled in; it started as the infra-workspace shell that already had the colour structs, DateTime, ProfileId, IccHeader, IccData, Screening, UcrBg, Mhc2 and the limits). No other files touched.
+- `lcms-core/src/types.rs` (filled in; it started as the infra-workspace shell that already had the colour structs, DateTime, ProfileId, IccHeader, IccData, Screening, UcrBg, Mhc2 and the limits). No other files touched.
 
 ## C items covered
 - Colour structs (already present, unchanged): `CieXyz` (cmsCIEXYZ), `CieXyY` (cmsCIExyY), `CieLab` (cmsCIELab), `CieLCh` (cmsCIELCh), `CieJCh` (cmsJCh), `CieXyzTriple` (cmsCIEXYZTRIPLE), `CieXyYTriple` (cmsCIExyYTRIPLE).

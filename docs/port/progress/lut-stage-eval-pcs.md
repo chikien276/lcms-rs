@@ -1,6 +1,6 @@
 # lut-stage-eval-pcs
 
-Files: lcms-rs/lcms-core/src/lut/eval.rs (new content), lcms-rs/lcms-diff/c/shim_lut.c (+ref_EvalStage), lcms-rs/lcms-diff/tests/lut_eval_pcs.rs.
+Files: lcms-core/src/lut/eval.rs (new content), lcms-diff/c/shim_lut.c (+ref_EvalStage), lcms-diff/tests/lut_eval_pcs.rs.
 
 Ported (C names): EvaluateCurves, EvaluateMatrix, EvaluateLab2XYZ, EvaluateXYZ2Lab (free fns `evaluate_*(in, out, &Stage)`), _cmsStageAllocLab2XYZ, _cmsStageAllocXYZ2Lab, _cmsStageAllocLabV2ToV4curves, _cmsStageAllocLabV2ToV4, _cmsStageAllocLabV4ToV2, _cmsStageNormalize{From,To}{Lab,Xyz}Float, _cmsStageAllocLabPrelin (`Stage::alloc_*` / `Stage::normalize_*`).
 

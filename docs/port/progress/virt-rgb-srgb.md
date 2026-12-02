@@ -1,5 +1,5 @@
 # virt-rgb-srgb report
-Files: lcms-rs/lcms-core/src/virt/rgb.rs (impl), lcms-rs/lcms-diff/tests/virt_rgb_srgb.rs.
+Files: lcms-core/src/virt/rgb.rs (impl), lcms-diff/tests/virt_rgb_srgb.rs.
 Ported: cmsCreateRGBProfileTHR (create_rgb_profile / _with_clock / _with), Build_sRGBGamma (build_srgb_gamma), cmsCreate_sRGBProfileTHR (create_srgb_profile / _with_clock). Non-THR wrappers dropped.
 Tests: 1 unit, 4 diff (sRGB byte-exact; sRGB gamma exhaustive 16-bit; 4 wp x 4 primaries (incl. singular) x 4 TRC modes incl. link-tag identity, byte-exact with date zeroed; reopen).
 Notes: TRC identity link uses core::ptr::eq on the three &ToneCurve. SetTextTags is a private copy in rgb.rs (virt-common-simple owns the shared one; not available when written). Clock-less constructors use zero date (existing DIVERGENCE(io0-profile-struct)); no new divergences.

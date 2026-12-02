@@ -3,11 +3,11 @@
 A previous attempt at this unit was rejected in review (nothing implemented). This report replaces it.
 
 ## Files touched
-- `lcms-rs/lcms-std/src/cli/transicc.rs`: replaces the `STUB(utils-*)` one-liner. Contains `Options`, `Switches`, `Parsed`, `handle_switches`, `OpenError`, `Session`, `open_transforms`, `PixelInput`, `format_f4`, and the print methods on `Session`. Unit tests are in the same file.
-- `lcms-rs/lcms-diff/c/shim_transicc_print.c`: new shim. It includes `utils/common/utils.h`, `vprf.c`, `xgetopt.c` and `transicc.c` in one TU. Every non-static symbol is renamed `tpr_*`, so it does not clash with `shim_utils_common.c`. `exit` is caught by a longjmp. Wrappers reset the transicc option globals, the adaptation state and the alarm codes before each run, as a fresh process would have them.
-- `lcms-rs/lcms-diff/tests/transicc_print.rs`: new differential test file (7 tests).
-- `port/DIVERGENCES.md`: appended section `## transicc-core-print`.
-- `port/progress/transicc-core-print.md`: this report.
+- `lcms-std/src/cli/transicc.rs`: replaces the `STUB(utils-*)` one-liner. Contains `Options`, `Switches`, `Parsed`, `handle_switches`, `OpenError`, `Session`, `open_transforms`, `PixelInput`, `format_f4`, and the print methods on `Session`. Unit tests are in the same file.
+- `lcms-diff/c/shim_transicc_print.c`: new shim. It includes `utils/common/utils.h`, `vprf.c`, `xgetopt.c` and `transicc.c` in one TU. Every non-static symbol is renamed `tpr_*`, so it does not clash with `shim_utils_common.c`. `exit` is caught by a longjmp. Wrappers reset the transicc option globals, the adaptation state and the alarm codes before each run, as a fresh process would have them.
+- `lcms-diff/tests/transicc_print.rs`: new differential test file (7 tests).
+- `docs/port/DIVERGENCES.md`: appended section `## transicc-core-print`.
+- `docs/port/progress/transicc-core-print.md`: this report.
 
 No other unit's files were edited. `cli/mod.rs` still carries its `STUB(utils-*)` module-doc marker. That belongs to the utils-std-support and transicc-bin units.
 
@@ -34,7 +34,7 @@ No other unit's files were edited. `cli/mod.rs` still carries its `STUB(utils-*)
 
 ## FIDELITY and DIVERGENCE notes
 - FIDELITY: `format_f4` prints NaN and infinity as glibc does (`-nan`, `-inf`). Darwin's printf prints `nan` for a negative NaN. The differential test drops the sign on the Rust side on macOS only. The reference platform in PLAN 8.1 is glibc.
-- DIVERGENCE(transicc-core-print), all tagged in code and listed in `port/DIVERGENCES.md`:
+- DIVERGENCE(transicc-core-print), all tagged in code and listed in `docs/port/DIVERGENCES.md`:
   - Short `Value`/`Encoded` slices read as 0 (C reads past the array).
   - A channel name past the end of a colorant table is empty (C reads unset memory).
   - An unknown color space prints no channels (C's -1 loops).

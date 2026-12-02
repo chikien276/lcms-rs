@@ -1,12 +1,12 @@
 # pack-registry report
 
 ## Files
-- `lcms-rs/lcms-core/src/pack/registry.rs`: replaced the STUB marker with the implementation and unit tests.
-- `lcms-rs/lcms-diff/c/shim_pack_registry.c` (new): C plug-in formatter factories (A, B, ANY, F, N), the nine plug-in
+- `lcms-core/src/pack/registry.rs`: replaced the STUB marker with the implementation and unit tests.
+- `lcms-diff/c/shim_pack_registry.c` (new): C plug-in formatter factories (A, B, ANY, F, N), the nine plug-in
   lists (variants 0 to 8, including unregister and dup), and `ref_registry_run`, which calls `_cmsGetFormatter` and
   the returned formatter. It does not include a src file, so `src/cmspack.c` is still compiled unmodified.
-- `lcms-rs/lcms-diff/tests/pack_registry.rs` (new): differential tests.
-- `port/progress/pack-registry.md`: this report.
+- `lcms-diff/tests/pack_registry.rs` (new): differential tests.
+- `docs/port/progress/pack-registry.md`: this report.
 - Not touched: `context.rs` (the formatter list and `Plugin::Formatters` were already there), `pack/mod.rs`,
   `pack/tables.rs`, the C sources, `units.json`, `PLAN.md`, `DIVERGENCES.md`.
 

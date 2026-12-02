@@ -1,12 +1,12 @@
 # test-matshaper-srgb
 
-Source: testbed/testcms2.c 6397-6609. Spec: port/analysis/testcms2-b.md (row T10).
+Source: testbed/testcms2.c 6397-6609. Spec: docs/port/analysis/testcms2-b.md (row T10).
 
 ## Files
-- lcms-rs/lcms-core/tests/common/matshaper_srgb.rs (new; `pub mod matshaper_srgb;` added to common/mod.rs)
-- lcms-rs/lcms-core/tests/matshaper_srgb.rs (new, 5 tests)
-- lcms-rs/lcms-diff/c/shim_matshaper_srgb.c (new; includes testcms2.c unmodified, symbols renamed lcms_ms_*)
-- lcms-rs/lcms-diff/tests/testbed_matshaper_srgb.rs (new, 5 tests)
+- lcms-core/tests/common/matshaper_srgb.rs (new; `pub mod matshaper_srgb;` added to common/mod.rs)
+- lcms-core/tests/matshaper_srgb.rs (new, 5 tests)
+- lcms-diff/c/shim_matshaper_srgb.c (new; includes testcms2.c unmodified, symbols renamed lcms_ms_*)
+- lcms-diff/tests/testbed_matshaper_srgb.rs (new, 5 tests)
 
 ## Ported
 CheckMatrixShaperXFORMFloat/16/8, CheckOneRGB_f, Chack_sRGB_Float, GetProfileRGBPrimaries, CheckRGBPrimaries.

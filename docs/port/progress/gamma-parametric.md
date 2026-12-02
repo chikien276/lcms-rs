@@ -1,6 +1,6 @@
 # gamma-parametric
 
-Files: lcms-rs/lcms-core/src/gamma/parametric.rs, lcms-rs/lcms-diff/c/shim_gamma.c (REPLACES src/cmsgamma.c in the diff build; other gamma units append ref_ exports there), lcms-rs/lcms-diff/tests/gamma_parametric.rs.
+Files: lcms-core/src/gamma/parametric.rs, lcms-diff/c/shim_gamma.c (REPLACES src/cmsgamma.c in the diff build; other gamma units append ref_ exports there), lcms-diff/tests/gamma_parametric.rs.
 
 Ported (C names): DefaultEvalParametricFn, sigmoid_base, inverted_sigmoid_base, sigmoid_factory, inverse_sigmoid_factory, IsInSet, GetParametricCurveByType (`get_parametric_curve_by_type(ctx, ty) -> Option<(ParamEval, usize)>`), DefaultCurves (`DefaultCurves` impl of `ParametricCurves`, `DEFAULT_CURVE_TYPES`), MINUS_INF/PLUS_INF consts.
 Already in core-context (not redone): _cmsRegisterParametricCurvesPlugin (Context::register, newest first, cap 20, NULL data = unregister_plugins), DupPluginCurvesList / _cmsAllocCurvesPluginChunk (Context Clone).

@@ -1,6 +1,6 @@
 # opt-resample-support
 
-Files: lcms-rs/lcms-core/src/opt/resample.rs (STUB(opt-resample) placeholder replaced); lcms-rs/lcms-diff/c/shim_opt.c (appended section: ref_XFormSampler16_batch, ref_FixWhiteMisalignment, ref_PatchLUT, ref_WhitesAreEqual, ref_SlopeLimiting); lcms-rs/lcms-diff/tests/opt_resample.rs (new); port/DIVERGENCES.md (appended).
+Files: lcms-core/src/opt/resample.rs (STUB(opt-resample) placeholder replaced); lcms-diff/c/shim_opt.c (appended section: ref_XFormSampler16_batch, ref_FixWhiteMisalignment, ref_PatchLUT, ref_WhitesAreEqual, ref_SlopeLimiting); lcms-diff/tests/opt_resample.rs (new); docs/port/DIVERGENCES.md (appended).
 
 Ported (src/cmsopt.c): XFormSampler16 (xform_sampler16), PatchLUT (patch_lut), WhitesAreEqual (whites_are_equal), FixWhiteMisalignment (fix_white_misalignment, takes &Context for the curve reversal), SlopeLimiting (slope_limiting), PRELINEARIZATION_POINTS const.
 

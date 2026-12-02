@@ -1,6 +1,6 @@
 # core-numeric
 
-Files: lcms-rs/lcms-core/src/fixed.rs, lcms-rs/lcms-core/src/math.rs (STUBs replaced).
+Files: lcms-core/src/fixed.rs, lcms-core/src/math.rs (STUBs replaced).
 
 Ported (C name -> Rust): _cmsQuickFloor/_cmsQuickFloorWord/_cmsQuickSaturateWord, _cmsToFixedDomain/_cmsFromFixedDomain,
 FIXED_TO_INT/FIXED_REST_TO_INT/ROUND_FIXED_TO_INT, _cmsALIGNLONG/_cmsALIGNMEM, MAX_ENCODEABLE_*, MATRIX_DET_TOLERANCE,
@@ -27,4 +27,4 @@ wasm32 build not verified (target not installed). No changes made by reviewer.
 Note: tests are hash goldens only, no live differential test yet (diff-harness pending).
 
 ## Differential follow-up
-lcms-diff/tests added (see port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.
+lcms-diff/tests added (see docs/port/progress/diff-followup-wave12.md); all bit-exact vs C, no mismatches, no Rust changes.

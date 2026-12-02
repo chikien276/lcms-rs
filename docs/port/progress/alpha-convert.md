@@ -1,11 +1,11 @@
 # alpha-convert report
 
 ## Files
-- `lcms-rs/lcms-core/src/alpha/convert.rs` (replaces `STUB(alpha-convert)`): converters, `formatter_pos`, the 6x6 table, `get_formatter_alpha`, unit tests.
-- `lcms-rs/lcms-core/src/alpha/mod.rs`: module root. Adds the nine quantizer declarations with `todo!("STUB(alpha-quantize-extra)")` bodies (`from_flt_to_8`, `from_flt_to_16`, `from_flt_to_16se`, `from_hlf_to_8/16/16se`, `from_dbl_to_8/16/16se`), because the table references them. Owner: alpha-quantize-extra.
-- `lcms-rs/lcms-diff/c/shim_alpha.c` (new): replaces `src/cmsalpha.c` in the build. Exports `ref_formatter_pos` and `ref_alpha_convert` (looks up `_cmsGetFormatterAlpha` with a NULL context and runs the result). alpha-quantize-extra adds its exports here.
-- `lcms-rs/lcms-diff/tests/alpha_convert.rs` (new): differential tests.
-- `port/DIVERGENCES.md`: appended the `alpha-convert` section.
+- `lcms-core/src/alpha/convert.rs` (replaces `STUB(alpha-convert)`): converters, `formatter_pos`, the 6x6 table, `get_formatter_alpha`, unit tests.
+- `lcms-core/src/alpha/mod.rs`: module root. Adds the nine quantizer declarations with `todo!("STUB(alpha-quantize-extra)")` bodies (`from_flt_to_8`, `from_flt_to_16`, `from_flt_to_16se`, `from_hlf_to_8/16/16se`, `from_dbl_to_8/16/16se`), because the table references them. Owner: alpha-quantize-extra.
+- `lcms-diff/c/shim_alpha.c` (new): replaces `src/cmsalpha.c` in the build. Exports `ref_formatter_pos` and `ref_alpha_convert` (looks up `_cmsGetFormatterAlpha` with a NULL context and runs the result). alpha-quantize-extra adds its exports here.
+- `lcms-diff/tests/alpha_convert.rs` (new): differential tests.
+- `docs/port/DIVERGENCES.md`: appended the `alpha-convert` section.
 
 ## Functions ported (C names)
 - `copy8`, `copy16`, `copy32`, `copy64` -> `copy8`, `copy16`, `copy32`, `copy64` (`copy_n::<N>` helper, `first_chunk` based).
@@ -42,7 +42,7 @@
 - `cargo clippy -p lcms-core -p lcms-diff --all-targets`: no findings in the alpha files.
 
 ## FIDELITY / DIVERGENCE
-- DIVERGENCE(alpha-convert) 1: a slice shorter than the sample width is a no-op. C reads or writes past the buffer there. Recorded in `port/DIVERGENCES.md`.
+- DIVERGENCE(alpha-convert) 1: a slice shorter than the sample width is a no-op. C reads or writes past the buffer there. Recorded in `docs/port/DIVERGENCES.md`.
 - No other divergence. Full-width inputs match C bit for bit.
 
 ## STUBs

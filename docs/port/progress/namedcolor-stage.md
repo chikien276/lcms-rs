@@ -1,6 +1,6 @@
 # namedcolor-stage
 
-Files: lcms-rs/lcms-core/src/named/stage.rs, lcms-rs/lcms-diff/tests/namedcolor_stage.rs
+Files: lcms-core/src/named/stage.rs, lcms-diff/tests/namedcolor_stage.rs
 
 Ported: EvalNamedColorPCS (`eval_named_color_pcs`), EvalNamedColor (`eval_named_color`), _cmsStageAllocNamedColor
 (`Stage::alloc_named_color`, stores a dup of the list in `StageData::NamedColor`), cmsGetNamedColorList

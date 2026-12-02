@@ -1,11 +1,11 @@
 # test-harness report
 
-Unit: `test-harness` (wave 2, module `lcms-core/tests`). Source: `testbed/testcms2.c` (harness functions). Spec: `port/analysis/testcms2-a.md` sections 2.1, 2.3.
+Unit: `test-harness` (wave 2, module `lcms-core/tests`). Source: `testbed/testcms2.c` (harness functions). Spec: `docs/port/analysis/testcms2-a.md` sections 2.1, 2.3.
 
 ## Files
-- `lcms-rs/lcms-core/tests/common/mod.rs`: shared glue (`mod common;` from test files). Harness, IsGood comparators, Check runner, CaptureSink, fixture loader, FIXTURES size table.
-- `lcms-rs/lcms-core/tests/harness.rs`: 18 tests for the glue, plus CheckBaseTypes and CheckEndianness.
-- `port/progress/test-harness.md`: this report.
+- `lcms-core/tests/common/mod.rs`: shared glue (`mod common;` from test files). Harness, IsGood comparators, Check runner, CaptureSink, fixture loader, FIXTURES size table.
+- `lcms-core/tests/harness.rs`: 18 tests for the glue, plus CheckBaseTypes and CheckEndianness.
+- `docs/port/progress/test-harness.md`: this report.
 
 ## Functions ported (C -> Rust)
 - `Die` -> `common::die` (panics).
@@ -42,7 +42,7 @@ None.
 
 ## Open issues
 - wasm32 check (`cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features`) could not run. `rustup target list --installed` lists `wasm32-unknown-unknown`, but cargo fails with `E0463: can't find crate for core` while compiling `libm`, so the wasm std is not visible to the active toolchain. This is an environment problem, not caused by this unit. No toolchains were installed. The test files are host-only and do not change `lcms-core` sources.
-- The fixture embedding path (`../../../../testbed/*.icc` from `lcms-core/tests/common/`) depends on the repo layout (`Little-CMS/lcms-rs/lcms-core/tests`).
+- The fixture embedding path (`../../../littlecms/testbed/*.icc` from `lcms-core/tests/common/`) depends on the repo layout (the C sources in the `littlecms/` submodule).
 
 ## Review
 Reviewed `tests/common/mod.rs` and `tests/harness.rs` line by line against `testbed/testcms2.c` (Die, Fail, SubTest, Check, IsGoodVal, IsGoodFixed15_16/8_8, IsGoodWord, IsGoodWordPrec, CheckBaseTypes, CheckEndianness) and the memory-plugin drop (PLAN 4.7). No defects found: constants verbatim, NaN/boundary semantics match C, word diff computed in i32, Fail message formats match, Check keeps the trapped-error rule and the "more than one error" info. `cargo test -p lcms-core --test harness`: 18 passed. wasm32 check skipped (toolchain env issue, test-only unit, no lcms-core source touched). No changes made. Verdict: pass.

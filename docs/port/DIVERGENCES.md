@@ -101,19 +101,19 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 ## unroll-to-float (lcms-core/src/pack/unroll_float.rs)
 1. **Zero channels with SwapFirst.** `Unroll8ToFloat`, `Unroll16ToFloat`, `UnrollFloatsToFloat` and `UnrollDoublesToFloat` run `memmove(&wIn[0], &wIn[1], (nChan-1)*sizeof(float))` and `wIn[nChan-1] = tmp` when `Extra == 0 && SwapFirst`. With `nChan == 0` that underflows (UB, crashes the C build). Rust skips the rotation. Unit-tested only; the C differential tests exclude this format.
 
-## pack16-3ch-1ch (lcms-rs/lcms-core/src/pack/pack16_3ch_1ch.rs)
+## pack16-3ch-1ch (lcms-core/src/pack/pack16_3ch_1ch.rs)
 1. **Stores past the end of the buffer are dropped.** `Pack3Bytes*`, `Pack3Words*` and `Pack1*` write `buf[pos..pos+n]` without a bounds check in C. When the caller's buffer is shorter than the pixel, C writes out of bounds (UB). Rust writes each in-range byte and drops the rest, and still returns the full advanced position. For buffers that hold the whole pixel the output is identical. Same convention as `pack16-4ch-6ch-lab`.
 
 ## unroll16-generic
 - `UnrollAnyWordsPremul` / `UnrollPlanarWordsPremul` with `T_EXTRA == 0` and not ExtraFirst (DoSwap^SwapFirst == 0; with ExtraFirst C reads word 0, which Rust matches): C reads the alpha word at `[nChan]` (one word past the pixel, undefined content / possible OOB). Rust takes alpha = 0xFFFF (alpha_factor 0x10000, un-premultiply is the identity) and never reads out of bounds. Marked `DIVERGENCE(unroll16-generic)`. Differential tests exclude this case. Byte unrollers (`Premul && Extra == 0`) keep C behaviour (alpha_factor = 1).
 
-## pack16-3ch-skip1 (lcms-rs/lcms-core/src/pack/pack16_3ch_skip1.rs)
+## pack16-3ch-skip1 (lcms-core/src/pack/pack16_3ch_skip1.rs)
 1. **Stores past the end of the buffer are dropped.** `Pack3BytesAndSkip1*` and `Pack3WordsAndSkip1*` write `buf[pos..pos+n]` (and skip the padding without writing it) without a bounds check in C. When the caller's buffer is shorter than the pixel, C writes out of bounds (UB). Rust writes each in-range byte and drops the rest, and still returns the full advanced position (`pos + 4` or `pos + 8`). For buffers that hold the whole pixel the output is identical, and the differential tests always pass a full pixel. Same convention as `pack16-4ch-6ch-lab` and `pack16-3ch-1ch`.
 
 ## pack-from-float-generic
 - nChan == 0 with SwapFirst and Extra == 0: C underflows the memmove length (UB); Rust does nothing. Unreachable via the formatter lookup (T_CHANNELS == 0 yields no formatter).
 
-## pack16-4ch-6ch-lab (lcms-rs/lcms-core/src/pack/pack16_fixed.rs)
+## pack16-4ch-6ch-lab (lcms-core/src/pack/pack16_fixed.rs)
 1. **Out-of-range stores are dropped.** The 16 fixed packers (`Pack6*`, `Pack4*`, `PackLabV2_*`, `PackALabV2_8`) write
    their bytes with a bounds check. A byte past the end of the output slice is skipped, and the return value still
    advances by the pixel size, as in C. C writes past the buffer there (undefined behaviour). Output is identical when
@@ -219,7 +219,7 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
    the differential tests. `DecideCurveType` never routes a table-only curve to `para`, so this is reachable only
    through an explicit `para` write.
 
-## types-cicp-mhc2 (lcms-rs/lcms-core/src/tagtypes/video.rs)
+## types-cicp-mhc2 (lcms-core/src/tagtypes/video.rs)
 - `type_mhc2_write`: DIVERGENCE(types-cicp-mhc2). C writes `CurveEntries` values from each curve array without checking its length (out-of-bounds read when a curve is shorter). Rust returns `Err(Range)` when any of the three curves holds fewer than `curve_entries` values. Callers that pass correctly sized curves get the same bytes.
 
 ## types-ps-misc (lcms-core/src/tagtypes/misc.rs)
@@ -241,7 +241,7 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 
 - `PsSampler::sample` (ps2/clut.rs): C writes `nOutputs` white end-point values of the fixup colour space into `Out` even when that exceeds the CLUT's own output count (stack buffer of 128 entries). Rust copies at most `out.len()` values. Not visible for CLUTs whose output count matches the space (the only C callers).
 
-## io0-tag-dir (lcms-rs/lcms-core/src/profile/tagdir.rs)
+## io0-tag-dir (lcms-core/src/profile/tagdir.rs)
 
 1. **Cyclic tag-link chains terminate (`search_tag`).** C `_cmsSearchTag` loops forever when a chain of
    `TagLinked` entries returns to a signature it already visited (for example A -> B -> A, or a self link).
@@ -255,7 +255,7 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
    directly, so an index at or past 100 reads out of bounds (undefined behaviour). Rust returns without change.
    Indices below `TagCount` behave as in C.
 
-## cgats-dataset (lcms-rs/lcms-core/src/cgats/data.rs)
+## cgats-dataset (lcms-core/src/cgats/data.rs)
 - `set_data_format` with a negative column: `cmsIT8SetDataFormat` asserts `n >= 0` (`_cmsAssert`, aborts the process in C). Here a negative column takes the `SetDataFormat` error path: `SynError "Invalid or more than NUMBER_OF_FIELDS fields."`, returns `false`. `// DIVERGENCE(cgats-dataset)`.
 - `get_data_row_col`: C indexes `Data` with the current `nSamples`. When `NUMBER_OF_FIELDS` was added after the grid was allocated, the index can pass the array (C reads past it). Here the lookup returns `None`. `// DIVERGENCE(cgats-dataset)`.
 - `set_data_row_col`: the same out-of-allocation case, where C writes past the array. Here it is a `SynError` (`Patch <n> sample <m> is outside the allocated data`) and returns `false`. `// DIVERGENCE(cgats-dataset)`.
@@ -268,7 +268,7 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 - `MpeIgnoredHandler::write`/`dup` (the `bACS`/`eACS` rows): C calls a NULL `WritePtr`/`DupPtr` (crash if ever reached); Rust returns `Err`. `// DIVERGENCE(types-mpe-dispatch)`.
 - Plug-in MPE handlers cannot express "ReadPtr == NULL" except by returning `TagValue::Custom(Box<MpeSkip>)`.
 
-## opt-evaluators-basic (lcms-rs/lcms-core/src/opt/eval.rs)
+## opt-evaluators-basic (lcms-core/src/opt/eval.rs)
 - `Prelin16::alloc` returns `Err(Range)` where C reads past its arrays (undefined behaviour): more than 15 input channels or 16 output channels (C's fixed `MAX_INPUT_DIMENSIONS` / `cmsMAXCHANNELS` buffers), a `curves_in` or `curves_out` slice shorter than the channel count, or a CLUT whose input count differs from `n_in` or whose output count is below `n_out`. `// DIVERGENCE(opt-evaluators-basic)`.
 - `Curves16Data::eval8` / `eval16` clamp the index to the last table entry. C reads past the table when the table is not the 256 or 65536 entries its evaluator expects, which only a hand-built `OptEval` can cause. `// DIVERGENCE(opt-evaluators-basic)`.
 - `all_curves_are_linear` returns `false` for a curve set with fewer curves than its output channels. C reads past the array (undefined behaviour). `// DIVERGENCE(opt-evaluators-basic)`.
@@ -285,14 +285,14 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 - `It8::load_from_mem` returns `Result<It8>` (C returns NULL): `Err` for an empty buffer (C asserts), for a block `IsMyBlock` rejects, and for a parse error (the last SynError text).
 - A duplicate-key failure of `KEYWORD` / `DATA_FORMAT_IDENTIFIER` in `HeaderSection` raises the same `duplicate key <..>` SynError text that C's `AddToList` logs (`add_available_property` only sets `sy`).
 
-## opt-simple (lcms-rs/lcms-core/src/opt/pre.rs)
+## opt-simple (lcms-core/src/opt/pre.rs)
 - `multiply_matrix` treats a stage whose `implements` is MATRIX but whose payload is not a matrix (or whose 3x3 payload has fewer than nine coefficients) as a non-matrix stage and skips it. C reads `cmsStageData` as `_cmsStageMatrixData` in that case (UB). Reachable only by building a `Stage` with a hand-set `implements` field. `// DIVERGENCE(opt-simple)`.
 
 ## pcs-conversion
 
 - `temp2chad` (C `Temp2CHAD`): C ignores the result of `cmsWhitePointFromTemp` and then reads an uninitialised `cmsCIExyY` when the temperature is outside 4000..25000 K. Rust returns `None`, so `compute_absolute_intent` fails (C FALSE) in that case. Only reachable with partial adaptation states (0 < state < 1). The differential test skips these undefined inputs.
 
-## cgats-writer (lcms-rs/lcms-core/src/cgats/write.rs)
+## cgats-writer (lcms-core/src/cgats/write.rs)
 - `write_header` with a comment key (a keyword starting with `#`) whose value is NULL: C reads `*Pt` from the NULL value and crashes. Rust writes an empty comment block (`#`, `# `, `#`). `// DIVERGENCE(cgats-writer)`. Reachable through `cmsIT8SetPropertyUncooked(h, "#x", NULL)`.
 - `save_to_mem`: C trusts `*BytesNeeded` and writes past a buffer that is shorter than it says. Rust caps the write limit at `mem.len() - 1`, so the stored bytes and the NUL stay in the buffer. The returned `BytesNeeded` is still the full size. An empty buffer gets no NUL (C would write one byte past it). `// DIVERGENCE(cgats-writer)`.
 - Not a divergence, listed for reviewers: a `WRITE_PAIR` value with a NULL subkey (reachable through `cmsIT8SetPropertyMulti(h, k, NULL, v)`) prints `(null)`, as the libc `%s` of the reference build does. Kept on purpose (FIDELITY note in `write_header`).
@@ -361,14 +361,14 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 - `optimize_by_resampling` (C `OptimizeByResampling`): C installs the optimized evaluator (sharing the CLUT table by pointer), then `FixWhiteMisalignment` patches the table in place and the evaluator sees the patch. With `Arc<[u16]>` tables (PLAN D5) the patch un-shares the table, so the evaluator is rebuilt from the patched CLUT stage after the fixup. The fixup itself evaluates through the first evaluator, as in C. Output is bit-identical (differential test). Tagged `DIVERGENCE(opt-resample)`.
 - A `PrelinOpt16alloc` failure returns false with the source pipeline restored; C has already freed the source at that point (dangling `*Lut`).
 
-## virt-common-simple (lcms-rs/lcms-core/src/virt/simple.rs)
+## virt-common-simple (lcms-core/src/virt/simple.rs)
 
 - `create_linearization_device_link` (C `cmsCreateLinearizationDeviceLinkTHR`): C reads `nChannels` entries from the caller's curve array. A shorter array is an out-of-bounds read (UB), so the Rust port returns `Err(Range)` for `curves.len() < nChannels`. A longer array is accepted and only its first `nChannels` entries are used, as in C. Tagged `DIVERGENCE(virt-common-simple)`.
 
 ## xform-create-helpers
 - No numeric or output divergence. Structural only (`// DIVERGENCE(xform-create-helpers)` in `lcms-core/src/xform/create_helpers.rs`): `Transform` has one formatter slot per side, so in the transform plug-in branch of `AllocEmptyTransform` (where C fills both the 16-bit and float pairs) the 16-bit formatter is stored when it exists, else the float one. `p->UserData` stays unset after a plug-in factory (the Rust factory trait cannot set it). `GetXFormColorSpaces` takes `&[&Profile]`, so the C NULL-profile `FALSE` cannot occur; only an empty slice gives `None`.
 
-## std-file-io (lcms-rs/lcms-std/src/io.rs, cgats.rs)
+## std-file-io (lcms-std/src/io.rs, cgats.rs)
 
 - Long paths are kept whole. C copies each file name into a `cmsMAX_PATH` (256 byte) buffer and truncates it. That buffer is the `PhysicalFile` the write-mode close hook saves to, so C can write a different file for paths over 255 bytes. Tagged `DIVERGENCE(std-file-io)` in `io.rs` (`open_io_handler_from_file`) and `cgats.rs` (`load_file`).
 - A write-mode profile on a non-UTF-8 path is not saved when it is closed. `IoHandler::physical_file` returns `&str`, so there is no name to save to, and `close_profile` returns false. C saves to such a path. Tagged `DIVERGENCE(std-file-io)` in `io.rs` (`close_profile`). Unix paths of any bytes still open and read normally.
@@ -390,16 +390,16 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 
 - `estimate_tac`: C stores `In[i]` for `i < nOutputChans` although only 3 Lab inputs exist (reads uninitialised stack for CMYK); `MaxInput` is never read. Rust stores 0 for out-of-range entries. Tagged `DIVERGENCE(gmt-math-detect)`.
 
-## utils-common-core (lcms-rs/lcms-std/src/cli/common.rs)
+## utils-common-core (lcms-std/src/cli/common.rs)
 
 - `print_colorant_table` (C static `PrintColorantTable`, utils/common/vprf.c): C casts whatever `cmsReadTag` returns to `cmsNAMEDCOLORLIST*`, which is undefined when the colorant tag decodes to another type. Rust prints `(Unavailable)` for any value that is not a named color list. Tagged `DIVERGENCE(utils-common-core)` in `common.rs`.
 
-## bp-detect (lcms-rs/lcms-core/src/samp/detect.rs)
+## bp-detect (lcms-core/src/samp/detect.rs)
 
 - `detect_black_point`: the `CMS_USE_PROFILE_BLACK_POINT_TAG` branch (media black point tag), compiled out by default in C, is not ported. Tagged `DIVERGENCE(bp-detect)`.
 - Failure paths return `(false, (0,0,0))`; C leaves the out-parameter untouched when the initial `cmsDetectBlackPoint` fails inside the destination variant. The boolean matches C, and the diff test compares the point only on success for the destination variant.
 
-## transicc-core-print (lcms-rs/lcms-std/src/cli/transicc.rs)
+## transicc-core-print (lcms-std/src/cli/transicc.rs)
 
 - `print_float_results` and `print_encoded_results`: C reads `Value[i]` and `Encoded[i]` for every output channel, so a caller that passes fewer entries than channels reads past its array. Rust reads the missing entries as 0.0 or 0. The transicc main loop passes full 16-entry arrays, so this only matters for other callers. Tagged `DIVERGENCE(transicc-core-print)`.
 - `channel_name`: a colorant table with fewer entries than channels leaves C's `ChannelName` unset, which is read from uninitialised memory. Rust uses an empty name. Tagged `DIVERGENCE(transicc-core-print)`.
@@ -408,20 +408,20 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
 - `read_colorant_names`: a colorant tag that does not decode to a named-color list is treated as C's NULL colorant (the `Channel #n` names with range 1). C casts the value. This is the same decision as `utils-common-core`. Tagged `DIVERGENCE(transicc-core-print)`.
 - Fidelity note: `format_f4` spells NaN and infinity as glibc does (`-nan`, `-inf`). Darwin's printf prints `nan` for a negative NaN. The differential test normalises the Rust text on macOS only.
 
-## samples-tools (lcms-rs/lcms-std/src/samples.rs, lcms-rs/lcms-std/examples/wtpt.rs)
+## samples-tools (lcms-std/src/samples.rs, lcms-std/examples/wtpt.rs)
 
 - `wtpt` (C `main` and `ShowWhitePoint`, utils/samples/wtpt.c): when the profile has no MediaWhitePointTag, C passes the NULL result of `cmsReadTag` to `ShowWhitePoint`, which dereferences it (undefined behaviour). Rust reports the error through the log handler and exits with status 1. Tagged `DIVERGENCE(samples-tools)` in `samples.rs` (`read_white_point`).
 
-## transicc-core-cgats (lcms-rs/lcms-std/src/cli/transicc/cgats.rs)
+## transicc-core-cgats (lcms-std/src/cli/transicc/cgats.rs)
 
 - `take_cgats_values`: for an unknown input color space `cmsChannelsOfColorSpace` returns -1. C's `TakeCGATSValues` stores that in an unsigned loop count and writes past `Float[16]`, which is undefined. Rust reads no channels and leaves the caller's array as it is. Tagged `DIVERGENCE(transicc-core-cgats)`. The put path and `SetOutputDataFormat` keep C's signed loops exactly, so an unknown output space gives `NUMBER_OF_FIELDS 0` as in C.
 - Fidelity note (replicated, not a divergence): in named-color mode `TakeCGATSValues` stores the index as a double. The transform reads a `u16` from its first two bytes, which are zero for every index below 2^37 on little-endian, so the transform reads index 0 for every patch. This follows from the `TYPE_NAMED_COLOR_INDEX` unroll; the transform was not run end to end in this unit. The port keeps the double, and `transicc-bin` must pass it to the transform as doubles, not as a `u16` index. Whether to fix this is an open question for the orchestrator.
 
-## linkicc-bin (lcms-rs/lcms-std/src/cli/linkicc.rs)
+## linkicc-bin (lcms-std/src/cli/linkicc.rs)
 
 - Output ordering: C writes stdout and stderr as it goes, so their interleaving is the order of the calls. Rust collects stdout and the stderr lines (tool and library log lines alike, kept in order) and writes them to the caller's writers when `run` returns. Each stream is byte-identical to C. Only the order between the two streams can differ on a terminal. Tagged `DIVERGENCE(linkicc-bin)`.
 
-## transicc-bin (lcms-rs/lcms-std/src/cli/transicc/run.rs)
+## transicc-bin (lcms-std/src/cli/transicc/run.rs)
 
 - `get_index`: a negative named-color index is not checked by C. `cmsNamedColorInfo` then fails, and the prefix, name and suffix printed by `GetIndex` are read from uninitialised stack memory. Rust reports the same fatal text as an index above the range (`Named color -1 out of range!`). Tagged `DIVERGENCE(transicc-bin)`.
 - `channels`: for an unknown input color space C converts the -1 of `cmsChannelsOfColorSpace` to an unsigned loop count in `TakeFloatValues` and writes past `InputFloat[16]`. Rust reads no channels. This matches the output-side decision in `transicc-core-print`. Tagged `DIVERGENCE(transicc-bin)`.

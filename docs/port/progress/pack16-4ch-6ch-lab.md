@@ -1,6 +1,6 @@
 # pack16-4ch-6ch-lab
 
-Files: lcms-rs/lcms-core/src/pack/pack16_fixed.rs, lcms-rs/lcms-diff/tests/pack16_4ch_6ch_lab.rs, lcms-rs/lcms-diff/c/shim_pack.c (16 REF_PACK), port/DIVERGENCES.md.
+Files: lcms-core/src/pack/pack16_fixed.rs, lcms-diff/tests/pack16_4ch_6ch_lab.rs, lcms-diff/c/shim_pack.c (16 REF_PACK), docs/port/DIVERGENCES.md.
 Ported 16 functions of src/cmspack.c (Pack6*, Pack4*, PackLabV2_8, PackALabV2_8, PackLabV2_16). One DIVERGENCE (bounds-checked stores).
 
 ## Review

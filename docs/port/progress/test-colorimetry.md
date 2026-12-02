@@ -1,6 +1,6 @@
 # test-colorimetry report
 
-Files: lcms-rs/lcms-core/tests/colorimetry.rs, lcms-rs/lcms-diff/tests/testbed_colorimetry.rs.
+Files: lcms-core/tests/colorimetry.rs, lcms-diff/tests/testbed_colorimetry.rs.
 
 Ported (C): CheckLab2LCh, CheckLab2XYZ, CheckLab2xyY, CheckLabV2encoding, CheckLabV4encoding, CheckTemp2CHRM.
 

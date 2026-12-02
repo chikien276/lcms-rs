@@ -1,10 +1,10 @@
 # unroll-to-float report
 
 ## Files
-- `lcms-rs/lcms-core/src/pack/unroll_float.rs` (replaced STUB)
-- `lcms-rs/lcms-diff/c/shim_pack.c` (appended `ref_Unroll*ToFloat` wrappers and `ref_lab4toFloat`)
-- `lcms-rs/lcms-diff/tests/unroll_float.rs` (new)
-- `port/DIVERGENCES.md` (appended)
+- `lcms-core/src/pack/unroll_float.rs` (replaced STUB)
+- `lcms-diff/c/shim_pack.c` (appended `ref_Unroll*ToFloat` wrappers and `ref_lab4toFloat`)
+- `lcms-diff/tests/unroll_float.rs` (new)
+- `docs/port/DIVERGENCES.md` (appended)
 
 ## Ported (src/cmspack.c)
 Unroll8ToFloat, Unroll16ToFloat, UnrollFloatsToFloat, UnrollDoublesToFloat, UnrollLabDoubleToFloat, UnrollLabFloatToFloat, UnrollXYZDoubleToFloat, UnrollXYZFloatToFloat, lab4toFloat, UnrollLabV2_8ToFloat, UnrollALabV2_8ToFloat, UnrollLabV2_16ToFloat. Rust names: `unroll8_to_float`, ..., `lab4_to_float`. All use the `UnrollF` signature.

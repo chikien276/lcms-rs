@@ -60,6 +60,23 @@ fn compare(r: &[ToneCurve; 3], t: &Triple) {
     }
 }
 
+/// The formula writer stores `Max = pow(Params[1], Gamma) + Min` as s15.16; when that is out of range C's
+/// `_cmsDoubleTo15Fixed16` cast is UB. On x86-64 it yields INT_MIN (0x80000000) where lcms-core saturates
+/// (0x7fffffff, or 0 for NaN). On x86-64 only, return Rust's bytes with exactly those 4-byte words replaced by C's,
+/// so every other byte is still compared. See DIVERGENCES.md (s15.16 overflow).
+fn x86_s15_overflow_as_c(rust: &[u8], c: &[u8]) -> Vec<u8> {
+    let mut out = rust.to_vec();
+    if cfg!(target_arch = "x86_64") && rust.len() == c.len() {
+        for i in (0..rust.len().saturating_sub(3)).step_by(4) {
+            let (r, cw) = (&rust[i..i + 4], &c[i..i + 4]);
+            if cw == [0x80, 0, 0, 0] && (r == [0x7f, 0xff, 0xff, 0xff] || r == [0, 0, 0, 0]) {
+                out[i..i + 4].copy_from_slice(cw);
+            }
+        }
+    }
+    out
+}
+
 fn write_both(r: &[ToneCurve; 3], t: &Triple) {
     const CAP: usize = 4096;
     let mut out_c = vec![0u8; CAP];
@@ -71,7 +88,7 @@ fn write_both(r: &[ToneCurve; 3], t: &Triple) {
     assert_eq!(res.is_ok(), ok_c == 1);
     assert_eq!(io.tell(), pos_c);
     let n = pos_c as usize;
-    lcms_diff::assert_bits_eq!(io.data()[..n], out_c[..n]);
+    lcms_diff::assert_bits_eq!(x86_s15_overflow_as_c(&io.data()[..n], &out_c[..n]), out_c[..n]);
     // Dup then write must also agree.
     let d = type_vcgt_dup(r);
     let mut io2 = MemIo::open_write(CAP as u32).unwrap();

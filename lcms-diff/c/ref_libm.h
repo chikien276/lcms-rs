@@ -1,3 +1,7 @@
+/* Expose POSIX functions (setenv, fileno) under -std=c99 on glibc; must precede every system header. */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 /* Force-included into every C TU of the reference build (-include).
  * Routes libm calls to Rust-exported lcmsref_* functions (libm crate), so that
  * transcendental results are bit-identical to lcms-core (PLAN D1).

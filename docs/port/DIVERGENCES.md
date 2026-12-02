@@ -438,3 +438,35 @@ Policy: PLAN.md section 4.2 (D10). Only undefined behaviour and memory-safety fi
   between the two streams can differ from C. Each stream's bytes match.
 - When the output file named on the command line cannot be created, C crashes in `fprintf(NULL, ...)` on the first
   output. Rust drops the output and exits 0 (the file is created before any profile is opened, as in C).
+
+## core-cfmt (glibc printf difference, not a port divergence)
+
+- `%#g` / `%#G` when rounding carries into a new exponent, e.g. `printf("%#g", 999999.5)`: glibc (verified 2.41 on
+  x86-64) prints `1.e+06`; the C standard, macOS libc and lcms-core print `1.00000e+06`. lcms-core keeps
+  the standard output. Little-CMS itself never formats with `#`; this only affects user-supplied CGATS double
+  formats. `lcms-diff/tests/core_cfmt.rs` accepts exactly this glibc shape (`glibc_alt_g_carry_bug`).
+
+## io0-version: out-of-range `cmsSetProfileVersion`
+
+- C computes `(cmsUInt32Number) floor(Version * 100.0 + 0.5)`. For negative, NaN or very large versions that
+  double-to-unsigned cast is undefined behaviour, and real platforms disagree: x86-64 (GCC) wraps to a garbage
+  version (so `linkicc -r -1` then fails and exits 1), while arm64 saturates to 0 (and succeeds).
+- lcms-core uses Rust's saturating `as u32` (0 for negative/NaN, `u32::MAX` for large), i.e. the arm64 result.
+- Such inputs are excluded from the differential tests (PLAN D9), e.g. in `lcms-diff/tests/linkicc_bin.rs`.
+
+## s15.16 overflow in `_cmsDoubleTo15Fixed16` (core-numeric; affects every s15.16 tag writer)
+
+- C: `(cmsS15Fixed16Number) floor(v * 65536.0 + 0.5)`. For |v| beyond about 32768, or NaN, that double-to-int cast
+  is undefined behaviour. x86-64 produces INT_MIN (0x80000000); arm64 saturates.
+- lcms-core: Rust's saturating `as i32` (0x7fffffff / 0x80000000, 0 for NaN), the arm64 result.
+- Seen on Linux x86-64 in XYZ, chrm, LUT matrix and vcgt formula (`Max = pow(...) + Min`) writers. The differential
+  tests keep out-of-range inputs on arm64 only (`S15_LIMIT`), and the vcgt writer test accepts C's INT_MIN for exactly
+  those words on x86-64 (`x86_s15_overflow_as_c`).
+
+## lut-pipeline: uninitialised channels in pipeline evaluation
+
+- C `_LUTeval16` / `_LUTevalFloat` evaluate through an uninitialised stack array `Storage[2][MAX_STAGE_CHANNELS]`.
+  When the last stage writes fewer channels than the pipeline's `OutputChannels` (or, with no stages, when outputs
+  exceed inputs), the remaining outputs are indeterminate (UB; differs between Linux x86-64 and macOS arm64).
+- lcms-core zero-initialises the buffers, so those channels are 0.
+- `lcms-diff/tests/lut_pipeline.rs` compares only the channels C actually defines.

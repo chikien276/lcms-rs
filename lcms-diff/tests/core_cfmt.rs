@@ -141,11 +141,35 @@ fn any_spec() -> impl Strategy<Value = Spec> {
         })
 }
 
+/// glibc (seen on 2.41) gets `%#g`/`%#G` wrong when rounding carries into a new exponent and the result switches
+/// to e-style: `printf("%#g", 999999.5)` gives `1.e+06` instead of the C-standard `1.00000e+06` (macOS libc and
+/// lcms-core both print the latter; `%#.3g` is unaffected). Accept exactly that shape: glibc's text is "1." followed
+/// directly by the exponent, and both agree once width padding and the zeros after "1." are removed.
+/// See port/DIVERGENCES.md (core-cfmt).
+fn glibc_alt_g_carry_bug(sp: &Spec, rust: &str, c: &str) -> bool {
+    if !cfg!(target_env = "gnu") || !sp.alt || !matches!(sp.conv, b'g' | b'G') {
+        return false;
+    }
+    let e = if sp.conv == b'g' { "1.e" } else { "1.E" };
+    // Drop width padding (spaces, or zeros between the sign and the leading "1") and the zeros after "1.".
+    let norm = |s: &str| -> String {
+        let t = s.trim();
+        let (sign, body) = t.split_at(t.find(|ch: char| ch.is_ascii_digit()).unwrap_or(0));
+        let body = body.trim_start_matches('0');
+        let body = match body.strip_prefix("1.") {
+            Some(rest) => format!("1.{}", rest.trim_start_matches('0')),
+            None => body.to_string(),
+        };
+        format!("{sign}{body}")
+    };
+    c.contains(e) && norm(rust) == norm(c)
+}
+
 fn check(sp: &Spec, v: f64) -> Result<(), String> {
     let fmt = spec_string(sp);
     let c = c_fmt_f64(&fmt, v);
     let r = format_f64(sp, v);
-    if equiv(&r, &c, sp.conv, sp.alt) {
+    if equiv(&r, &c, sp.conv, sp.alt) || glibc_alt_g_carry_bug(sp, &r, &c) {
         Ok(())
     } else {
         Err(format!("fmt {fmt} v {v:?} ({:#x}): rust {r:?} c {c:?}", v.to_bits()))

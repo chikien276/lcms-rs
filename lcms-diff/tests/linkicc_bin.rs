@@ -386,6 +386,11 @@ proptest! {
         // Negative intents are left out, see `option_parsing`: the intent's message text differs (lcms-core).
         prop_assume!(!(switches[s1] == "-t" && values[v1] == "-1"));
         prop_assume!(!(switches[s2] == "-t" && values[v2] == "-1"));
+        // `-r` values whose `floor(v * 100 + 0.5)` is out of u32 range hit UB in C's cmsSetProfileVersion
+        // ((cmsUInt32Number) cast of a negative/NaN/inf double): x86-64 wraps and fails, arm64 saturates like Rust.
+        // PLAN D9 keeps UB inputs out of the differential corpus; see DIVERGENCES.md (io0-version).
+        let ub_version = |s: usize, v: usize| switches[s] == "-r" && matches!(values[v], "-1" | "nan" | "inf");
+        prop_assume!(!ub_version(s1, v1) && !ub_version(s2, v2));
         let fx = Fixture::new(&format!("prop_{s1}_{v1}_{s2}_{v2}"));
         let tail = [
             "-o", "$OUT", switches[s1], values[v1], switches[s2], values[v2], "*sRGB", "*Lab4",

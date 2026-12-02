@@ -89,7 +89,7 @@ fn black_preserving_sample(bp: &mut PreserveKPlaneParams, inp: &[u16], out: &mut
     }
 
     // Maybe K is already ok (mostly on K=0)
-    if ((outf[3] - labk[3]).abs() as f64) < (3.0 / 65535.0) {
+    if (crate::math::fabsf(outf[3] - labk[3]) as f64) < (3.0 / 65535.0) {
         return true;
     }
 

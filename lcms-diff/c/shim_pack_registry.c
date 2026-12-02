@@ -1,6 +1,7 @@
 /* Shim TU for unit pack-registry. It does NOT include a src file, so build.rs still compiles src/cmspack.c.
  * It registers C formatter plug-in factories in several contexts and drives the exported _cmsGetFormatter, so
  * the Rust registry can be compared with C on the same plug-in lists. */
+#include <stdint.h>
 #include "lcms2_internal.h"
 
 /* Probe formatters. Each one writes a marker, so the caller can tell which factory answered. The input probes

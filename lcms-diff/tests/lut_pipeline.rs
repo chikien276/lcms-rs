@@ -221,6 +221,10 @@ fn consistent(b: &Both) -> bool {
 fn compare_eval(b: &Both, rng: &mut Rng, n: usize) -> Result<(), TestCaseError> {
     let ni = b.r.input_channels() as usize;
     let no = b.r.output_channels() as usize;
+    // C evaluates through an uninitialised `Storage` array; output channels the last stage does not write (or, with
+    // no stages, channels beyond the inputs) are indeterminate in C (UB, platform-dependent) and zero in Rust.
+    // Compare only the defined ones (DIVERGENCES.md, lut-pipeline).
+    let defined = no.min(b.r.last_stage().map_or(ni, |st| st.n_out as usize));
     for k in 0..n {
         let i16: Vec<u16> = (0..ni)
             .map(|_| match (k, rng.below(8)) {
@@ -233,7 +237,7 @@ fn compare_eval(b: &Both, rng: &mut Rng, n: usize) -> Result<(), TestCaseError> 
         let mut oc = vec![0u16; no.max(1)];
         b.r.eval16(&i16, &mut or);
         unsafe { cmsPipelineEval16(i16.as_ptr(), oc.as_mut_ptr(), b.c) };
-        prop_assert_eq!(or, oc);
+        prop_assert_eq!(&or[..defined], &oc[..defined]);
 
         let f: Vec<f32> = (0..ni).map(|_| (rng.unit() * 1.4 - 0.2) as f32).collect();
         let mut fr = vec![0f32; no.max(1)];
@@ -241,7 +245,7 @@ fn compare_eval(b: &Both, rng: &mut Rng, n: usize) -> Result<(), TestCaseError> 
         b.r.eval_f32(&f, &mut fr);
         unsafe { cmsPipelineEvalFloat(f.as_ptr(), fc.as_mut_ptr(), b.c) };
         let (br, bc): (Vec<u32>, Vec<u32>) =
-            (fr.iter().map(|x| x.to_bits()).collect(), fc.iter().map(|x| x.to_bits()).collect());
+            (fr[..defined].iter().map(|x| x.to_bits()).collect(), fc[..defined].iter().map(|x| x.to_bits()).collect());
         prop_assert_eq!(br, bc);
     }
     Ok(())

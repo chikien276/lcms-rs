@@ -1,5 +1,6 @@
 /* Shim TU for unit test-formatters16. Does not include a src file. Runs the exported _cmsGetFormatter
  * pack (output) then unpack (input) pair of CheckSingleFormatter16 on caller data. */
+#include <stdint.h>
 #include "lcms2_internal.h"
 
 /* Returns 0 on success, -1 when either formatter is missing. pos[0] = pack end offset, pos[1] = unpack end offset.

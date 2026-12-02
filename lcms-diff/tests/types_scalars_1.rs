@@ -161,9 +161,14 @@ proptest! {
 }
 
 /// XYZ inputs. The C double-to-s15Fixed16 cast is UB out of range (D9), so values stay well inside it.
+/// s15.16 encodes about [-32768, 32768). C's `_cmsDoubleTo15Fixed16` casts out-of-range doubles to int (UB): x86-64
+/// yields INT_MIN, arm64 saturates like lcms-core. Keep overflow inputs only where C is well-behaved in practice.
+/// See DIVERGENCES.md (s15.16 overflow).
+const S15_LIMIT: f64 = if cfg!(target_arch = "x86_64") { 32767.0 } else { 40_000.0 };
+
 fn xyz_value() -> impl Strategy<Value = f64> {
     prop_oneof![
-        -40_000.0f64..40_000.0,
+        -S15_LIMIT..S15_LIMIT,
         Just(0.0),
         Just(-0.0),
         Just(0.5 / 65536.0),

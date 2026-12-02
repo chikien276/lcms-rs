@@ -354,7 +354,8 @@ mod tests {
     fn basics() {
         assert_eq!(pow(2.0, 10.0), 1024.0);
         assert_eq!(sqrt(9.0), 3.0);
-        assert_eq!(cbrt(27.0), 3.0);
+        // glibc's cbrt is not correctly rounded (27 -> 3.0000000000000004); with system-libm we must match it.
+        assert!((cbrt(27.0) - 3.0).abs() <= f64::EPSILON * 3.0);
         assert_eq!(floor(-0.5), -1.0);
         assert_eq!(ceil(-0.5).to_bits(), (-0.0f64).to_bits());
         assert_eq!(fabs(-2.5), 2.5);

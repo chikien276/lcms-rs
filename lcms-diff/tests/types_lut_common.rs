@@ -136,6 +136,11 @@ fn uipow_matches_exhaustive_small_and_edges() {
     }
 }
 
+/// s15.16 encodes about [-32768, 32768). C's `_cmsDoubleTo15Fixed16` casts out-of-range doubles to int (UB): x86-64
+/// yields INT_MIN, arm64 saturates like lcms-core. Keep overflow inputs only where C is well-behaved in practice.
+/// See DIVERGENCES.md (s15.16 overflow).
+const S15_LIMIT: f64 = if cfg!(target_arch = "x86_64") { 32767.0 } else { 40_000.0 };
+
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(20000))]
     #[test]
@@ -191,8 +196,8 @@ proptest! {
 
     #[test]
     fn matrix_write_random(
-        m in proptest::collection::vec(-40000.0f64..40000.0, 9),
-        off in proptest::collection::vec(-40000.0f64..40000.0, 3),
+        m in proptest::collection::vec(-S15_LIMIT..S15_LIMIT, 9),
+        off in proptest::collection::vec(-S15_LIMIT..S15_LIMIT, 3),
         has_off in any::<bool>(),
     ) {
         let mut buf = vec![0u8; 256];

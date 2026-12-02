@@ -444,7 +444,9 @@ mod tests {
         let clock = SystemClock;
         let srgb = create_srgb_profile_with_clock(&ctx, &clock).unwrap();
         let bytes = srgb.save_to_vec(&clock).unwrap();
-        let path = std::env::temp_dir().join("lcms_samples_vericc_test.icc");
+        // vericc renames `$$tmp.icc` (in the working directory) over the target, as C does; `rename` cannot cross
+        // filesystems, so the target must live in the working directory too, not in temp_dir.
+        let path = std::env::current_dir().unwrap().join("lcms_samples_vericc_test.icc");
         fs::write(&path, &bytes).unwrap();
         let path_str = path.to_str().unwrap();
         rewrite_profile_version(&ctx, path_str, 4.3, &clock).unwrap();

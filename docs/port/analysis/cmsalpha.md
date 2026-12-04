@@ -12,7 +12,6 @@ descriptor (the 32-bit `cmsUInt32Number Format` bitfield) and `cmsStride`. Only 
 Dependencies outside the file: `_cmsTRANSFORM` (fields dwOriginalFlags, InputFormat, OutputFormat, ContextID),
 `cmsStride`, `T_*` format macros, `FROM_8_TO_16`, `FROM_16_TO_8`, `_cmsQuickFloor/FloorWord/SaturateWord`
 (lcms2_internal.h), `_cmsFloat2Half` / `_cmsHalf2Float` (cmshalf.c), `cmsSignalError`.
-No AGENTS.md exists in the repo.
 
 ## 2. Function inventory
 | name | static/exported | C lines | purpose | complexity | porting notes |

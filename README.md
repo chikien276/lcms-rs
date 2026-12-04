@@ -10,7 +10,7 @@ WebAssembly. The core library is `no_std` and is tested bit for bit against the 
 | `lcms-core` | The library: profiles, tag types, tone curves, pipelines, interpolation, transforms, rendering intents, black point compensation, CGATS, PostScript CSA/CRD. `#![no_std]` + `alloc`, no `unsafe` (except the optional `system-libm` FFI). |
 | `lcms-std` | File I/O, a system clock, an optional rayon scheduler (feature `threads`), and the `transicc`, `linkicc` and `psicc` command-line tools. The sample tools are examples. |
 | `lcms-wasm` | A wasm-bindgen JavaScript API: `Profile`, `Transform`, `Cam02`, `It8`, `deltaE*`, `constants()`. |
-| `lcms-diff` | Test-only. Builds the C library from the `littlecms/` submodule and compares Rust against it. Never published. |
+| `lcms-diff` | Test-only. Builds the C library from the vendored `littlecms/` sources and compares Rust against it. Never published. |
 | `fuzz` | cargo-fuzz targets. |
 
 The GPL-3.0 `fast_float` and `threaded` plugins of Little-CMS are not ported. Everything here derives from the
@@ -19,7 +19,6 @@ MIT-licensed core.
 ## Building
 
 ```sh
-git clone --recurse-submodules <this repo>      # or: git submodule update --init
 cargo build --workspace
 cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features
 ```

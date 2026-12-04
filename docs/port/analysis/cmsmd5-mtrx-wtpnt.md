@@ -10,8 +10,6 @@ Three small, mostly self-contained leaf modules (~840 C lines total):
 
 Dependencies outside the unit: `cmsXYZ2xyY`, `cmsxyY2XYZ` (cmspcs.c), `cmsSignalError` (cmserr.c), `cmsSaveProfileToMem`, `_cmsICCPROFILE` struct (cmsio0.c / lcms2_internal.h), `_cmsMalloc/_cmsFree` (to be removed), `cmsGetProfileContextID`, constants `cmsD50X/Y/Z` (0.9642, 1.0, 0.8249), `MATRIX_DET_TOLERANCE` (0.0001), `VX/VY/VZ`.
 
-Note: AGENTS.md does not exist in this repo (nothing to read).
-
 ## 2. Function inventory
 
 ### cmsmd5.c

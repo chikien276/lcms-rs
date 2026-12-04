@@ -2,7 +2,6 @@
 
 Files: `include/lcms2.h` (2031 lines, ~304 `CMSEXPORT` decls, 178 `TYPE_*` pixel-format macros), `include/lcms2_plugin.h` (730 lines, ~69 `CMSEXPORT` decls), `src/lcms2_internal.h` (1176 lines).
 Version: `LCMS_VERSION 2200` (2.20, "LittleCMS Pro" tree: adds parallelization plugin, header plugin, cicp/MHC2 tags, OkLab profile, cube-file devicelink, premultiplied-alpha formats, `cmsFLAGS_COPY_ALPHA`, `cmsGetTransformPipeline`, UTF-8 MLU/profile-info).
-No AGENTS.md exists in the repo (the user's global CLAUDE.md asked to read it first; it is absent).
 
 ---------------------------------------------------------------------------------------------------
 

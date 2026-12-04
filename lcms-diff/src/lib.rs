@@ -1,6 +1,6 @@
 //! Differential-test harness (dev-only, std). Unit: diff-harness.
 //!
-//! * `build.rs` compiles `littlecms/src/*.c` from the upstream submodule (never `plugins/`) unmodified, with `c/ref_libm.h` force-included.
+//! * `build.rs` compiles `littlecms/src/*.c` from the vendored upstream sources (never `plugins/`) unmodified, with `c/ref_libm.h` force-included.
 //! * `libm_export` provides the `lcmsref_*` symbols the C build calls (same `libm` crate as lcms-core, PLAN D1),
 //!   call counters, and the fixed clock.
 //! * `ffi` has hand-written extern decls (no bindgen).

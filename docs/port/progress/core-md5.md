@@ -25,7 +25,7 @@
 
 ## How the golden values were produced
 - lcms-diff has no `build.rs` yet (diff-harness not built), so differential tests are not wired. Per the task, C-captured golden values are used instead.
-- The C reference was built out of tree in the scratchpad (`.../scratchpad/md5ref/`): all `src/*.c` compiled with `cc -O2 -std=c99 -ffp-contract=off -DCMS_NO_REGISTER_KEYWORD -I include -I src`, plus a shim `main` that calls the real `cmsMD5alloc`/`cmsMD5add`/`cmsMD5finish`. No C source was edited.
+- The C reference was built out of tree in a scratch directory: all `src/*.c` compiled with `cc -O2 -std=c99 -ffp-contract=off -DCMS_NO_REGISTER_KEYWORD -I include -I src`, plus a shim `main` that calls the real `cmsMD5alloc`/`cmsMD5add`/`cmsMD5finish`. No C source was edited.
 - Every golden value was cross-checked against Python `hashlib.md5` (run with `-I`). All agree.
 
 ## Checks

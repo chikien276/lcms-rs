@@ -63,7 +63,6 @@ Handler structs for the registry units: `VideoSignalHandler` (signature `TagType
 ## Open issues
 - The registry units must register `VideoSignalHandler` and `Mhc2Handler` (`tagtypes::video`).
 - The tag writer (cmsio0 owner) must account for MHC2 leaving the stream at `tables_pos + 16`, as C does. The diff test checks this only inside the type handler, not in a full tag save.
-- `AGENTS.md` does not exist in this repository. The user's global instruction asks for it to be read first. `docs/port/PLAN.md` records the same finding.
 
 ## Review
 - Reviewed video.rs line by line against src/cmstypes.c (cicp read/write/dup, SetIdentity, CloseEnough, IsIdentity, MHC2 dup/read/write, WriteDoubles, ReadDoublesAt). All branches, offsets (base = tell-8, +8 skip), non-restored position after write, and the 4096 limit match. No STUBs left. no_std clean (alloc only), no unsafe.

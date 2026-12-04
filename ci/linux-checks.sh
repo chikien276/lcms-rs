@@ -6,11 +6,6 @@
 # Needs: cargo (rustup), a C compiler and `nm` (the stock C reference build renames symbols with it), node >= 18.
 set -euo pipefail
 
-if [ ! -f littlecms/src/cmsxform.c ]; then
-    echo "littlecms/ submodule is not checked out: run git submodule update --init" >&2
-    exit 1
-fi
-
 WASM_BINDGEN_VERSION=0.2.130   # must match wasm-bindgen in Cargo.lock
 
 step() { printf '\n==> %s\n' "$*"; }

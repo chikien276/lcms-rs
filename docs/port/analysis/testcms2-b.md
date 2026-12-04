@@ -2,8 +2,6 @@
 
 Effective range after extending to function boundaries: `Check4StageLUT` (3401) through the end of `CheckKPlaneBlackPreserving` (6855). Functions starting before 3400 (Check1..3StageLUT, CheckStagesLUT, CheckFullLUT) are covered by testcms2-a but are referenced here because every `CheckNStageLUT` shares them. Everything in scope is `static` except a few functions that lack `static` (marked "file-scope" below; no header declares them, so effectively private).
 
-Note: AGENTS.md does not exist in this repo (nothing to apply).
-
 ## 1. Overview and role in the pipeline
 
 This section of the LittleCMS regression testbed (`testbed/testcms2.c`) exercises, from the public API only:

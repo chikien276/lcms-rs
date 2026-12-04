@@ -4,12 +4,12 @@ use std::{collections::HashSet, fs, path::PathBuf};
 
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-    // The C reference is the upstream Little-CMS checkout in the `littlecms` git submodule.
+    // The C reference is the vendored upstream Little-CMS sources in `littlecms/` (see littlecms/VENDORED.md).
     let root = manifest.parent().unwrap().join("littlecms");
     let src = root.join("src");
     if !src.join("cmsxform.c").exists() {
         panic!(
-            "C reference sources not found in {}; run `git submodule update --init` (or clone with --recurse-submodules)",
+            "C reference sources not found in {}; the vendored littlecms/ directory is missing",
             root.display()
         );
     }

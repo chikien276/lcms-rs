@@ -4,8 +4,6 @@
 
 Status: architecture baseline for the coding stages. The plan is based on 42 analysis specs in `docs/port/analysis/*.md`. The unit list is in `docs/port/units.json`, generated with validation: unique ids, every dependency resolves, no cycles, waves = longest dependency path.
 
-Note: the global instruction to read `AGENTS.md` first could not be followed, because there is no `AGENTS.md` in this repository.
-
 Fixed inputs, not up for debate here:
 
 - Three crates. `lcms-core` is `no_std + alloc` and works on memory buffers only. `lcms-std` adds file I/O and optional rayon threading. `lcms-wasm` provides the wasm-bindgen JS API.

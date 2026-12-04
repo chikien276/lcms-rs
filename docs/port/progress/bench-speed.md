@@ -48,7 +48,6 @@ Unit: `bench-speed` (wave 14, module `lcms-std/benches`). Source: `testbed/testc
 
 ## Open issues
 - The criterion bench, run in full (not `--test`), takes a long time: 27 rows of up to 16.7M pixels, with 10 samples each. Run it on demand, not in CI's default job.
-- `AGENTS.md` (read first per the user's global instructions) does not exist in this repository, as PLAN.md's status note also says.
 - The skipped rows will still panic if someone flips `BPC_DETECT_AVAILABLE` before bp-detect is finished. That is the intended signal.
 
 ## Review

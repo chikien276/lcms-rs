@@ -31,7 +31,7 @@
 - `vec_mat_layout`: sizes 24 and 72 bytes (matches C sizeof), row-major indexing, VX/VY/VZ.
 - `tag_entry_and_reexports`: TagEntry fields, DateTimeNumber alias, the re-exported Stride (16 bytes, matches C cmsStride sizeof), Seq, DictEntry, PSeqDesc.
 
-Golden capture: a throwaway C program (not committed; in the scratchpad `structs_capture/capture.c`) compiled with `src/*.c` and `include/`, printing `to_bits()` of `cmsD50_XYZ()`, `cmsD50_xyY()`, and the `cmsPERCEPTUAL_BLACK_*` macros. It also printed `sizeof` for cmsStride (16), cmsVEC3 (24), cmsMAT3 (72) and cmsTagEntry (12).
+Golden capture: a throwaway C program (not committed; `structs_capture/capture.c`) compiled with `src/*.c` and `include/`, printing `to_bits()` of `cmsD50_XYZ()`, `cmsD50_xyY()`, and the `cmsPERCEPTUAL_BLACK_*` macros. It also printed `sizeof` for cmsStride (16), cmsVEC3 (24), cmsMAT3 (72) and cmsTagEntry (12).
 - `lcms-diff` has no FFI symbol for these consts (no function call needed, only values), so no differential test was added there. The C-captured golden values are the reference.
 
 ## Checks

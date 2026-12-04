@@ -35,7 +35,6 @@ STUBs: resolved STUB(types-curves) (curves.rs). None created. No #[ignore] tests
 Open issues / notes for other units:
 - types-type-registry: add rows for CurveHandler and ParametricCurveHandler to SUPPORTED_TAG_TYPES (not touched here; registry.rs is still a stub).
 - HandlerCx.icc_version is u32 in tagtypes/mod.rs (PLAN 3.8 says f64). Curves do not use it, so it was left unchanged.
-- AGENTS.md (the global instruction says to read it first) does not exist in this repository. PLAN.md already records this.
 
 ## Review
 Reviewed curves.rs line by line against Type_Curve_*, DecideCurveType, Type_ParametricCurve_* in src/cmstypes.c. All branches present, no STUB left, DIVERGENCE recorded. Diff tests (8) and unit tests pass in release; wasm32 and workspace builds OK. No changes needed.

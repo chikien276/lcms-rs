@@ -3,7 +3,7 @@
 Scope boundary: this unit ends after `Pack4BytesReverse` (line 2046). The next unit (cmspack-b) must start at
 `Pack4BytesSwapFirst` (line 2049) and covers remaining packers, the formatter tables
 (`InputFormatters16`, `OutputFormatters16`, ...), `_cmsGetStockInput/OutputFormatter`, the plugin registration and
-`cmsFormatterFor*OfProfile`. No AGENTS.md exists in the repo.
+`cmsFormatterFor*OfProfile`.
 
 ## 1. Overview and role in the pipeline
 

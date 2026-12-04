@@ -43,8 +43,6 @@ STUBs: none created. The `STUB(cgats-types-tables)` marker in `types.rs` is reso
 
 Open issues / notes for downstream units:
 - `bin_srch_key` takes the table as an argument. The lexer should call `bin_srch_key(&it8.id, keyword_table(it8.is_cube))`.
-- `AGENTS.md` does not exist in the repository, though the global CLAUDE.md asks for it to be read first. `docs/port/PLAN.md` records the same gap.
-- The scratchpad directory had a stray compiled file named `gen` (not a project file). I removed it with `rm -f` so a scratch directory could take its name. Nothing in the repository was affected.
 
 ## Review
 Reviewed types.rs against src/cmscgats.c: enum values, 4 tables (differentially checked), BinSrchKey (1-based, same probe order, strcasecmp), constants. No STUB markers remain. Re-ran diff tests (6/6) and core unit tests; wasm32 build OK. No problems found, no changes made. Note: `It8::default` has empty `id`/`str_buf` and `ch=' '`; container-api must confirm this matches cmsIT8Alloc.

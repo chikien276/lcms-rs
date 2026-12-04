@@ -45,7 +45,6 @@ None created or resolved. `grep STUB(samples-tools)` found no markers and no ign
 
 ## Open issues
 - The examples are native-only (std). Nothing in lcms-core changed.
-- The CLAUDE.md instruction to read AGENTS.md first could not be followed: the repo has no AGENTS.md (PLAN notes the same).
 - PLAN section 3 (type and trait design) was not read in full; the existing APIs were used as found.
 - A concurrent unit's `cli/linkicc.rs` briefly broke the lcms-std build (`Mlu` import path). It cleared on retry and is not mine.
 

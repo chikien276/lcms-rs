@@ -47,7 +47,6 @@ No other unit's files were edited. `docs/port/DIVERGENCES.md` was not changed be
 - `cargo build -p lcms-core --target wasm32-unknown-unknown --no-default-features`: passes.
 
 ## Open issues
-- The repo has no `AGENTS.md`, which the global instructions ask to read first. `PLAN.md` says the same. Nothing was read in its place.
 - `_cmsGetTagTypeHandler` and the type registry belong to `types-type-registry`, not this unit.
 - Nothing calls the built-in descriptors' `decide_type` yet. The write path (cmsio0 tag writer) that uses them is a later unit. The LUT placeholders panic if called before types-lut-common lands.
 

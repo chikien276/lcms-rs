@@ -427,7 +427,7 @@ mod tests {
         z ^ (z >> 31)
     }
 
-    // C-captured checksums (scratchpad golden.txt, produced by ref.c against src/cmshalf.c).
+    // C-captured checksums (golden.txt, produced by ref.c against src/cmshalf.c).
     const H2F_ALL: u64 = 0x8c8d_4b02_2488_2325;
     const H2F_RAND1M: u64 = 0x9d69_a6fd_d5d3_b025;
     const F2H_RAND1M: u64 = 0x8e16_9ce5_b684_b26d;

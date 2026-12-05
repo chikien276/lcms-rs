@@ -29,6 +29,13 @@ pub enum PathStyle {
 }
 
 impl PathStyle {
+    /// The style of the build target, as `CMS_IS_WINDOWS_` selects it in C.
+    #[cfg(windows)]
+    pub const HOST: PathStyle = PathStyle::Windows;
+    /// The style of the build target, as `CMS_IS_WINDOWS_` selects it in C.
+    #[cfg(not(windows))]
+    pub const HOST: PathStyle = PathStyle::Unix;
+
     /// C: `DIR_CHAR`.
     pub const fn dir_char(self) -> u8 {
         match self {

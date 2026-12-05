@@ -309,7 +309,7 @@ impl It8 {
                 string_ptr(&self.str_buf),
                 &base,
                 CMS_MAX_PATH - 1,
-                PathStyle::Unix,
+                PathStyle::HOST,
             ) {
                 Some(p) => p,
                 None => {
@@ -419,10 +419,15 @@ mod tests {
             r
         }
     }
+    /// `p` with `/` replaced by the host separator, since includes resolve with `PathStyle::HOST`.
+    fn host_path(p: &[u8]) -> Vec<u8> {
+        p.iter().map(|&c| if c == b'/' { PathStyle::HOST.dir_char() } else { c }).collect()
+    }
+
     struct Res;
     impl IncludeResolver for Res {
         fn open(&mut self, path: &[u8]) -> Option<Box<dyn ByteStream>> {
-            if path == b"/d/inc.txt" {
+            if path == host_path(b"/d/inc.txt") {
                 Some(Box::new(Bs(b"AAA BBB".to_vec(), 0)))
             } else {
                 None
@@ -469,7 +474,7 @@ mod tests {
     #[test]
     fn include_works_and_fails() {
         let mut it = mem(b"$INCLUDE 'inc.txt'\nZ");
-        it.file_stack[0].file_name = b"/d/main.it8".to_vec();
+        it.file_stack[0].file_name = host_path(b"/d/main.it8");
         it.resolver = Some(Box::new(Res));
         let mut ids = vec![];
         loop {
@@ -483,7 +488,7 @@ mod tests {
         }
         assert_eq!(ids, vec![b"AAA".to_vec(), b"BBB".to_vec(), b"Z".to_vec()]);
         let mut it = mem(b"$INCLUDE 'inc.txt'");
-        it.file_stack[0].file_name = b"/d/main.it8".to_vec();
+        it.file_stack[0].file_name = host_path(b"/d/main.it8");
         it.in_symbol();
         assert_eq!(it.sy, Symbol::SynError);
     }

@@ -55,6 +55,8 @@ mod sys {
         fn c_floorf(x: f32) -> f32;
         #[link_name = "ceilf"]
         fn c_ceilf(x: f32) -> f32;
+        // MSVC's CRT has no `fabsf` symbol (it is an inline function in <math.h>); see `fabsf` below.
+        #[cfg(not(target_env = "msvc"))]
         #[link_name = "fabsf"]
         fn c_fabsf(x: f32) -> f32;
         #[link_name = "sqrtf"]
@@ -100,9 +102,20 @@ mod sys {
         inline(never), powf = c_powf(x, y) -> f32;
         inline, floorf = c_floorf(x) -> f32;
         inline, ceilf = c_ceilf(x) -> f32;
-        inline, fabsf = c_fabsf(x) -> f32;
         inline, sqrtf = c_sqrtf(x) -> f32;
         inline(never), sinf = c_sinf(x) -> f32;
+    }
+    #[cfg(not(target_env = "msvc"))]
+    wrap! {
+        inline, fabsf = c_fabsf(x) -> f32;
+    }
+
+    /// MSVC exports no `fabsf`; its <math.h> inline clears the sign bit, which is what this does. `fabsf` is
+    /// exact, so every implementation gives these bits.
+    #[cfg(target_env = "msvc")]
+    #[inline]
+    pub fn fabsf(x: f32) -> f32 {
+        f32::from_bits(x.to_bits() & 0x7fff_ffff)
     }
 }
 

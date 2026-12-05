@@ -27,7 +27,7 @@ use lcms_std::cli::transicc::{
 use proptest::prelude::*;
 use std::collections::HashMap;
 use std::ffi::CString;
-use std::sync::{Mutex, MutexGuard};
+use std::sync::{Mutex, MutexGuard, OnceLock};
 
 extern "C" {
     // c/shim_transicc_print.c
@@ -246,6 +246,12 @@ fn compare_session(s: &HashMap<String, String>, sess: &Session, args: &[&str]) {
 /// A named-color profile with three colors, written to the test target directory, for the index input path. The
 /// stock profiles have no named colors, and the testbed profiles are not named-color class.
 fn named_color_profile_path() -> String {
+    static PATH: OnceLock<String> = OnceLock::new();
+    PATH.get_or_init(write_named_color_profile).clone()
+}
+
+/// Written once under the `OnceLock` above: the tests run in parallel, and a rewrite truncates the file under a reader.
+fn write_named_color_profile() -> String {
     let ctx = Context::default();
     let clock = FixedClock(DateTime::default());
     let mut p = Profile::placeholder_with_clock(&ctx, &clock);

@@ -21,7 +21,7 @@ use lcms_std::cli::transicc::run::run;
 use proptest::prelude::*;
 use std::ffi::CString;
 use std::path::PathBuf;
-use std::sync::{Mutex, MutexGuard};
+use std::sync::{Mutex, MutexGuard, OnceLock};
 
 extern "C" {
     // c/shim_transicc_bin.c
@@ -81,7 +81,14 @@ fn assert_same(a: &[&str], input: &[u8]) {
 
 /// A named-color profile with three colors, `red`, `green` and `blue`, and the prefix `Pre-` and suffix `-Suf`. The
 /// file is written once per test run, and its path is returned.
+/// The tests run in parallel, so the file is written under a `OnceLock`: rewriting it while another test reads it
+/// would let that reader see a truncated file.
 fn named_color_profile_path() -> String {
+    static PATH: OnceLock<String> = OnceLock::new();
+    PATH.get_or_init(write_named_color_profile).clone()
+}
+
+fn write_named_color_profile() -> String {
     let ctx = Context::default();
     let clock = FixedClock(DateTime::default());
     let mut p = Profile::placeholder_with_clock(&ctx, &clock);

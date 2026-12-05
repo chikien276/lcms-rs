@@ -10,7 +10,6 @@ edition = "2021"
 rust-version = "1.81"
 license = "MIT"
 repository = "https://github.com/chikien276/lcms-rs"
-readme = "README.md"
 
 [workspace.dependencies]
 libm = "0.2"

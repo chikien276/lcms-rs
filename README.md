@@ -1,5 +1,9 @@
 # lcms-rs
 
+[![lcms-core on crates.io](https://img.shields.io/crates/v/lcms-core.svg)](https://crates.io/crates/lcms-core)
+[![docs.rs](https://docs.rs/lcms-core/badge.svg)](https://docs.rs/lcms-core)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A Rust port of [Little-CMS 2](https://github.com/mm2/Little-CMS), the ICC color management engine, built to run on
 WebAssembly. The core library is `no_std` and is tested bit for bit against the C library.
 
@@ -7,14 +11,23 @@ WebAssembly. The core library is `no_std` and is tested bit for bit against the 
 
 | Crate | What it is |
 |---|---|
-| `lcms-core` | The library: profiles, tag types, tone curves, pipelines, interpolation, transforms, rendering intents, black point compensation, CGATS, PostScript CSA/CRD. `#![no_std]` + `alloc`, no `unsafe` (except the optional `system-libm` FFI). |
-| `lcms-std` | File I/O, a system clock, an optional rayon scheduler (feature `threads`), and the `transicc`, `linkicc` and `psicc` command-line tools. The sample tools are examples. |
-| `lcms-wasm` | A wasm-bindgen JavaScript API: `Profile`, `Transform`, `Cam02`, `It8`, `deltaE*`, `constants()`. |
+| [`lcms-core`](https://crates.io/crates/lcms-core) ([docs](https://docs.rs/lcms-core)) | The library: profiles, tag types, tone curves, pipelines, interpolation, transforms, rendering intents, black point compensation, CGATS, PostScript CSA/CRD. `#![no_std]` + `alloc`, no `unsafe` (except the optional `system-libm` FFI). |
+| [`lcms-std`](https://crates.io/crates/lcms-std) ([docs](https://docs.rs/lcms-std)) | File I/O, a system clock, an optional rayon scheduler (feature `threads`), and the `transicc`, `linkicc` and `psicc` command-line tools. The sample tools are examples. |
+| [`lcms-wasm`](https://crates.io/crates/lcms-wasm) ([docs](https://docs.rs/lcms-wasm)) | A wasm-bindgen JavaScript API: `Profile`, `Transform`, `Cam02`, `It8`, `deltaE*`, `constants()`. |
 | `lcms-diff` | Test-only. Builds the C library from the vendored `littlecms/` sources and compares Rust against it. Never published. |
 | `fuzz` | cargo-fuzz targets. |
 
 The GPL-3.0 `fast_float` and `threaded` plugins of Little-CMS are not ported. Everything here derives from the
 MIT-licensed core.
+
+## Installing
+
+The published crates are on [crates.io](https://crates.io/crates/lcms-core):
+
+```sh
+cargo add lcms-core                     # the library
+cargo install lcms-std                  # installs transicc, linkicc, psicc
+```
 
 ## Building
 
